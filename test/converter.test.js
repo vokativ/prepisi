@@ -534,26 +534,29 @@ test("dialect data is organised as auditable word families", () => {
   const wind = converter.DIALECT_FAMILIES.find((entry) => entry.id === "wind");
   assert.ok(wind);
   assert.deepEqual(Array.from(wind.forms[0]), ["vetar", "vjetar", "vitar"]);
-  assert.equal(converter.DIALECT_SOURCES.comtext.distinctPairs, 748);
+  assert.equal(converter.DIALECT_SOURCES.comtext.distinctPairs, 745);
   assert.equal(converter.DIALECT_SOURCES.comtext.tokenCount, 105470);
   assert.equal(converter.DIALECT_SOURCES.lexicons.sourceRows.srLex, 6905941);
   assert.equal(converter.DIALECT_SOURCES.lexicons.sourceRows.hrLex, 6427709);
   assert.equal(converter.DIALECT_SOURCES.lexicons.relationVocabularyExhaustive, false);
-  assert.equal(converter.DIALECT_SOURCES.lexicons.lemmaPairsConsidered, 412);
-  assert.equal(converter.DIALECT_SOURCES.lexicons.distinctPairs, 3845);
-  assert.equal(converter.DIALECT_SOURCES.lexicons.ikavianPairs, 80);
+  assert.equal(converter.DIALECT_SOURCES.lexicons.lemmaPairsConsidered, 3633);
+  assert.equal(converter.DIALECT_SOURCES.lexicons.distinctPairs, 29755);
+  assert.equal(converter.DIALECT_SOURCES.lexicons.ikavianPairs, 104);
   const human = converter.DIALECT_SOURCES.lexicons.relationSources
     .find((source) => source.status === "reviewed" && source.role === "primary-human-review");
-  assert.equal(human.suppliedPairs, 1);
+  assert.equal(human.suppliedPairs, 342);
   const generated = converter.DIALECT_SOURCES.lexicons.relationSources
     .find((source) => source.status === "generated-strict");
-  assert.equal(generated.suppliedPairs, 58);
+  assert.equal(generated.suppliedPairs, 59);
   assert.equal(generated.releaseAuditPassed, true);
   const ikavian = converter.DIALECT_SOURCES.lexicons.relationSources
     .find((source) => source.status === "corpus-attested-reviewed");
   assert.equal(ikavian.suppliedPairs, 15);
   assert.equal(ikavian.license, "CC BY-SA 4.0");
   assert.equal(ikavian.source, "https://hdl.handle.net/11356/1765");
+  const rsj = converter.DIALECT_SOURCES.lexicons.relationSources.find((source) => source.name === "rsj-2011");
+  assert.equal(rsj.status, "reference-confirmed");
+  assert.equal(rsj.suppliedPairs, 3455);
   assert.equal(
     converter.DIALECT_SOURCES.lexicons.relationSources.find((source) => source.status === "corpus-observed").role,
     "secondary"
@@ -779,4 +782,146 @@ test("capitalized loanwords inside foreign names keep the whole name Latin, stan
   assert.equal(cyr("Summit u Briselu."), "Самит у Бриселу.");
   assert.equal(cyr("Jazz festival"), "Џез фестивал");
   assert.equal(cyr("SUMMIT"), "САМИТ");
+});
+
+function loadDialectDataWith(lexiconData) {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const vm = require("node:vm");
+  const source = fs.readFileSync(path.join(__dirname, "..", "src", "dialect-data.js"), "utf8");
+  const sandbox = { PrepisiComtextData: { pairs: [], ambiguousEkavian: [] }, PrepisiLexiconData: lexiconData };
+  vm.runInNewContext(source, sandbox);
+  return sandbox.PrepisiDialectData;
+}
+
+test("an input alias resolves to its group and is not a form of any group", () => {
+  const data = loadDialectDataWith({
+    pairs: [["probnel", "probnilj", null, 1], ["drugel", "drugilj", null, 1]],
+    inputAliases: [["probnjelj", "probnilj"]]
+  });
+  assert.equal(data.INPUT_ALIASES.length, 1);
+  const [alias, groupIndex] = data.INPUT_ALIASES[0];
+  assert.equal(alias, "probnjelj");
+  assert.deepEqual(Array.from(data.GROUPS[groupIndex]), ["probnel", "probnilj", null]);
+  assert.deepEqual(Array.from(data.SOURCES.inputAliases.unresolved), []);
+  assert.equal(data.GROUPS.some((forms) => forms.includes("probnjelj")), false);
+});
+
+test("an input alias equal to a form of any group is rejected when the merged data is built", () => {
+  const pairs = [["probnel", "probnilj", null, 1]];
+  // Another group's Ijekavian, Ekavian or Ikavian form, as well as the group's own canonical form.
+  for (const alias of ["vjetar", "vetar", "vitar", "probnilj", "probnel"]) {
+    assert.throws(
+      () => loadDialectDataWith({ pairs, inputAliases: [[alias, "probnilj"]] }).INPUT_ALIASES,
+      /equals a form of a dialect group/u,
+      alias
+    );
+  }
+});
+
+test("an input alias with an unknown or shared canonical form stays unresolved, never guessed", () => {
+  const data = loadDialectDataWith({
+    pairs: [["aael", "xxil", null, 1], ["bbel", "xxil", null, 1]],
+    inputAliases: [["nijegrupe", "nepostoji"], ["zajednicki", "xxil"]]
+  });
+  assert.equal(data.INPUT_ALIASES.length, 0);
+  assert.deepEqual(Array.from(data.SOURCES.inputAliases.unresolved), ["nijegrupe", "zajednicki"]);
+});
+
+test("an input alias may not point at two groups", () => {
+  assert.throws(() => loadDialectDataWith({
+    pairs: [["aael", "aaij", null, 1], ["bbel", "bbij", null, 1]],
+    inputAliases: [["dvojni", "aaij"], ["dvojni", "bbij"]]
+  }).INPUT_ALIASES, /two dialect groups/u);
+});
+
+test("the merged dialect data is built on first use, not when the scripts load", () => {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const vm = require("node:vm");
+  let reads = 0;
+  const lexicon = {
+    get pairs() { reads += 1; return [["probnel", "probnilj", null, 1]]; },
+    inputAliases: []
+  };
+  const sandbox = { PrepisiComtextData: { pairs: [], ambiguousEkavian: [] }, PrepisiLexiconData: lexicon };
+  for (const file of ["dialect-data.js", "capital-exonyms.js", "loanword-spellings.js", "converter.js"]) {
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "src", file), "utf8"), sandbox);
+  }
+  const sandboxed = sandbox.PrepisiConverter;
+  assert.equal(sandboxed.convertText("Ђак је дошао.", { targetScript: "latin" }), "Đak je došao.");
+  assert.equal(reads, 0);
+  // The shared index serves both the dialect conversion and the exported groups.
+  assert.equal(sandboxed.convertText("probnel", { targetDialect: "ijekavian" }), "probnilj");
+  assert.ok(reads > 0);
+  assert.ok(sandboxed.DIALECT_GROUPS.some((forms) => forms[0] === "probnel"));
+});
+
+test("input aliases read as Ekavian or Ikavian but are never emitted and never make a form ambiguous", () => {
+  const data = require("../src/dialect-data.js");
+  assert.ok(data.INPUT_ALIASES.length >= 30);
+  assert.deepEqual(Array.from(data.SOURCES.inputAliases.unresolved), []);
+  const allForms = new Set(data.GROUPS.flatMap((forms) => forms.filter(Boolean)));
+  const ambiguousEkavian = new Set(data.SOURCES.ambiguities.ekavian);
+  for (const [alias, groupIndex] of data.INPUT_ALIASES) {
+    const [ekavian, , ikavian] = data.GROUPS[groupIndex];
+    assert.equal(allForms.has(alias), false, `${alias} must not be a group form`);
+    assert.equal(ambiguousEkavian.has(ekavian), false, `${alias} points at ambiguous Ekavian ${ekavian}`);
+    assert.equal(converter.convertDialectLatin(alias, "ekavian"), ekavian, `${alias} -> ekavian`);
+    assert.equal(converter.convertDialectLatin(alias, "ikavian"), ikavian || alias, `${alias} -> ikavian`);
+    assert.equal(converter.convertDialectLatin(alias, "ijekavian"), alias, `${alias} is not rewritten`);
+    // The aliased group's Ijekavian output is its canonical form, never the alias.
+    assert.notEqual(converter.convertDialectLatin(ekavian, "ijekavian"), alias);
+  }
+});
+
+test("input aliases keep the source casing, work from Cyrillic and are not touched when targeting Ijekavian", () => {
+  assert.equal(converter.convertText("Sjedjela je, SJEDJELI su.", dialect("ekavian")), "Sedela je, SEDELI su.");
+  assert.equal(converter.convertText("Сједјела је.", dialect("ekavian", "latin")), "Sedela je.");
+  assert.equal(converter.convertText("Сједјела је.", dialect("ijekavian")), "Сједјела је.");
+  assert.equal(converter.convertText("Sjedjela je.", dialect("ijekavian")), "Sjedjela je.");
+  assert.equal(converter.convertText("Sedela je.", dialect("ijekavian")), "Sjedila je.");
+});
+
+test("Ekavian video converts to vidio only as the verb, never as the noun", () => {
+  const ije = (text) => converter.convertText(text, dialect("ijekavian"));
+  const verb = [
+    ["Video sam ga juče.", "Vidio sam ga juče."],
+    ["Nisam video ništa.", "Nisam vidio ništa."],
+    ["On je video.", "On je vidio."],
+    ["Ko je video?", "Ko je vidio?"],
+    ["Da li je to video Marko?", "Da li je to vidio Marko?"],
+    ["Marko je ga video.", "Marko je ga vidio."],
+    ["Video ga je na ulici.", "Vidio ga je na ulici."],
+    ["Bih video više.", "Bih vidio više."],
+    ["Mi smo video sve.", "Mi smo vidio sve."],
+    ["Video je kako pada kiša.", "Vidio je kako pada kiša."],
+    ["Видео сам га јуче.", "Vidio sam ga juče."],
+    ["Није видео ништа.", "Nije vidio ništa."]
+  ];
+  for (const [input, expected] of verb) {
+    const target = /\p{Script=Cyrillic}/u.test(input) ? dialect("ijekavian", "latin") : dialect("ijekavian");
+    assert.equal(converter.convertText(input, target), expected, input);
+  }
+  const noun = [
+    "Pogledajte video.",
+    "Video igra je zanimljiva.",
+    "Video snimak je objavljen.",
+    "Novi video je objavljen.",
+    "Taj video je gledan milion puta.",
+    "Kratki video je viralan.",
+    "Video konferencija je sutra.",
+    "Imamo video nadzor u zgradi.",
+    "Video"
+  ];
+  for (const input of noun) assert.equal(ije(input), input, input);
+  assert.equal(converter.convertText("Pogledaj video", dialect("ijekavian", "cyrillic")), "Погледај видео");
+  assert.equal(converter.convertText("Видео снимак", dialect("ijekavian", "latin")), "Video snimak");
+  assert.equal(converter.convertText("Video sam novi video.", dialect("ikavian")), "Vidija sam novi video.");
+  assert.equal(converter.convertText("Pogledajte video. Video sam ga.", dialect("ijekavian")), "Pogledajte video. Vidio sam ga.");
+});
+
+test("Ijekavian vidio stays the verb in every direction", () => {
+  assert.equal(converter.convertText("Vidio sam novi video.", dialect("ekavian")), "Video sam novi video.");
+  assert.equal(converter.convertText("Vidio sam", dialect("ikavian")), "Vidija sam");
 });

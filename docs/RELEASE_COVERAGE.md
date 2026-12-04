@@ -89,7 +89,10 @@ Automated checks (offline, `npm run check`; passed 142/142 on the tagged tree
 - Permission surface: generated Chromium, Edge, Firefox and Safari manifests were
   diffed against `git HEAD` and are byte-identical apart from the version.
 
-Needs a manual smoke test (not covered by automation, installed package only):
+Needs a manual smoke test (installed package only). `npm run test:extension-smoke`
+automates the toggle steps below against a local page and passed 9/9 in headless
+Chrome 158 and Firefox 161 on Linux on 2026-12-04; the manual pass on a real news
+page remains:
 
 - Options toggle **Prilagođeni nazivi stranih glavnih gradova** on and off on a
   Croatian news page, for example an index.hr article that mentions Washington,

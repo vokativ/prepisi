@@ -5,6 +5,321 @@
       "ekavian": "preko",
       "ijekavian": "prijeko",
       "reason": "Semantic lookalikes: ordinary preko is not the Ekavian counterpart of prijeko."
+    },
+    {
+      "ekavian": "redosled",
+      "ijekavian": "redosljed",
+      "reason": "RSJ 2011 p.1128: редослед јек. редослијед. COMtext's redosljed is replaced by redoslijed (reviewed lemma pair redosled/redoslijed).",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "redosledu",
+      "ijekavian": "redosljedu",
+      "reason": "RSJ 2011 p.1128: редослед јек. редослијед. COMtext surface form replaced by redoslijedu.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "tromesečje",
+      "ijekavian": "tromjesječje",
+      "reason": "RSJ 2011 p.1317: тромесечје јек. тромјесечје. COMtext's tromjesječje is a misspelling; replaced by tromjesečje.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "tromesečju",
+      "ijekavian": "tromjesječju",
+      "reason": "RSJ 2011 p.1317: тромесечје јек. тромјесечје. COMtext surface form replaced by tromjesečju.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "usled",
+      "ijekavian": "usljed",
+      "reason": "RSJ 2011 p.1383 lists both усљед and услијед; Ijekavian output stays Croatian-style, so COMtext usled/usljed is replaced by usled/uslijed (approved lemma pair).",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "preseče",
+      "ijekavian": "presječe",
+      "reason": "RSJ 2011 p.1008: пресећи aor./pres. 3sg пресече јек. пресијече. The pair came from the vocative of the noun presek and is replaced by preseče/presiječe.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "sedila",
+      "ijekavian": "sjedila",
+      "reason": "RSJ 2011 p.1185-1186: sedila is a form of седити (sijediti 'make grey'), not of седети/sjediti; replaced by the surface rows sedela/sjedila and sedila/sijedila.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "sedile",
+      "ijekavian": "sjedile",
+      "reason": "RSJ 2011 p.1185-1186: sedile is a form of седити (sijediti), replaced by sedele/sjedile and sedile/sijedile.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "sedili",
+      "ijekavian": "sjedili",
+      "reason": "RSJ 2011 p.1185-1186: sedili is a form of седити (sijediti), replaced by sedeli/sjedili and sedili/sijedili.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "sedilo",
+      "ijekavian": "sjedilo",
+      "reason": "RSJ 2011 p.1185-1186: sedilo is a form of седити (sijediti), replaced by sedelo/sjedilo and sedilo/sijedilo.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "sedio",
+      "ijekavian": "sjedio",
+      "reason": "RSJ 2011 p.1185-1186: sedio is a form of седити (sijediti); sjedio belongs to sedeo (sedeti), which keeps sedeo/sjedio and makes sjedio unambiguous.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "presecimo",
+      "ijekavian": "presjecimo",
+      "reason": "RSJ 2011 p.1008: imperative of пресећи is пресијеци (-мо, -те); replaced by presecimo/presijecimo.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "presecite",
+      "ijekavian": "presjecite",
+      "reason": "RSJ 2011 p.1008: imperative of пресећи is пресијеци (-мо, -те); replaced by presecite/presijecite.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "svetlilo",
+      "ijekavian": "svijetlilo",
+      "reason": "RSJ 2011 p.1178: светлило јек. свјетлило. The pair came from the verb svetliti; replaced by svetlilo/svjetlilo.",
+      "source": "rsj-2011-owner-review",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "smene",
+      "ijekavian": "smijene",
+      "reason": "Surface homograph, not a rejected lemma: the approved verb pair smeniti/smijeniti (RSJ 2011 p.1220) would make Ekavian smene ambiguous with the noun smena/smjena (RSJ 2011 p.1220). The pre-existing noun mapping smene/smjene is kept.",
+      "source": "approval-collision-guard",
+      "reviewer": "round8-1 (pending owner confirmation)"
+    },
+    {
+      "ekavian": "smeni",
+      "ijekavian": "smijeni",
+      "reason": "Surface homograph: approved smeniti/smijeniti (RSJ 2011 p.1220) collides with the existing smeni/smjeni; the pre-existing mapping is kept.",
+      "source": "approval-collision-guard",
+      "reviewer": "round8-1 (pending owner confirmation)"
+    },
+    {
+      "ekavian": "smeška",
+      "ijekavian": "smiješka",
+      "reason": "Surface homograph: approved smešak/smiješak (RSJ 2011 p.1221) collides with the existing smeška/smješka; the pre-existing mapping is kept.",
+      "source": "approval-collision-guard",
+      "reviewer": "round8-1 (pending owner confirmation)"
+    },
+    {
+      "ekavian": "razmene",
+      "ijekavian": "razmijene",
+      "reason": "Surface homograph: the approved verb pair razmeniti/razmijeniti (RSJ 2011 p.1099) would make Ekavian razmene ambiguous with the noun razmena/razmjena (RSJ 2011 p.1099). The pre-existing noun mapping razmene/razmjene is kept.",
+      "source": "approval-collision-guard",
+      "reviewer": "round8-1 (pending owner confirmation)"
+    },
+    {
+      "ekavian": "svetlim",
+      "ijekavian": "svjetlim",
+      "reason": "Surface homograph: approved svetlo/svjetlo (RSJ 2011 p.1178) collides with the existing adjective/verb mapping svetlim/svijetlim; the pre-existing mapping is kept.",
+      "source": "approval-collision-guard",
+      "reviewer": "round8-1 (pending owner confirmation)"
+    },
+    {
+      "ekavian": "blesak",
+      "ijekavian": "bljesak",
+      "reason": "RSJ 2011 p.89: blesak јек. blijesak; bljesak (Croatian) is accepted as an input alias of blesak and the output stays blijesak",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "boleti",
+      "ijekavian": "boliti",
+      "reason": "RSJ 2011 p.97: boleti јек. boljeti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "breg",
+      "ijekavian": "brig",
+      "reason": "RSJ 2011 p.104: breg јек. brijeg",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "cena",
+      "ijekavian": "cina",
+      "reason": "RSJ 2011 p.1452: cena јек. cijena",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "deva",
+      "ijekavian": "diva",
+      "reason": "RSJ 2011 p.242: deva јек. djeva",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "izleteti",
+      "ijekavian": "izletiti",
+      "reason": "RSJ 2011 p.442: izleteti јек. izletjeti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "lečiti",
+      "ijekavian": "ličiti",
+      "reason": "RSJ 2011 p.624: lečiti јек. liječiti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "lek",
+      "ijekavian": "lik",
+      "reason": "RSJ 2011 p.619: lek јек. lijek",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "mena",
+      "ijekavian": "mina",
+      "reason": "RSJ 2011 p.682: mena јек. mijena",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "meriti",
+      "ijekavian": "miriti",
+      "reason": "RSJ 2011 p.684: meriti јек. mjeriti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "mesni",
+      "ijekavian": "misni",
+      "reason": "RSJ 2011 p.686: mesni јек. mjesni",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "nameriti",
+      "ijekavian": "namiriti",
+      "reason": "RSJ 2011 p.762: nameriti јек. namjeriti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "namernica",
+      "ijekavian": "namirnica",
+      "reason": "RSJ 2011 p.762: namernica јек. namjernica",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "nasleđe",
+      "ijekavian": "naslijeđe",
+      "reason": "RSJ 2011 p.778: nasleđe јек. nasljeđe; naslijeđe (Croatian) is accepted as an input alias of nasleđe and the output stays nasljeđe",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "opusteti",
+      "ijekavian": "opustiti",
+      "reason": "RSJ 2011 p.869: opusteti јек. opustjeti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "pomeriti",
+      "ijekavian": "pomiriti",
+      "reason": "RSJ 2011 p.954: pomeriti јек. pomjeriti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "pre",
+      "ijekavian": "pri",
+      "reason": "RSJ 2011 p.986: pre јек. prije",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "premer",
+      "ijekavian": "premijer",
+      "reason": "RSJ 2011 p.1001: premer јек. premjer",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "seći",
+      "ijekavian": "sići",
+      "reason": "RSJ 2011 p.1193: seći јек. sjeći",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "sediti",
+      "ijekavian": "sjediti",
+      "reason": "RSJ 2011 p.1186: sediti јек. sijediti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "setan",
+      "ijekavian": "sitan",
+      "reason": "RSJ 2011 p.1193: setan јек. sjetan",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "setno",
+      "ijekavian": "sitno",
+      "reason": "RSJ 2011 p.1193: setno јек. sjetno",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "svetlo",
+      "ijekavian": "svijetlo",
+      "reason": "RSJ 2011 p.1178: svetlo јек. svjetlo; svijetlo (adjective) is accepted as an input alias of svetlo and the output stays svjetlo",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "uleteti",
+      "ijekavian": "uletiti",
+      "reason": "RSJ 2011 p.1362: uleteti јек. uletjeti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "veriti",
+      "ijekavian": "viriti",
+      "reason": "RSJ 2011 p.132: veriti јек. vjeriti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "voleti",
+      "ijekavian": "voliti",
+      "reason": "RSJ 2011 p.156: voleti јек. voljeti",
+      "source": "jat-reviews",
+      "reviewer": "owner-rsj-2011"
     }
   ]
 }

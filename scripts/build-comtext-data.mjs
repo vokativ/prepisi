@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadBlockedPairs, pairKey } from "./lib/blocked-pairs.mjs";
 
 const COMMIT = "ee8c2432fb4229012a3cb396b7823639216fc3da";
 const BASE_URL = `https://raw.githubusercontent.com/ICEF-NLP/COMtext.SR/${COMMIT}/data`;
@@ -26,7 +27,7 @@ function tokens(conllu) {
     });
 }
 
-function compile(ekavianText, ijekavianText) {
+function compile(ekavianText, ijekavianText, blocked) {
   const ekavian = tokens(ekavianText);
   const ijekavian = tokens(ijekavianText);
   if (ekavian.length !== ijekavian.length) {
@@ -45,12 +46,16 @@ function compile(ekavianText, ijekavianText) {
     const ekForm = ek.form.toLocaleLowerCase("sr");
     const ijForm = ij.form.toLocaleLowerCase("sr");
     if (ekForm === ijForm || !/^\p{L}+$/u.test(ekForm) || !/^\p{L}+$/u.test(ijForm)) continue;
-    const key = `${ekForm}\u0000${ijForm}`;
-    pairOccurrences.set(key, (pairOccurrences.get(key) || 0) + 1);
+    // Reviewed rejections (data/jat-discovery/blocked.json) override the corpus.
+    if (!blocked.has(pairKey(ekForm, ijForm))) {
+      const key = `${ekForm}\u0000${ijForm}`;
+      pairOccurrences.set(key, (pairOccurrences.get(key) || 0) + 1);
+    }
 
     const ekLemma = ek.lemma.toLocaleLowerCase("sr");
     const ijLemma = ij.lemma.toLocaleLowerCase("sr");
-    if (ekLemma !== ijLemma && /^\p{L}+$/u.test(ekLemma) && /^\p{L}+$/u.test(ijLemma)) {
+    if (ekLemma !== ijLemma && /^\p{L}+$/u.test(ekLemma) && /^\p{L}+$/u.test(ijLemma) &&
+      !blocked.has(pairKey(ekLemma, ijLemma))) {
       const lemmaKey = `${ekLemma}\u0000${ijLemma}`;
       lemmaPairOccurrences.set(lemmaKey, (lemmaPairOccurrences.get(lemmaKey) || 0) + 1);
     }
@@ -118,8 +123,8 @@ const [ekavianText, ijekavianText] = await Promise.all([
   download(SOURCES.ekavian),
   download(SOURCES.ijekavian)
 ]);
-const compiled = compile(ekavianText, ijekavianText);
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const compiled = compile(ekavianText, ijekavianText, await loadBlockedPairs(projectRoot));
 const outputDirectory = path.join(projectRoot, "src", "generated");
 const outputPath = path.join(outputDirectory, "comtext-pairs.js");
 await mkdir(outputDirectory, { recursive: true });

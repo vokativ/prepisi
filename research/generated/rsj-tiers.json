@@ -1,0 +1,451 @@
+{
+  "recovery": {
+    "description": "variant-slot -eo/-io pairs withheld because a form also has a reading outside its own lemmas, and strict -eo/-io rows with the same property (reported, kept)",
+    "recoveredPairs": 1733,
+    "droppedAmbiguousParticiples": [
+      {
+        "ekavian": "boleo",
+        "ijekavian": "bolio",
+        "ikavian": null,
+        "readings": [
+          "bolio: boliti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "doživeo",
+        "ijekavian": "doživio",
+        "ikavian": null,
+        "readings": [
+          "doživio: doživiti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "goreo",
+        "ijekavian": "gorio",
+        "ikavian": null,
+        "readings": [
+          "gorio: goriti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "izgoreo",
+        "ijekavian": "izgorio",
+        "ikavian": null,
+        "readings": [
+          "izgorio: izgoriti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "opusteo",
+        "ijekavian": "opustio",
+        "ikavian": null,
+        "readings": [
+          "opustio: opustiti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "oživeo",
+        "ijekavian": "oživio",
+        "ikavian": null,
+        "readings": [
+          "oživio: oživiti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "poskupeo",
+        "ijekavian": "poskupio",
+        "ikavian": null,
+        "readings": [
+          "poskupio: poskupiti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "poštedeo",
+        "ijekavian": "poštedio",
+        "ikavian": null,
+        "readings": [
+          "poštedio: poštediti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "poželeo",
+        "ijekavian": "poželio",
+        "ikavian": null,
+        "readings": [
+          "poželio: poželiti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "smrdeo",
+        "ijekavian": "smrdio",
+        "ikavian": null,
+        "readings": [
+          "smrdio: smrditi Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "stideo",
+        "ijekavian": "stidio",
+        "ikavian": null,
+        "readings": [
+          "stidio: stiditi Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "šuteo",
+        "ijekavian": "šutio",
+        "ikavian": null,
+        "readings": [
+          "šutio: šutiti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "umeo",
+        "ijekavian": "umio",
+        "ikavian": null,
+        "readings": [
+          "umio: umiti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "video",
+        "ijekavian": "vidio",
+        "ikavian": null,
+        "readings": [
+          "video: video Ncmsan",
+          "video: video Ncmsn",
+          "video: video Ncmsv"
+        ]
+      },
+      {
+        "ekavian": "voleo",
+        "ijekavian": "volio",
+        "ikavian": null,
+        "readings": [
+          "volio: voliti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "zastareo",
+        "ijekavian": "zastario",
+        "ikavian": null,
+        "readings": [
+          "zastario: zastariti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "žudeo",
+        "ijekavian": "žudio",
+        "ikavian": null,
+        "readings": [
+          "žudio: žuditi Vmp-sm"
+        ]
+      }
+    ],
+    "strictParticipleAudit": [
+      {
+        "ekavian": "smeo",
+        "ijekavian": "smio",
+        "origin": "reviewed-surface",
+        "readings": [
+          "smeo: smesti Vmp-sm",
+          "smeo: smeti Vmp-sm",
+          "smio: smeti Vmp-sm",
+          "smio: smjeti Vmp-sm"
+        ]
+      },
+      {
+        "ekavian": "vredeo",
+        "ijekavian": "vrijedio",
+        "origin": "reviewed-surface",
+        "readings": [
+          "vrijedio: vrediti Vmp-sm",
+          "vrijedio: vrijediti Vmp-sm"
+        ]
+      }
+    ]
+  },
+  "reference": {
+    "source": "Matica srpska, Речник српскога језика, 2011 (reference; pairs confirmed/generated from open sources)",
+    "entries": 3469,
+    "usable": 3455,
+    "excluded": {
+      "nonLetterLemma": 14,
+      "identicalLemmas": 0,
+      "blocked": 0,
+      "duplicate": 0
+    }
+  },
+  "tierA": {
+    "source": "rsj-2011",
+    "entriesWithBothLemmasInLexicons": 1687,
+    "lemmaPairsOnlyRsjSupplies": 2892,
+    "lemmaPairsExpanded": 1136,
+    "surfaceCandidates": 17552,
+    "alreadyPresent": 102,
+    "surfacePairsAdded": 16876,
+    "dropped": {
+      "marked": 304,
+      "blocked": 1,
+      "reserved": 1,
+      "ekavianCollision": 75,
+      "ijekavianCollision": 0,
+      "crossDialect": 0,
+      "ikavianForm": 0,
+      "reviewedSurface": 0,
+      "ikavianShadow": 0,
+      "homograph": 87,
+      "notJatRelated": 12,
+      "ambiguousParticiple": 94,
+      "ambiguousReading": 0
+    }
+  },
+  "tierB": {
+    "source": "rsj-2011-generated",
+    "entriesGenerated": 1768,
+    "entriesWithoutPairs": 5,
+    "entriesExpandedByTierA": 1687,
+    "attestedCandidates": 3396,
+    "alreadyPresent": 336,
+    "surfacePairsAdded": 2797,
+    "dropped": {
+      "marked": 0,
+      "blocked": 0,
+      "reserved": 0,
+      "ekavianCollision": 76,
+      "ijekavianCollision": 1,
+      "crossDialect": 0,
+      "ikavianForm": 0,
+      "reviewedSurface": 0,
+      "ikavianShadow": 0,
+      "homograph": 116,
+      "notJatRelated": 24,
+      "ambiguousParticiple": 38,
+      "ambiguousReading": 8
+    }
+  },
+  "tierC": {
+    "shipped": false,
+    "description": "core-family generated pairs of Tier B entries with neither form attested in srLex or hrLex",
+    "candidates": 12922,
+    "alreadyPresent": 0,
+    "wouldAdd": 12573,
+    "dropped": {
+      "marked": 0,
+      "blocked": 0,
+      "reserved": 0,
+      "ekavianCollision": 120,
+      "ijekavianCollision": 6,
+      "crossDialect": 0,
+      "ikavianForm": 0,
+      "reviewedSurface": 0,
+      "ikavianShadow": 0,
+      "homograph": 1,
+      "notJatRelated": 105,
+      "ambiguousParticiple": 117,
+      "ambiguousReading": 0
+    },
+    "sample30": [
+      {
+        "ekavian": "aerosetava",
+        "ijekavian": "aerosjetava",
+        "rsjLemma": "aerosetva / aerosjetva",
+        "rsjPage": 20
+      },
+      {
+        "ekavian": "beloruni",
+        "ijekavian": "bjeloruni",
+        "rsjLemma": "belorun / bjelorun",
+        "rsjPage": 73
+      },
+      {
+        "ekavian": "blagorečivih",
+        "ijekavian": "blagorječivih",
+        "rsjLemma": "blagorečiv / blagorječiv",
+        "rsjPage": 87
+      },
+      {
+        "ekavian": "cevozupci",
+        "ijekavian": "cjevozupci",
+        "rsjLemma": "cevozubac / cjevozubac",
+        "rsjPage": 1451
+      },
+      {
+        "ekavian": "deteubicu",
+        "ijekavian": "djeteubicu",
+        "rsjLemma": "deteubica / djeteubica",
+        "rsjPage": 259
+      },
+      {
+        "ekavian": "dosejali",
+        "ijekavian": "dosijali",
+        "rsjLemma": "dosejati / dosijati",
+        "rsjPage": 294
+      },
+      {
+        "ekavian": "gluvonemom",
+        "ijekavian": "gluvonijemom",
+        "rsjLemma": "gluvonem / gluvonijem",
+        "rsjPage": 192
+      },
+      {
+        "ekavian": "ispoprečile",
+        "ijekavian": "ispopriječile",
+        "rsjLemma": "ispoprečiti / ispopriječiti",
+        "rsjPage": 471
+      },
+      {
+        "ekavian": "iznatprosečnim",
+        "ijekavian": "iznatprosječnim",
+        "rsjLemma": "iznatprosečan / iznatprosječan",
+        "rsjPage": 445
+      },
+      {
+        "ekavian": "lemezati",
+        "ijekavian": "ljemezati",
+        "rsjLemma": "lemezati / ljemezati",
+        "rsjPage": 620
+      },
+      {
+        "ekavian": "menljivo",
+        "ijekavian": "mjenljivo",
+        "rsjLemma": "menljiv / mjenljiv",
+        "rsjPage": 683
+      },
+      {
+        "ekavian": "nalepljuj",
+        "ijekavian": "naljepljuj",
+        "rsjLemma": "nalepljivati / naljepljivati",
+        "rsjPage": 760
+      },
+      {
+        "ekavian": "neosetnosti",
+        "ijekavian": "neosjetnosti",
+        "rsjLemma": "neosetnost / neosjetnost",
+        "rsjPage": 806
+      },
+      {
+        "ekavian": "ohladnele",
+        "ijekavian": "ohladnjele",
+        "rsjLemma": "ohladneti / ohladnjeti",
+        "rsjPage": 888
+      },
+      {
+        "ekavian": "pešaljko",
+        "ijekavian": "pješaljko",
+        "rsjLemma": "pešaljka / pješaljka",
+        "rsjPage": 905
+      },
+      {
+        "ekavian": "poplavelo",
+        "ijekavian": "poplavjelo",
+        "rsjLemma": "poplaveti / poplavjeti",
+        "rsjPage": 959
+      },
+      {
+        "ekavian": "pregorevajmo",
+        "ijekavian": "pregorijevajmo",
+        "rsjLemma": "pregorevati / pregorijevati",
+        "rsjPage": 990
+      },
+      {
+        "ekavian": "pripevak",
+        "ijekavian": "pripjevak",
+        "rsjLemma": "pripevak / pripjevak",
+        "rsjPage": 1029
+      },
+      {
+        "ekavian": "proizneli",
+        "ijekavian": "proiznijeli",
+        "rsjLemma": "proizneti / proiznijeti",
+        "rsjPage": 1046
+      },
+      {
+        "ekavian": "rascepkavam",
+        "ijekavian": "rascjepkavam",
+        "rsjLemma": "rascepkavati / rascjepkavati",
+        "rsjPage": 1119
+      },
+      {
+        "ekavian": "razvenčaju",
+        "ijekavian": "razvjenčaju",
+        "rsjLemma": "razvenčati / razvjenčati",
+        "rsjPage": 1089
+      },
+      {
+        "ekavian": "semevodi",
+        "ijekavian": "sjemevodi",
+        "rsjLemma": "semevod / sjemevod",
+        "rsjPage": 1189
+      },
+      {
+        "ekavian": "susedan",
+        "ijekavian": "susjedan",
+        "rsjLemma": "susedan / susjedan",
+        "rsjPage": 1269
+      },
+      {
+        "ekavian": "tetrepskomu",
+        "ijekavian": "tetrijepskomu",
+        "rsjLemma": "tetrepski / tetrijepski",
+        "rsjPage": 1292
+      },
+      {
+        "ekavian": "umerenjačkog",
+        "ijekavian": "umjerenjačkog",
+        "rsjLemma": "umerenjački / umjerenjački",
+        "rsjPage": 1365
+      },
+      {
+        "ekavian": "usredsređenoga",
+        "ijekavian": "usredsrijeđenoga",
+        "rsjLemma": "usredsređen / usredsrijeđen",
+        "rsjPage": 1386
+      },
+      {
+        "ekavian": "veridbenog",
+        "ijekavian": "vjeridbenog",
+        "rsjLemma": "veridbeni / vjeridbeni",
+        "rsjPage": 132
+      },
+      {
+        "ekavian": "voskocedinu",
+        "ijekavian": "voskocjedinu",
+        "rsjLemma": "voskocedina / voskocjedina",
+        "rsjPage": 157
+      },
+      {
+        "ekavian": "zapevci",
+        "ijekavian": "zapijevci",
+        "rsjLemma": "zapevka / zapijevka",
+        "rsjPage": 391
+      },
+      {
+        "ekavian": "zavetnicama",
+        "ijekavian": "zavjetnicama",
+        "rsjLemma": "zavetnica / zavjetnica",
+        "rsjPage": 366
+      }
+    ]
+  },
+  "sizes": {
+    "shipped": {
+      "raw": 1231525,
+      "gzip": 188932
+    },
+    "withoutTierB": {
+      "raw": 1119310,
+      "gzip": 171689
+    },
+    "withoutRsj": {
+      "raw": 405458,
+      "gzip": 64699
+    },
+    "withTierC": {
+      "raw": 1749735,
+      "gzip": 264300
+    }
+  },
+  "outputChangesVersusPreRsj": [],
+  "newlyConvertingForms": 39236
+}

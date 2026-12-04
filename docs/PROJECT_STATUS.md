@@ -32,10 +32,14 @@ logging in: Chrome Web Store 0.9.3 (listing updated 2026-08-27), Firefox AMO
   browser-verified technology-site boundaries, lexicon utils, jat reviews, and
   CLDR territory comparisons).
 - `npm run test:browser-dom`: 12/12 browser-DOM integration checks pass in
-  headless Chrome on macOS. The fixture covers the conversion engine and content
-  controller, including protected text, dynamic insertion, restoration, and
-  frozen portal samples. It does not validate extension installation, manifests,
-  popup controls, or browser permission flows.
+  headless Chrome 158 and Firefox 161 on Linux (2026-12-04). The fixture covers
+  the conversion engine and content controller, including protected text,
+  dynamic insertion, restoration, and frozen portal samples.
+- `npm run test:extension-smoke`: the installed Chromium and Firefox builds pass
+  9/9 each in headless Chrome 158 and Firefox 161 on Linux (2026-12-04): options
+  toggle, popup conversion with capitals on/off, exact Restore. Automation
+  compromises (background popup tab, activeTab via CDP, Firefox portal-host
+  alias) are listed in `scripts/run-extension-smoke.mjs`.
 - All four browser targets build and package successfully (`scripts/verify-build-outputs.mjs`: 24/24 build checks pass; 600 explicit host permission patterns generated for Firefox by source v0.9.3, covering 137 catalog families). This script validates the tokenized `__MSG_extName__` manifest name against the resolved default-locale message rather than a hardcoded literal string.
 - Mozilla `web-ext` 10.6.0 lint: 0 errors, 0 warnings, and 0 notices.
 - Frozen portal fixtures cover RTS, Index.hr, NSPM, Vijesti.me, and Klix.ba.

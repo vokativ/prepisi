@@ -159,7 +159,8 @@ Generated runtime files are intentionally committed so ordinary extension builds
 remain self-contained. Regenerate only the part relevant to a change:
 
 - `npm run build:comtext` downloads the two files pinned in
-  `scripts/build-comtext-data.mjs` and rewrites `src/generated/comtext-pairs.js`;
+  `scripts/build-comtext-data.mjs`, drops pairs listed in
+  `data/jat-discovery/blocked.json`, and rewrites `src/generated/comtext-pairs.js`;
 - `npm run build:lexicons` rewrites `src/generated/lexicon-pairs.js`;
 - `npm run build:data` imports reviews, refreshes COMtext, repeats jat discovery,
   and rebuilds the lexicon output;

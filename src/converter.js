@@ -139,21 +139,38 @@
     ["pesma", "pjesma", "pisma"], ["pesme", "pjesme", "pisme"]
   ]);
 
-  const DIALECT_GROUPS = dialectData?.GROUPS || LEGACY_DIALECT_GROUPS;
-  const DIALECT_FAMILIES = dialectData?.FAMILIES || Object.freeze([]);
-  const DIALECT_SOURCES = dialectData?.SOURCES || Object.freeze({});
   const DIALECTS = Object.freeze(["ekavian", "ijekavian", "ikavian"]);
-  const DIALECT_INDEX = Object.fromEntries(DIALECTS.map((dialect) => [dialect, new Map()]));
 
-  DIALECT_GROUPS.forEach((forms, groupIndex) => {
-    forms.forEach((form, dialectIndex) => {
-      if (!form) return;
-      const map = DIALECT_INDEX[DIALECTS[dialectIndex]];
-      const current = map.get(form);
-      if (current === undefined || current === groupIndex) map.set(form, groupIndex);
-      else map.set(form, null);
+  // Built on the first conversion that targets a dialect (or first read of the
+  // exported DIALECT_* data): script-only use never pays for it. With the
+  // reviewed data file the index is the one dialect-data.js already built and
+  // validated; the legacy fallback builds its own.
+  let dialectState = null;
+  function getDialectState() {
+    if (dialectState) return dialectState;
+    if (dialectData) {
+      dialectState = {
+        groups: dialectData.GROUPS,
+        index: dialectData.INDEX,
+        // Input-only Ijekavian spellings (alias -> group index) validated by
+        // dialect-data.js. They are read like an Ijekavian form but never emitted.
+        aliases: new Map(dialectData.INPUT_ALIASES)
+      };
+      return dialectState;
+    }
+    const index = Object.fromEntries(DIALECTS.map((dialect) => [dialect, new Map()]));
+    LEGACY_DIALECT_GROUPS.forEach((forms, groupIndex) => {
+      forms.forEach((form, dialectIndex) => {
+        if (!form) return;
+        const map = index[DIALECTS[dialectIndex]];
+        const current = map.get(form);
+        if (current === undefined || current === groupIndex) map.set(form, groupIndex);
+        else map.set(form, null);
+      });
     });
-  });
+    dialectState = { groups: LEGACY_DIALECT_GROUPS, index, aliases: new Map() };
+    return dialectState;
+  }
 
   const DEFAULT_PROTECTED_TERMS = Object.freeze([
     "Google", "YouTube", "Facebook", "Instagram", "WhatsApp", "Microsoft",
@@ -631,17 +648,23 @@
 
   function convertDialectLatin(word, targetDialect) {
     if (!DIALECTS.includes(targetDialect)) return word;
+    const { groups, index, aliases } = getDialectState();
     const lower = word.toLocaleLowerCase("sr");
     let groupIndex;
     for (const dialect of DIALECTS) {
-      const candidate = DIALECT_INDEX[dialect].get(lower);
+      const candidate = index[dialect].get(lower);
       if (candidate !== undefined && candidate !== null) {
         groupIndex = candidate;
         break;
       }
     }
-    if (groupIndex === undefined) return word;
-    const target = DIALECT_GROUPS[groupIndex][DIALECTS.indexOf(targetDialect)];
+    if (groupIndex === undefined) {
+      groupIndex = aliases.get(lower);
+      // An alias is already Ijekavian; it is left alone rather than rewritten
+      // to the group's canonical spelling.
+      if (groupIndex === undefined || targetDialect === "ijekavian") return word;
+    }
+    const target = groups[groupIndex][DIALECTS.indexOf(targetDialect)];
     return target ? applyCase(word, target) : word;
   }
 
@@ -894,6 +917,85 @@
     return ranges.sort((a, b) => a.start - b.start);
   }
 
+  // Ekavian forms that are also another word and convert only in their
+  // converting reading. Keyed by lowercase Latin Ekavian form. The form converts
+  // when, in the same clause (no punctuation between the words), an adjacent
+  // word, or one past a single intervening clitic, is in `triggers`, unless an
+  // adjacent word in `blockers` (before) or `blockersAfter` (after) marks the
+  // other reading. Anything else stays unchanged.
+  const AUXILIARY_BITI = [
+    "sam", "si", "je", "smo", "ste", "su", "nisam", "nisi", "nije", "nismo", "niste",
+    "nisu", "bih", "bi", "bismo", "biste"
+  ];
+  const HOMOGRAPH_CONTEXT_RULES = new Map([
+    // video: l-participle of videti (vidio, vidija) or the noun (video snimak).
+    ["video", Object.freeze({
+      triggers: new Set(AUXILIARY_BITI),
+      clitics: new Set([
+        "ga", "je", "ih", "ju", "se", "mu", "im", "joj", "nas", "vas", "me", "te", "nam",
+        "vam", "mi", "ti", "li", "to"
+      ]),
+      blockersBefore: new Set([
+        "novi", "ovaj", "taj", "onaj", "jedan", "kratki", "dugi", "kratak", "dugačak",
+        "moj", "tvoj", "njegov", "njen", "naš", "vaš", "njihov", "prvi", "drugi", "treći",
+        "poslednji", "sledeći", "isti", "svaki", "koji", "neki", "bilo", "ovakav", "takav",
+        "viralni", "viralan", "omiljeni", "dobar", "loš", "zanimljiv", "popularan", "ceo",
+        "ovaj", "ovom", "tom", "onom", "originalni", "službeni", "zvanični", "javni", "živi",
+        "snimljeni", "dodatni", "kompletan", "kompletni", "cijeli", "ovogodišnji", "poznati"
+      ]),
+      blockersAfter: new Set([
+        "snimak", "igra", "zapis", "poziv", "kamera", "nadzor", "klip", "link", "materijal",
+        "sadržaj", "prenos", "konferencija", "spot", "format", "streaming", "stream",
+        "platforma", "uređaj", "kartica", "tutorijal", "lekcija", "reklama", "poruka",
+        "razgovor", "chat", "čet", "produkcija", "umetnost", "art", "montaža", "editor",
+        "plejer", "player", "tehnika", "signal", "mreža", "adapter", "izlaz", "ulaz", "projektor"
+      ])
+    })]
+  ]);
+
+  function clauseNeighbours(text, start, end, count) {
+    const read = (word) => (CYRILLIC_RE.test(word) ? cyrillicToLatin(word) : word).toLocaleLowerCase("sr");
+    const before = [];
+    const windowBefore = text.slice(Math.max(0, start - 80), start);
+    const matchesBefore = Array.from(windowBefore.matchAll(WORD_RE));
+    let position = windowBefore.length;
+    for (let i = matchesBefore.length - 1; i >= 0 && before.length < count; i--) {
+      const match = matchesBefore[i];
+      if (!/^\s*$/.test(windowBefore.slice(match.index + match[0].length, position))) break;
+      before.push(read(match[0]));
+      position = match.index;
+    }
+    const after = [];
+    const windowAfter = text.slice(end, end + 80);
+    position = 0;
+    for (const match of windowAfter.matchAll(WORD_RE)) {
+      if (after.length >= count || !/^\s*$/.test(windowAfter.slice(position, match.index))) break;
+      after.push(read(match[0]));
+      position = match.index + match[0].length;
+    }
+    return { before, after };
+  }
+
+  function homographConverts(text, start, end, latinLower) {
+    const rule = HOMOGRAPH_CONTEXT_RULES.get(latinLower);
+    if (rule === undefined) return true;
+    const { before, after } = clauseNeighbours(text, start, end, 2);
+    if (rule.blockersBefore.has(before[0]) || rule.blockersAfter.has(after[0])) return false;
+    return [before, after].some((side) =>
+      rule.triggers.has(side[0]) || (rule.clitics.has(side[0]) && rule.triggers.has(side[1])));
+  }
+
+  const HOMOGRAPH_LENGTHS = new Set(Array.from(HOMOGRAPH_CONTEXT_RULES.keys(), (form) => form.length));
+
+  // True when the word is a homograph whose converting reading the context
+  // does not support, so dialect conversion must leave it as written.
+  function isHomographKeptForContext(text, match, options) {
+    if (options.targetDialect === "original" || !HOMOGRAPH_LENGTHS.has(match[0].length)) return false;
+    const latinLower = (CYRILLIC_RE.test(match[0]) ? cyrillicToLatin(match[0]) : match[0]).toLocaleLowerCase("sr");
+    return HOMOGRAPH_CONTEXT_RULES.has(latinLower)
+      && !homographConverts(text, match.index, match.index + match[0].length, latinLower);
+  }
+
   function convertUnprotectedTextDetailed(text, options) {
     let cursor = 0;
     let output = "";
@@ -903,7 +1005,11 @@
       if (match.index < phraseEnd) continue;
       output += text.slice(cursor, match.index);
       const phrase = CYRILLIC_RE.test(match[0]) ? matchRussianPhrase(text, match.index) : null;
-      const converted = phrase ? renderLatin(phrase.latin, "cyrillic", options) : convertWordDetailed(match[0], options);
+      let converted;
+      if (phrase) converted = renderLatin(phrase.latin, "cyrillic", options);
+      else if (isHomographKeptForContext(text, match, options)) {
+        converted = convertWordDetailed(match[0], { ...options, targetDialect: "original" });
+      } else converted = convertWordDetailed(match[0], options);
       const length = phrase ? phrase.length : match[0].length;
       phraseEnd = match.index + length;
       const start = output.length;
@@ -975,9 +1081,9 @@
     normaliseOptions,
     DEFAULT_PROTECTED_TERMS,
     DEFAULT_CASE_SENSITIVE_TERMS,
-    DIALECT_GROUPS,
-    DIALECT_FAMILIES,
-    DIALECT_SOURCES
+    get DIALECT_GROUPS() { return getDialectState().groups; },
+    get DIALECT_FAMILIES() { return dialectData?.FAMILIES || Object.freeze([]); },
+    get DIALECT_SOURCES() { return dialectData?.SOURCES || Object.freeze({}); }
   });
 
   root.PrepisiConverter = api;

@@ -194,6 +194,85 @@ export function generateIToECandidates(ijekavianLemma) {
   return Object.freeze(results);
 }
 
+// Ekavian -eo corresponds to Ijekavian -io where the vowel stood before a
+// final *l* (video/vidio, sedeo/sjedio, deo/dio, ceo/cio; Pravopis 2010
+// §§6-12, pp. 22-29). Only a word-final -io qualifies. The stem keeps the
+// ordinary ije/je -> e rule (sjedio -> sedeo), so a mask of 0 is allowed.
+// Inflected surface forms only: lemma discovery never uses this rule.
+export function generateParticipleCandidates(ijekavianForm) {
+  const word = normalise(ijekavianForm);
+  if (word.length < 3 || !word.endsWith("io")) return Object.freeze([]);
+  const stem = word.slice(0, -2);
+  const segments = jatSegments(stem);
+  if (segments.length > 8) return Object.freeze([]);
+  const candidates = new Map();
+  for (let mask = 0; mask < (1 << segments.length); mask += 1) {
+    const ekavian = `${replaceSegments(stem, segments, mask, "e")}eo`;
+    if (!candidates.has(ekavian)) {
+      candidates.set(ekavian, Object.freeze({
+        ekavian,
+        ijekavian: word,
+        ikavianSuggestion: `${replaceSegments(stem, segments, mask, "i")}io`,
+        rule: "io→eo"
+      }));
+    }
+  }
+  return Object.freeze(Array.from(candidates.values()));
+}
+
+// Pairs the forms of one morphosyntactic slot when either side lists several
+// variants (adjective -og/-oga, -om/-ome/-omu, srLex rows that also carry the
+// Ijekavian spelling). Each Ijekavian form is matched on its own to the single
+// Ekavian form of the slot it can be spelled from (ordinary ije/je -> e, or the
+// -io -> -eo participle rule when no ordinary candidate exists). Nothing is
+// taken from the cross product: an Ijekavian form with no or several candidates
+// is left unpaired and counted in `ambiguous`.
+export function pairVariantSlot(ekavianForms, ijekavianForms) {
+  const pairs = [];
+  let ambiguous = 0;
+  for (const ijekavian of ijekavianForms) {
+    const jat = new Set(generateEkavianCandidates(ijekavian).map((candidate) => candidate.ekavian));
+    let matches = Array.from(ekavianForms).filter((ekavian) => ekavian !== ijekavian && jat.has(ekavian));
+    if (!matches.length) {
+      const participle = new Set(generateParticipleCandidates(ijekavian).map((candidate) => candidate.ekavian));
+      matches = Array.from(ekavianForms).filter((ekavian) => ekavian !== ijekavian && participle.has(ekavian));
+    }
+    if (matches.length === 1) pairs.push(Object.freeze([matches[0], ijekavian]));
+    else if (matches.length > 1) ambiguous += 1;
+  }
+  return Object.freeze({ pairs: Object.freeze(pairs), ambiguous });
+}
+
+// Every difference between an Ekavian form and its Ijekavian partner is a
+// jat reflex: each Ekavian *e* may stand as e, i, je or ije in the partner and
+// every other letter is unchanged (mleko/mlijeko, beležnica/bilježnica,
+// zavejao/zavijao, sedeo/sjedio, ceo/cio). Pairs of a lemma relation that read
+// differently (zavejem/zavijam, mene/mijene) are slot mismatches, not jat.
+const REFLEXES = Object.freeze(["e", "i", "je", "ije"]);
+
+export function isJatReflexRelated(ekavian, ijekavian) {
+  const memo = new Map();
+  const match = (e, i) => {
+    if (e === ekavian.length) return i === ijekavian.length;
+    const key = e * (ijekavian.length + 1) + i;
+    if (memo.has(key)) return memo.get(key);
+    let result = false;
+    if (ekavian[e] !== "e") {
+      result = ekavian[e] === ijekavian[i] && match(e + 1, i + 1);
+    } else {
+      for (const reflex of REFLEXES) {
+        if (ijekavian.startsWith(reflex, i) && match(e + 1, i + reflex.length)) {
+          result = true;
+          break;
+        }
+      }
+    }
+    memo.set(key, result);
+    return result;
+  };
+  return match(0, 0);
+}
+
 export function isAllowedJatPair(ijekavian, ekavian) {
   if (ijekavian === ekavian) return true;
   return generateEkavianCandidates(ijekavian).some((candidate) => candidate.ekavian === ekavian);

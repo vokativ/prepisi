@@ -1,196 +1,133 @@
-import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import {
+  forEachBrowser,
+  launchBrowser,
+  parseBrowserFlag,
+  startStaticServer
+} from "./lib/browser-drivers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 
-// Browser-DOM integration test for the conversion engine and content controller.
+// Browser-DOM integration test for the conversion engine and content controller,
+// run in Chrome and Firefox (--browser=chrome|firefox|all, default all).
 // The fixture loads repository source files directly, so this does not validate
-// extension installation, manifests, popup controls, or browser permissions.
+// extension installation, manifests, popup controls, or browser permissions;
+// `npm run test:extension-smoke` covers the installed extension.
 
-// 1. Start the local fixture server.
-const MIME_TYPES = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json"
-};
+const portalSamples = JSON.parse(fs.readFileSync(path.join(root, "test/fixtures/portal-samples.json"), "utf8"));
 
-const server = http.createServer((req, res) => {
-  const safePath = path.normalize(req.url).replace(/^(\.\.[\/\\])+/, "");
-  const filePath = path.join(root, safePath === "/" ? "test/fixture.html" : safePath);
+// Waits (bounded) for `expression` to become truthy; a timeout is not an error
+// here because the assertion that follows reports the real failure.
+async function settle(page, expression) {
+  await page.waitFor(expression, { timeout: 5000, interval: 50 }).catch(() => {});
+}
 
-  fs.readFile(filePath, (err, data) => {
-    if (err) {
-      res.writeHead(404, { "Content-Type": "text/plain" });
-      res.end("Not Found");
-      return;
-    }
-    const ext = path.extname(filePath);
-    res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
-    res.end(data);
+async function click(page, selector) {
+  await page.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`, { userGesture: true });
+}
+
+const text = (page, selector) => page.evaluate(`document.querySelector(${JSON.stringify(selector)}).innerText`);
+
+async function runChecks(page) {
+  const results = [];
+
+  // Step 1: Initial state check
+  const title = await page.evaluate(`document.querySelector("h1").textContent`);
+  results.push({ test: "Page Title Initialized", pass: title.includes("Probna stranica") });
+
+  // Step 2: Apply Cyrillic + Ijekavian through the fixture harness.
+  await click(page, "#apply-cyr-ijek");
+  await settle(page, `document.querySelector("article").innerText.includes("млијеко")`);
+  const cyrText = await text(page, "article");
+  results.push({ test: "Cyrillic + Ijekavian conversion", pass: cyrText.includes("млијеко") || cyrText.includes("мјесто") });
+  results.push({ test: "Brand Protection (Google/Apple)", pass: cyrText.includes("Google") && cyrText.includes("Apple") && cyrText.includes("GitHub") });
+  results.push({ test: "URL and Email Protection", pass: cyrText.includes("https://primer.rs/mjesto") && cyrText.includes("test@primer.rs") });
+  results.push({ test: "English Span Protection", pass: cyrText.includes("This explicitly English sentence should remain untouched.") });
+  results.push({ test: "Code Block Protection", pass: cyrText.includes('const mjesto = "vrijeme";') });
+
+  // Step 3: Apply Dynamic insertion & conversion
+  await click(page, "#dynamic");
+  await settle(page, `/млијеко|цвијеће|Ново/.test(document.querySelector("#dynamic-output").innerText)`);
+  const dynamicText = await text(page, "#dynamic-output");
+  results.push({
+    test: "Dynamic Content Conversion",
+    pass: dynamicText.includes("млијеко") || dynamicText.includes("цвијеће") || dynamicText.includes("Ново")
   });
-});
 
-await new Promise((resolve) => server.listen(8080, "127.0.0.1", resolve));
-console.log("Local HTTP server running on http://127.0.0.1:8080");
+  // Step 4: Restore Original
+  await click(page, "#restore-original");
+  await settle(page, `document.querySelector("article").innerText.includes("Njegoš čita lepu vest")`);
+  const restoredText = await text(page, "article");
+  results.push({ test: "Exact Text Restoration", pass: restoredText.includes("Njegoš čita lepu vest: mleko stiže u sledeće mesto u ponedeljak.") });
 
-// 2. Spawn headless Chrome. The fixture supplies the code under test directly.
-const chromePath = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const userDataDir = `/tmp/prepisi-browser-dom-${Date.now()}`;
+  // Step 5: Verify Portal Fixtures inside browser DOM
+  for (const sample of portalSamples) {
+    const converted = await page.evaluate(
+      `globalThis.PrepisiConverter.convertText(${JSON.stringify(sample.source)}, ${JSON.stringify(sample.options)})`
+    );
+    results.push({
+      test: `Portal Fixture Offline Conversion (${sample.portal})`,
+      pass: converted === sample.expected
+    });
+  }
+  return results;
+}
 
-const chromeProcess = spawn(chromePath, [
-  "--headless=new",
-  "--remote-debugging-port=9222",
-  `--user-data-dir=${userDataDir}`,
-  "--no-first-run",
-  "--no-default-browser-check"
-], { stdio: "ignore" });
-
-// Wait for CDP port 9222
-let wsUrl = null;
-for (let i = 0; i < 30; i++) {
-  await new Promise((r) => setTimeout(r, 200));
+async function runInBrowser(name, fixtureUrl) {
+  const browser = await launchBrowser(name);
   try {
-    const res = await fetch("http://127.0.0.1:9222/json/version");
-    const data = await res.json();
-    wsUrl = data.webSocketDebuggerUrl;
-    if (wsUrl) break;
-  } catch (e) {
-    // retrying...
+    const page = await browser.newPage(fixtureUrl);
+    const results = await runChecks(page);
+    return { version: browser.version, results };
+  } finally {
+    await browser.close();
   }
 }
 
-if (!wsUrl) {
-  console.error("Failed to connect to Chrome CDP");
-  chromeProcess.kill();
-  server.close();
+const server = await startStaticServer(root);
+console.log(`Local HTTP server running on ${server.origin}`);
+
+const summary = [];
+let failed = false;
+let ran = [];
+try {
+  const requested = parseBrowserFlag(process.argv.slice(2));
+  ({ ran } = await forEachBrowser(requested, async (name) => {
+    console.log(`\n=== Automated Browser-DOM Integration Report: ${name} ===`);
+    try {
+      const { version, results } = await runInBrowser(name, `${server.origin}/test/fixture.html`);
+      console.log(`(${version})`);
+      for (const result of results) {
+        console.log(`[${result.pass ? "PASS" : "FAIL"}] ${result.test}`);
+        if (!result.pass) failed = true;
+      }
+      summary.push({ name, passed: results.filter((r) => r.pass).length, total: results.length });
+    } catch (error) {
+      failed = true;
+      console.error(`[FAIL] ${name} could not run: ${error.stack || error.message}`);
+      summary.push({ name, passed: 0, total: 0, error: error.message });
+    }
+  }));
+} catch (error) {
+  failed = true;
+  console.error(error.message);
+} finally {
+  await server.close();
+}
+
+if (ran.length === 0) {
+  console.error("FAILURE: no browser binary found (install Chrome or Firefox, or set PREPISI_CHROME / PREPISI_FIREFOX).");
   process.exit(1);
 }
-
-console.log("Connected to Chrome CDP:", wsUrl);
-
-// Simple CDP JSON-RPC helper using WebSocket or HTTP Target API
-// Create a new target page
-const createTargetRes = await fetch("http://127.0.0.1:9222/json/new?http://127.0.0.1:8080/test/fixture.html", { method: "PUT" });
-const target = await createTargetRes.json();
-console.log("Opened target page:", target.id, target.url);
-
-// Use WebSocket to evaluate page behavior
-// Use native Node.js WebSocket
-const ws = new WebSocket(target.webSocketDebuggerUrl);
-
-await new Promise((resolve) => ws.addEventListener("open", resolve, { once: true }));
-
-let id = 1;
-function sendCDP(method, params = {}) {
-  return new Promise((resolve, reject) => {
-    const reqId = id++;
-    const handler = (evt) => {
-      const res = JSON.parse(evt.data);
-      if (res.id === reqId) {
-        ws.removeEventListener("message", handler);
-        if (res.error) reject(res.error);
-        else resolve(res.result);
-      }
-    };
-    ws.addEventListener("message", handler);
-    ws.send(JSON.stringify({ id: reqId, method, params }));
-  });
+console.log("");
+for (const entry of summary) {
+  console.log(`${entry.name}: ${entry.passed}/${entry.total} checks passed${entry.error ? ` (error: ${entry.error})` : ""}`);
 }
-
-// Enable Runtime and Page domains
-await sendCDP("Runtime.enable");
-await sendCDP("Page.enable");
-
-// Wait for page load
-await new Promise((r) => setTimeout(r, 1000));
-
-// Verification steps
-const results = [];
-
-// Step 1: Initial state check
-const evalInit = await sendCDP("Runtime.evaluate", {
-  expression: `document.querySelector("h1").textContent`
-});
-results.push({ test: "Page Title Initialized", pass: evalInit.result.value.includes("Probna stranica") });
-
-// Step 2: Apply Cyrillic + Ijekavian through the fixture harness.
-await sendCDP("Runtime.evaluate", {
-  expression: `document.querySelector("#apply-cyr-ijek").click()`
-});
-await new Promise((r) => setTimeout(r, 200));
-
-const evalCyr = await sendCDP("Runtime.evaluate", {
-  expression: `document.querySelector("article").innerText`
-});
-const cyrText = evalCyr.result.value;
-results.push({ test: "Cyrillic + Ijekavian conversion", pass: cyrText.includes("млијеко") || cyrText.includes("мјесто") });
-results.push({ test: "Brand Protection (Google/Apple)", pass: cyrText.includes("Google") && cyrText.includes("Apple") && cyrText.includes("GitHub") });
-results.push({ test: "URL and Email Protection", pass: cyrText.includes("https://primer.rs/mjesto") && cyrText.includes("test@primer.rs") });
-results.push({ test: "English Span Protection", pass: cyrText.includes("This explicitly English sentence should remain untouched.") });
-results.push({ test: "Code Block Protection", pass: cyrText.includes('const mjesto = "vrijeme";') });
-
-// Step 3: Apply Dynamic insertion & conversion
-await sendCDP("Runtime.evaluate", {
-  expression: `document.querySelector("#dynamic").click()`
-});
-await new Promise((r) => setTimeout(r, 500));
-
-const evalDynamic = await sendCDP("Runtime.evaluate", {
-  expression: `document.querySelector("#dynamic-output").innerText`
-});
-const dynamicText = evalDynamic.result.value;
-results.push({
-  test: "Dynamic Content Conversion",
-  pass: dynamicText.includes("млијеко") || dynamicText.includes("цвијеће") || dynamicText.includes("Ново")
-});
-
-// Step 4: Restore Original
-await sendCDP("Runtime.evaluate", {
-  expression: `document.querySelector("#restore-original").click()`
-});
-await new Promise((r) => setTimeout(r, 200));
-
-const evalRestored = await sendCDP("Runtime.evaluate", {
-  expression: `document.querySelector("article").innerText`
-});
-const restoredText = evalRestored.result.value;
-results.push({ test: "Exact Text Restoration", pass: restoredText.includes("Njegoš čita lepu vest: mleko stiže u sledeće mesto u ponedeljak.") });
-
-// Step 5: Verify Portal Fixtures inside browser DOM
-const portalSamples = JSON.parse(fs.readFileSync(path.join(root, "test/fixtures/portal-samples.json"), "utf8"));
-for (const sample of portalSamples) {
-  const evalSample = await sendCDP("Runtime.evaluate", {
-    expression: `globalThis.PrepisiConverter.convertText(${JSON.stringify(sample.source)}, ${JSON.stringify(sample.options)})`
-  });
-  results.push({
-    test: `Portal Fixture Offline Conversion (${sample.portal})`,
-    pass: evalSample.result.value === sample.expected
-  });
-}
-console.log("\n=== Automated Browser-DOM Integration Report ===");
-let allPassed = true;
-for (const res of results) {
-  const status = res.pass ? "PASS" : "FAIL";
-  console.log(`[${status}] ${res.test}`);
-  if (!res.pass) allPassed = false;
-}
-
-// Cleanup
-await fetch(`http://127.0.0.1:9222/json/close/${target.id}`, { method: "POST" });
-ws.close();
-chromeProcess.kill();
-server.close();
-
-console.log("\nServer & Chrome process shut down.");
-if (allPassed) {
-  console.log(`SUCCESS: All ${results.length} browser-DOM integration checks passed.`);
-  process.exit(0);
-} else {
+if (failed) {
   console.error("FAILURE: Some browser-DOM integration checks failed.");
   process.exit(1);
 }
+console.log(`SUCCESS: All browser-DOM integration checks passed in ${ran.join(" and ")}.`);

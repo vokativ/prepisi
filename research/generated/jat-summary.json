@@ -32,15 +32,15 @@
     "ambiguousMsdSlots": 0
   },
   "candidates": 876,
-  "accepted": 58,
-  "known": 195,
-  "review": 623,
-  "manuallyBlocked": 1,
+  "accepted": 59,
+  "known": 537,
+  "review": 280,
+  "manuallyBlocked": 27,
   "ikavianSuggestions": 733,
   "releaseAudit": {
     "passed": true,
-    "acceptedPairsSha256": "1954716791f71534311d9861719d463914094f7c1ac547189c37b209b1ddc4fa",
-    "reviewedOn": "2026-08-11",
-    "reviewer": "Codex implementation audit"
+    "acceptedPairsSha256": "8a4d6f3cc26584381bf8ddf40ca8e326066381fae012ba6e44985d441968206c",
+    "reviewedOn": "2026-12-04",
+    "reviewer": "Project owner (RSJ 2011 candidate review), applied by round8-1"
   }
 }

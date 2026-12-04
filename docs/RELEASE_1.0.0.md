@@ -159,6 +159,9 @@ Safari: **postponed** (Apple Developer Program not enrolled); the
 
 ## Manual smoke test of the new toggle
 
+Automated version of steps 2–4 (Chrome and Firefox, headless, installed build):
+`npm run test:extension-smoke`. The manual run on a real page remains:
+
 Run on Chrome and Firefox desktop with the built 1.0.0 package:
 
 1. Open an Index.hr (or other Croatian news) article that mentions Washington,
@@ -175,7 +178,10 @@ Run on Chrome and Firefox desktop with the built 1.0.0 package:
 - Submitted to the Chrome, Edge and AMO dashboards on 2026-12-04.
 - Created the `v1.0.0` tag and the AMO source archive.
 - Re-check live store versions after approval and before announcing.
-- Manual smoke test of the toggle on Chrome and Firefox desktop remains open (`scripts/run-browser-dom.mjs` is macOS-only).
+- `npm run test:extension-smoke` passed 9/9 in headless Chrome 158 and
+  Firefox 161 on Linux (2026-12-04): installed package, options toggle default
+  on, popup conversion with capitals on and off, exact Restore. A manual pass on
+  a real Croatian news page remains.
 - Retest the Mozilla-signed XPI on Firefox desktop and Android (remembered
       navigation); still open from 0.9.3.
 - Optional: Edge desktop/mobile smoke tests and a Linux smoke pass remain open as

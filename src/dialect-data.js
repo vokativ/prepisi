@@ -3,14 +3,7 @@
 
   if (root.PrepisiDialectData) return;
 
-  let comtextData = root.PrepisiComtextData;
-  if (!comtextData && typeof module !== "undefined" && module.exports) {
-    comtextData = require("./generated/comtext-pairs.js");
-  }
-  let lexiconData = root.PrepisiLexiconData;
-  if (!lexiconData && typeof module !== "undefined" && module.exports) {
-    lexiconData = require("./generated/lexicon-pairs.js");
-  }
+  // The generated comtext and lexicon data are resolved lazily in build().
 
   function family(id, forms, note = "reviewed jat word family") {
     return Object.freeze({
@@ -311,91 +304,171 @@
   ]);
 
   const CURATED_GROUPS = FAMILIES.flatMap((entry) => entry.forms);
-  const lexiconIkavianByPair = new Map((lexiconData?.pairs || [])
-    .filter(([, , ikavian]) => typeof ikavian === "string" && ikavian)
-    .map(([ekavian, ijekavian, ikavian]) => [`${ekavian}\u0000${ijekavian}`, ikavian]));
-  const runtimeCuratedGroups = CURATED_GROUPS.map(([ekavian, ijekavian, ikavian]) =>
-    Object.freeze([
-      ekavian,
-      ijekavian,
-      ikavian || lexiconIkavianByPair.get(`${ekavian}\u0000${ijekavian}`) || null
-    ]));
-  const reviewedPairs = new Set(CURATED_GROUPS.map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`));
-  const reviewedTargets = new Map();
-  for (const [ekavian, ijekavian] of CURATED_GROUPS) {
-    if (!reviewedTargets.has(ekavian)) reviewedTargets.set(ekavian, new Set());
-    reviewedTargets.get(ekavian).add(ijekavian);
-  }
   // These corpus outliers conflict with established reviewed forms rather than
   // exposing a contextual ambiguity. Keep the reviewed standard form.
   const reviewedPreferredEkavian = new Set(["video", "zahtevati"]);
-  const reportedAmbiguousEkavian = new Set(comtextData?.ambiguousEkavian || []);
-  const corpusGroups = (comtextData?.pairs || [])
-    .filter(([ekavian, ijekavian]) => !reviewedPairs.has(`${ekavian}\u0000${ijekavian}`))
-    .filter(([ekavian, ijekavian]) => {
-      const reviewed = reviewedTargets.get(ekavian);
-      if (!reviewed || reviewed.has(ijekavian)) return true;
-      return reportedAmbiguousEkavian.has(ekavian) && !reviewedPreferredEkavian.has(ekavian);
-    })
-    .map(([ekavian, ijekavian]) => Object.freeze([
-      ekavian,
-      ijekavian,
-      lexiconIkavianByPair.get(`${ekavian}\u0000${ijekavian}`) || null
-    ]));
-  const embeddedPairKeys = new Set([
-    ...reviewedPairs,
-    ...corpusGroups.map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`)
-  ]);
-  const lexiconGroups = (lexiconData?.pairs || [])
-    .filter(([ekavian, ijekavian]) => !embeddedPairKeys.has(`${ekavian}\u0000${ijekavian}`))
-    .map(([ekavian, ijekavian, ikavian]) => Object.freeze([ekavian, ijekavian, ikavian || null]));
-  const GROUPS = Object.freeze([...runtimeCuratedGroups, ...corpusGroups, ...lexiconGroups]);
+  const DIALECT_NAMES = ["ekavian", "ijekavian", "ikavian"];
 
-  function findAmbiguousForms(dialectIndex) {
-    const counts = new Map();
-    for (const forms of GROUPS) {
-      const form = forms[dialectIndex];
-      if (form) counts.set(form, (counts.get(form) || 0) + 1);
+  // The merged groups, their lookup index and the validation results are
+  // built once, on first access to GROUPS, INPUT_ALIASES, SOURCES or INDEX.
+  // Script-only conversion never touches them, so the page does not pay for
+  // the ~30,000 lexicon pairs. In Node the generated data files are required
+  // here too, so loading this module stays cheap.
+  let built = null;
+  function build() {
+    if (built) return built;
+    let comtextData = root.PrepisiComtextData;
+    if (!comtextData && typeof module !== "undefined" && module.exports) {
+      comtextData = require("./generated/comtext-pairs.js");
     }
-    return Object.freeze(Array.from(counts)
-      .filter(([, count]) => count > 1)
-      .map(([form]) => form)
-      .sort((left, right) => left.localeCompare(right, "sr")));
+    let lexiconData = root.PrepisiLexiconData;
+    if (!lexiconData && typeof module !== "undefined" && module.exports) {
+      lexiconData = require("./generated/lexicon-pairs.js");
+    }
+
+    // Plain indexing, not destructuring: array destructuring goes through the
+    // iterator protocol, which costs tens of milliseconds over ~30,000 rows.
+    const lexiconPairs = lexiconData?.pairs || [];
+    const lexiconIkavianByPair = new Map();
+    for (const row of lexiconPairs) {
+      if (typeof row[2] === "string" && row[2]) lexiconIkavianByPair.set(`${row[0]}\u0000${row[1]}`, row[2]);
+    }
+    const runtimeCuratedGroups = CURATED_GROUPS.map(([ekavian, ijekavian, ikavian]) =>
+      Object.freeze([
+        ekavian,
+        ijekavian,
+        ikavian || lexiconIkavianByPair.get(`${ekavian}\u0000${ijekavian}`) || null
+      ]));
+    const reviewedPairs = new Set(CURATED_GROUPS.map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`));
+    const reviewedTargets = new Map();
+    for (const [ekavian, ijekavian] of CURATED_GROUPS) {
+      if (!reviewedTargets.has(ekavian)) reviewedTargets.set(ekavian, new Set());
+      reviewedTargets.get(ekavian).add(ijekavian);
+    }
+    const reportedAmbiguousEkavian = new Set(comtextData?.ambiguousEkavian || []);
+    const corpusGroups = (comtextData?.pairs || [])
+      .filter(([ekavian, ijekavian]) => !reviewedPairs.has(`${ekavian}\u0000${ijekavian}`))
+      .filter(([ekavian, ijekavian]) => {
+        const reviewed = reviewedTargets.get(ekavian);
+        if (!reviewed || reviewed.has(ijekavian)) return true;
+        return reportedAmbiguousEkavian.has(ekavian) && !reviewedPreferredEkavian.has(ekavian);
+      })
+      .map(([ekavian, ijekavian]) => Object.freeze([
+        ekavian,
+        ijekavian,
+        lexiconIkavianByPair.get(`${ekavian}\u0000${ijekavian}`) || null
+      ]));
+    const embeddedPairKeys = new Set([
+      ...reviewedPairs,
+      ...corpusGroups.map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`)
+    ]);
+    // Only the few Ekavian forms that curated or corpus groups already carry
+    // need the full pair key, so most rows skip building a string.
+    const embeddedEkavian = new Set();
+    for (const key of embeddedPairKeys) embeddedEkavian.add(key.slice(0, key.indexOf("\u0000")));
+    const lexiconGroups = [];
+    for (const row of lexiconPairs) {
+      if (embeddedEkavian.has(row[0]) && embeddedPairKeys.has(`${row[0]}\u0000${row[1]}`)) continue;
+      lexiconGroups.push(Object.freeze([row[0], row[1], row[2] || null]));
+    }
+    const GROUPS = Object.freeze([...runtimeCuratedGroups, ...corpusGroups, ...lexiconGroups]);
+
+    // One pass over the groups: per dialect, form -> group index, or null when
+    // several groups share the form. The converter reads from this index and
+    // the ambiguity lists and alias validation below are derived from it.
+    const INDEX = Object.freeze(Object.fromEntries(DIALECT_NAMES.map((name) => [name, new Map()])));
+    const maps = DIALECT_NAMES.map((name) => INDEX[name]);
+    GROUPS.forEach((forms, groupIndex) => {
+      for (let dialectIndex = 0; dialectIndex < 3; dialectIndex += 1) {
+        const form = forms[dialectIndex];
+        if (!form) continue;
+        const map = maps[dialectIndex];
+        const current = map.get(form);
+        if (current === undefined || current === groupIndex) map.set(form, groupIndex);
+        else map.set(form, null);
+      }
+    });
+
+    // Input-only Ijekavian spellings. Every group has exactly one Ijekavian form
+    // that is also its output; an alias is another valid spelling that is read as
+    // that group but never emitted. Rows are [alias, canonical Ijekavian form] and
+    // resolve to a group index. An alias equal to any group's Ekavian, Ijekavian
+    // or Ikavian form is rejected when the data is first built, so no alias can
+    // make a group's surface form ambiguous or hide behind another group's form.
+    // An alias whose canonical form names no group, or more than one, stays
+    // unresolved and is reported in SOURCES.inputAliases rather than guessed.
+    const resolvedAliases = new Map();
+    const unresolvedAliases = [];
+    for (const [alias, canonical] of lexiconData?.inputAliases || []) {
+      if (maps.some((map) => map.has(alias))) {
+        throw new Error(`Input alias "${alias}" equals a form of a dialect group and would be ambiguous or unreachable`);
+      }
+      // null: several groups share this Ijekavian form; undefined: none does.
+      const target = INDEX.ijekavian.get(canonical);
+      if (target === undefined || target === null) {
+        unresolvedAliases.push(alias);
+        continue;
+      }
+      if (resolvedAliases.has(alias) && resolvedAliases.get(alias) !== target) {
+        throw new Error(`Input alias "${alias}" resolves to two dialect groups`);
+      }
+      resolvedAliases.set(alias, target);
+    }
+    const INPUT_ALIASES = Object.freeze(Array.from(resolvedAliases,
+      ([alias, groupIndex]) => Object.freeze([alias, groupIndex])));
+
+    function ambiguousForms(map) {
+      const forms = [];
+      map.forEach((groupIndex, form) => { if (groupIndex === null) forms.push(form); });
+      return Object.freeze(forms.sort((left, right) => left.localeCompare(right, "sr")));
+    }
+
+    const SOURCES = Object.freeze({
+      curatedFamilies: FAMILIES.length,
+      inputAliases: Object.freeze({
+        resolved: INPUT_ALIASES.length,
+        unresolved: Object.freeze(unresolvedAliases.sort((left, right) => left.localeCompare(right, "sr")))
+      }),
+      ambiguities: Object.freeze({
+        ekavian: ambiguousForms(INDEX.ekavian),
+        ijekavian: ambiguousForms(INDEX.ijekavian),
+        ikavian: ambiguousForms(INDEX.ikavian)
+      }),
+      comtext: comtextData ? Object.freeze({
+        source: comtextData.source,
+        commit: comtextData.commit,
+        tokenCount: comtextData.tokenCount,
+        distinctPairs: comtextData.pairs.length,
+        addedPairs: corpusGroups.length,
+        reportedAmbiguousEkavian: comtextData.ambiguousEkavian,
+        reportedAmbiguousIjekavian: comtextData.ambiguousIjekavian
+      }) : null,
+      lexicons: lexiconData ? Object.freeze({
+        license: lexiconData.license,
+        sources: lexiconData.sources,
+        relationSources: lexiconData.relationSources,
+        relationVocabularyExhaustive: lexiconData.relationVocabularyExhaustive,
+        lemmaPairsConsidered: lexiconData.lemmaPairsConsidered,
+        matchedLemmaPairs: lexiconData.matchedLemmaPairs,
+        sourceRows: lexiconData.sourceRows,
+        distinctPairs: lexiconData.pairs.length,
+        ikavianPairs: lexiconPairs.reduce((count, row) => count + (row[2] ? 1 : 0), 0),
+        addedPairs: lexiconGroups.length
+      }) : null
+    });
+    built = { GROUPS, INDEX, INPUT_ALIASES, SOURCES };
+    return built;
   }
 
-  const actualAmbiguousEkavian = findAmbiguousForms(0);
-  const actualAmbiguousIjekavian = findAmbiguousForms(1);
-  const actualAmbiguousIkavian = findAmbiguousForms(2);
-  const SOURCES = Object.freeze({
-    curatedFamilies: FAMILIES.length,
-    ambiguities: Object.freeze({
-      ekavian: actualAmbiguousEkavian,
-      ijekavian: actualAmbiguousIjekavian,
-      ikavian: actualAmbiguousIkavian
-    }),
-    comtext: comtextData ? Object.freeze({
-      source: comtextData.source,
-      commit: comtextData.commit,
-      tokenCount: comtextData.tokenCount,
-      distinctPairs: comtextData.pairs.length,
-      addedPairs: corpusGroups.length,
-      reportedAmbiguousEkavian: comtextData.ambiguousEkavian,
-      reportedAmbiguousIjekavian: comtextData.ambiguousIjekavian
-    }) : null,
-    lexicons: lexiconData ? Object.freeze({
-      license: lexiconData.license,
-      sources: lexiconData.sources,
-      relationSources: lexiconData.relationSources,
-      relationVocabularyExhaustive: lexiconData.relationVocabularyExhaustive,
-      lemmaPairsConsidered: lexiconData.lemmaPairsConsidered,
-      matchedLemmaPairs: lexiconData.matchedLemmaPairs,
-      sourceRows: lexiconData.sourceRows,
-      distinctPairs: lexiconData.pairs.length,
-      ikavianPairs: lexiconData.pairs.filter(([, , ikavian]) => Boolean(ikavian)).length,
-      addedPairs: lexiconGroups.length
-    }) : null
+  const api = Object.freeze({
+    version: "0.9.1",
+    FAMILIES,
+    get GROUPS() { return build().GROUPS; },
+    // form -> group index (null when ambiguous) per dialect, shared with the converter.
+    get INDEX() { return build().INDEX; },
+    get INPUT_ALIASES() { return build().INPUT_ALIASES; },
+    get SOURCES() { return build().SOURCES; }
   });
-  const api = Object.freeze({ version: "0.9.1", FAMILIES, GROUPS, SOURCES });
 
   root.PrepisiDialectData = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

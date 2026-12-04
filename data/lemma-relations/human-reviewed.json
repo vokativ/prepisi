@@ -6,16 +6,3426 @@
   "generatedFrom": "data/jat-discovery/reviews.csv",
   "pairs": [
     [
+      "beda",
+      "bijeda"
+    ],
+    [
+      "bedan",
+      "bijedan"
+    ],
+    [
+      "beg",
+      "bijeg"
+    ],
+    [
+      "belac",
+      "bijelac"
+    ],
+    [
+      "belančevina",
+      "bjelančevina"
+    ],
+    [
+      "belo",
+      "bijelo"
+    ],
+    [
+      "bes",
+      "bijes"
+    ],
+    [
+      "besan",
+      "bijesan"
+    ],
+    [
+      "bežati",
+      "bježati"
+    ],
+    [
+      "bled",
+      "blijed"
+    ],
+    [
+      "boleti",
+      "boljeti"
+    ],
+    [
+      "breg",
+      "brijeg"
+    ],
+    [
+      "celodnevan",
+      "cjelodnevan"
+    ],
+    [
+      "celokupan",
+      "cjelokupan"
+    ],
+    [
+      "celovit",
+      "cjelovit"
+    ],
+    [
+      "cenjen",
+      "cijenjen"
+    ],
+    [
+      "cev",
+      "cijev"
+    ],
+    [
+      "cevovod",
+      "cjevovod"
+    ],
+    [
+      "čovečanstvo",
+      "čovječanstvo"
+    ],
+    [
+      "crevo",
+      "crijevo"
+    ],
+    [
+      "cveće",
+      "cvijeće"
+    ],
+    [
+      "cvetan",
+      "cvjetan"
+    ],
+    [
+      "dečak",
+      "dječak"
+    ],
+    [
+      "dečica",
+      "dječica"
+    ],
+    [
+      "dečji",
+      "dječji"
+    ],
+    [
+      "delić",
+      "djelić"
+    ],
+    [
+      "deliti",
+      "dijeliti"
+    ],
+    [
+      "deljenje",
+      "dijeljenje"
+    ],
+    [
+      "delotvoran",
+      "djelotvoran"
+    ],
+    [
+      "deonica",
+      "dionica"
+    ],
+    [
+      "deoničar",
+      "dioničar"
+    ],
+    [
+      "desetleće",
+      "desetljeće"
+    ],
+    [
+      "detinjstvo",
+      "djetinjstvo"
+    ],
+    [
+      "devica",
+      "djevica"
+    ],
+    [
+      "dobronameran",
+      "dobronamjeran"
+    ],
+    [
+      "dodeljivati",
+      "dodjeljivati"
+    ],
+    [
+      "doprineti",
+      "doprinijeti"
+    ],
+    [
+      "dosledan",
+      "dosljedan"
+    ],
+    [
+      "dragocen",
+      "dragocjen"
+    ],
+    [
+      "drugde",
+      "drugdje"
+    ],
+    [
+      "grejati",
+      "grijati"
+    ],
+    [
+      "grešiti",
+      "griješiti"
+    ],
+    [
+      "igde",
+      "igdje"
+    ],
+    [
+      "isečak",
+      "isječak"
+    ],
+    [
+      "ismejavati",
+      "ismijavati"
+    ],
+    [
+      "ispoved",
+      "ispovijed"
+    ],
+    [
+      "isterati",
+      "istjerati"
+    ],
+    [
+      "izbeglica",
+      "izbjeglica"
+    ],
+    [
+      "izlečiti",
+      "izliječiti"
+    ],
+    [
+      "izmenjivati",
+      "izmjenjivati"
+    ],
+    [
+      "izmeriti",
+      "izmjeriti"
+    ],
+    [
+      "izmešati",
+      "izmiješati"
+    ],
+    [
+      "iznedriti",
+      "iznjedriti"
+    ],
+    [
+      "izneveriti",
+      "iznevjeriti"
+    ],
+    [
+      "izvestan",
+      "izvjestan"
+    ],
+    [
+      "izveštavati",
+      "izvještavati"
+    ],
+    [
+      "izvoleti",
+      "izvoljeti"
+    ],
+    [
+      "koleno",
+      "koljeno"
+    ],
+    [
+      "koren",
+      "korijen"
+    ],
+    [
+      "lečiti",
+      "liječiti"
+    ],
+    [
+      "lekovit",
+      "ljekovit"
+    ],
+    [
+      "lepilo",
+      "ljepilo"
+    ],
+    [
+      "lepiti",
+      "lijepiti"
+    ],
+    [
+      "lepota",
+      "ljepota"
+    ],
+    [
+      "lepotica",
+      "ljepotica"
+    ],
+    [
+      "lestvica",
+      "ljestvica"
+    ],
+    [
+      "letelica",
+      "letjelica"
+    ],
+    [
+      "leto",
+      "ljeto"
+    ],
+    [
+      "letos",
+      "ljetos"
+    ],
+    [
+      "levi",
+      "lijevi"
+    ],
+    [
+      "levica",
+      "ljevica"
+    ],
+    [
+      "licemer",
+      "licemjer"
+    ],
+    [
+      "licemeran",
+      "licemjeran"
+    ],
+    [
+      "licemerje",
+      "licemjerje"
+    ],
+    [
+      "maloletan",
+      "maloljetan"
+    ],
+    [
+      "malopre",
+      "maloprije"
+    ],
+    [
+      "međuvreme",
+      "međuvrijeme"
+    ],
+    [
+      "mehur",
+      "mjehur"
+    ],
+    [
+      "menjač",
+      "mjenjač"
+    ],
+    [
+      "merilo",
+      "mjerilo"
+    ],
+    [
+      "meriti",
+      "mjeriti"
+    ],
+    [
+      "merni",
+      "mjerni"
+    ],
+    [
+      "merodavan",
+      "mjerodavan"
+    ],
+    [
+      "mleti",
+      "mljeti"
+    ],
+    [
+      "nadomestiti",
+      "nadomjestiti"
+    ],
+    [
+      "nalepnica",
+      "naljepnica"
+    ],
+    [
+      "nameran",
+      "namjeran"
+    ],
+    [
+      "naneti",
+      "nanijeti"
+    ],
+    [
+      "naposletku",
+      "naposljetku"
+    ],
+    [
+      "nasmejati",
+      "nasmijati"
+    ],
+    [
+      "naterati",
+      "natjerati"
+    ],
+    [
+      "negovati",
+      "njegovati"
+    ],
+    [
+      "neizbežan",
+      "neizbježan"
+    ],
+    [
+      "neizvesnost",
+      "neizvjesnost"
+    ],
+    [
+      "neizvestan",
+      "neizvjestan"
+    ],
+    [
+      "nemac",
+      "nijemac"
+    ],
+    [
+      "nemački",
+      "njemački"
+    ],
+    [
+      "nepoverenje",
+      "nepovjerenje"
+    ],
+    [
+      "neprocenjiv",
+      "neprocjenjiv"
+    ],
+    [
+      "neretko",
+      "nerijetko"
+    ],
+    [
+      "nevera",
+      "nevjera"
+    ],
+    [
+      "nezamenjiv",
+      "nezamjenjiv"
+    ],
+    [
+      "nežan",
+      "nježan"
+    ],
+    [
+      "nežno",
+      "nježno"
+    ],
+    [
+      "nežnost",
+      "nježnost"
+    ],
+    [
+      "oboleti",
+      "oboljeti"
+    ],
+    [
+      "ocenjivački",
+      "ocjenjivački"
+    ],
+    [
+      "odenuti",
+      "odjenuti"
+    ],
+    [
+      "odevni",
+      "odjevni"
+    ],
+    [
+      "odneti",
+      "odnijeti"
+    ],
+    [
+      "odseći",
+      "odsjeći"
+    ],
+    [
+      "oduvek",
+      "oduvijek"
+    ],
+    [
+      "omer",
+      "omjer"
+    ],
+    [
+      "onde",
+      "ondje"
+    ],
+    [
+      "opredeljenje",
+      "opredjeljenje"
+    ],
+    [
+      "opsesti",
+      "opsjesti"
+    ],
+    [
+      "osećaj",
+      "osjećaj"
+    ],
+    [
+      "osećati",
+      "osjećati"
+    ],
+    [
+      "osetljiv",
+      "osjetljiv"
+    ],
+    [
+      "osetljivost",
+      "osjetljivost"
+    ],
+    [
+      "osvestiti",
+      "osvijestiti"
+    ],
+    [
+      "osvetliti",
+      "osvijetliti"
+    ],
+    [
+      "osvetljenje",
+      "osvjetljenje"
+    ],
+    [
+      "osveženje",
+      "osvježenje"
+    ],
+    [
+      "osvežiti",
+      "osvježiti"
+    ],
+    [
+      "oterati",
+      "otjerati"
+    ],
+    [
+      "otpevati",
+      "otpjevati"
+    ],
+    [
+      "ozleda",
+      "ozljeda"
+    ],
+    [
+      "ozlediti",
+      "ozlijediti"
+    ],
+    [
+      "pena",
+      "pjena"
+    ],
+    [
+      "pešački",
+      "pješački"
+    ],
+    [
+      "pešak",
+      "pješak"
+    ],
+    [
+      "pešice",
+      "pješice"
+    ],
+    [
+      "peške",
+      "pješke"
+    ],
+    [
+      "pesmica",
+      "pjesmica"
+    ],
+    [
+      "pesnički",
+      "pjesnički"
+    ],
+    [
+      "pesnik",
+      "pjesnik"
+    ],
+    [
+      "pevač",
+      "pjevač"
+    ],
+    [
+      "pevačica",
+      "pjevačica"
+    ],
+    [
+      "pevanje",
+      "pjevanje"
+    ],
+    [
+      "pleniti",
+      "plijeniti"
+    ],
+    [
+      "pobeći",
+      "pobjeći"
+    ],
+    [
+      "pobeda",
+      "pobjeda"
+    ],
+    [
+      "pobediti",
+      "pobijediti"
+    ],
+    [
+      "pobeđivati",
+      "pobjeđivati"
+    ],
+    [
+      "podsetiti",
+      "podsjetiti"
+    ],
+    [
+      "podsetnik",
+      "podsjetnik"
+    ],
+    [
+      "podupreti",
+      "poduprijeti"
+    ],
+    [
+      "pogrešiti",
+      "pogriješiti"
+    ],
+    [
+      "poluvreme",
+      "poluvrijeme"
+    ],
+    [
+      "pomešati",
+      "pomiješati"
+    ],
+    [
+      "ponedeljak",
+      "ponedjeljak"
+    ],
+    [
+      "ponegde",
+      "ponegdje"
+    ],
+    [
+      "poneti",
+      "ponijeti"
+    ],
+    [
+      "poreklo",
+      "porijeklo"
+    ],
+    [
+      "posećivati",
+      "posjećivati"
+    ],
+    [
+      "poseta",
+      "posjeta"
+    ],
+    [
+      "posetitelj",
+      "posjetitelj"
+    ],
+    [
+      "posetiti",
+      "posjetiti"
+    ],
+    [
+      "poslepodne",
+      "poslijepodne"
+    ],
+    [
+      "pospešivati",
+      "pospješivati"
+    ],
+    [
+      "posredi",
+      "posrijedi"
+    ],
+    [
+      "poštedeti",
+      "poštedjeti"
+    ],
+    [
+      "poterati",
+      "potjerati"
+    ],
+    [
+      "potpredsednik",
+      "potpredsjednik"
+    ],
+    [
+      "povest",
+      "povijest"
+    ],
+    [
+      "poželeti",
+      "poželjeti"
+    ],
+    [
+      "preboleti",
+      "preboljeti"
+    ],
+    [
+      "predeo",
+      "predio"
+    ],
+    [
+      "prekomeran",
+      "prekomjeran"
+    ],
+    [
+      "prelep",
+      "prelijep"
+    ],
+    [
+      "premestiti",
+      "premjestiti"
+    ],
+    [
+      "prepodne",
+      "prijepodne"
+    ],
+    [
+      "preteran",
+      "pretjeran"
+    ],
+    [
+      "preterano",
+      "pretjerano"
+    ],
+    [
+      "preterati",
+      "pretjerati"
+    ],
+    [
+      "preterivati",
+      "pretjerivati"
+    ],
+    [
+      "pretiti",
+      "prijetiti"
+    ],
+    [
+      "preusmeriti",
+      "preusmjeriti"
+    ],
+    [
+      "preživeti",
+      "preživjeti"
+    ],
+    [
+      "primećivati",
+      "primjećivati"
+    ],
+    [
+      "primenjiv",
+      "primjenjiv"
+    ],
+    [
+      "primeren",
+      "primjeren"
+    ],
+    [
+      "primeriti",
+      "primjeriti"
+    ],
+    [
+      "prisećati",
+      "prisjećati"
+    ],
+    [
+      "prodreti",
+      "prodrijeti"
+    ],
+    [
+      "proleće",
+      "proljeće"
+    ],
+    [
+      "promenjiv",
+      "promjenjiv"
+    ],
+    [
+      "promer",
+      "promjer"
+    ],
+    [
+      "propoved",
+      "propovijed"
+    ],
+    [
+      "prosečan",
+      "prosječan"
+    ],
+    [
+      "prosečno",
+      "prosječno"
+    ],
+    [
+      "proseka",
+      "prosjeka"
+    ],
+    [
+      "proterati",
+      "protjerati"
+    ],
+    [
+      "proživeti",
+      "proživjeti"
+    ],
+    [
+      "punoletan",
+      "punoljetan"
+    ],
+    [
+      "razboleti",
+      "razboljeti"
+    ],
+    [
+      "razmeniti",
+      "razmijeniti"
+    ],
+    [
+      "razmer",
+      "razmjer"
+    ],
+    [
+      "razvejati",
+      "razvijati"
+    ],
+    [
+      "rečnik",
+      "rječnik"
+    ],
+    [
+      "redak",
+      "rijedak"
+    ],
+    [
+      "redosled",
+      "redoslijed"
+    ],
+    [
+      "retko",
+      "rijetko"
+    ],
+    [
+      "retkost",
+      "rijetkost"
+    ],
+    [
+      "savest",
+      "savjest"
+    ],
+    [
+      "savetodavan",
+      "savjetodavan"
+    ],
+    [
+      "savetovanje",
+      "savjetovanje"
+    ],
+    [
+      "savetovati",
+      "savjetovati"
+    ],
+    [
+      "sećati",
+      "sjećati"
+    ],
+    [
+      "sedalo",
+      "sjedalo"
+    ],
+    [
+      "sedati",
+      "sjedati"
+    ],
+    [
+      "sejati",
+      "sijati"
+    ],
+    [
+      "sekira",
+      "sjekira"
+    ],
+    [
+      "semenka",
+      "sjemenka"
+    ],
+    [
+      "senilo",
+      "sjenilo"
+    ],
+    [
+      "sever",
+      "sjever"
+    ],
+    [
+      "sled",
+      "slijed"
+    ],
+    [
+      "sleme",
+      "sljeme"
+    ],
+    [
+      "slep",
+      "slijep"
+    ],
+    [
+      "smejati",
+      "smijati"
+    ],
+    [
+      "smeniti",
+      "smijeniti"
+    ],
+    [
+      "smer",
+      "smjer"
+    ],
+    [
+      "smernica",
+      "smjernica"
+    ],
+    [
+      "smesa",
+      "smjesa"
+    ],
+    [
+      "smešak",
+      "smiješak"
+    ],
+    [
+      "smešan",
+      "smiješan"
+    ],
+    [
+      "smešno",
+      "smiješno"
+    ],
+    [
+      "smeštati",
+      "smještati"
+    ],
+    [
+      "smrdeti",
+      "smrdjeti"
+    ],
+    [
+      "snežan",
+      "snježan"
+    ],
+    [
+      "spreda",
+      "sprijeda"
+    ],
+    [
+      "štedeti",
+      "štedjeti"
+    ],
+    [
+      "stena",
+      "stijena"
+    ],
+    [
+      "stideti",
+      "stidjeti"
+    ],
+    [
+      "stoleće",
+      "stoljeće"
+    ],
+    [
       "sudelovanje",
       "sudjelovanje"
+    ],
+    [
+      "sused",
+      "susjed"
+    ],
+    [
+      "suseda",
+      "susjeda"
+    ],
+    [
+      "susedstvo",
+      "susjedstvo"
+    ],
+    [
+      "sveća",
+      "svijeća"
+    ],
+    [
+      "svedočanstvo",
+      "svjedočanstvo"
+    ],
+    [
+      "svedočiti",
+      "svjedočiti"
+    ],
+    [
+      "svesnost",
+      "svjesnost"
+    ],
+    [
+      "svestan",
+      "svjestan"
+    ],
+    [
+      "svet",
+      "svijet"
+    ],
+    [
+      "svetao",
+      "svijetao"
+    ],
+    [
+      "svetiljka",
+      "svjetiljka"
+    ],
+    [
+      "svetlo",
+      "svjetlo"
+    ],
+    [
+      "svetlosni",
+      "svjetlosni"
+    ],
+    [
+      "svetlost",
+      "svjetlost"
+    ],
+    [
+      "svetonazor",
+      "svjetonazor"
+    ],
+    [
+      "svež",
+      "svjež"
+    ],
+    [
+      "svežina",
+      "svježina"
+    ],
+    [
+      "svideti",
+      "svidjeti"
+    ],
+    [
+      "telesni",
+      "tjelesni"
+    ],
+    [
+      "terati",
+      "tjerati"
+    ],
+    [
+      "tešiti",
+      "tješiti"
+    ],
+    [
+      "testenina",
+      "tjestenina"
+    ],
+    [
+      "testo",
+      "tijesto"
+    ],
+    [
+      "tromesečje",
+      "tromjesečje"
+    ],
+    [
+      "trpeti",
+      "trpjeti"
+    ],
+    [
+      "ucena",
+      "ucjena"
+    ],
+    [
+      "ucenjivati",
+      "ucjenjivati"
+    ],
+    [
+      "ugrejati",
+      "ugrijati"
+    ],
+    [
+      "umeće",
+      "umijeće"
+    ],
+    [
+      "umeren",
+      "umjeren"
+    ],
+    [
+      "umereno",
+      "umjereno"
+    ],
+    [
+      "umetnik",
+      "umjetnik"
+    ],
+    [
+      "umetnost",
+      "umjetnost"
+    ],
+    [
+      "unaprediti",
+      "unaprijediti"
+    ],
+    [
+      "usev",
+      "usjev"
+    ],
+    [
+      "usled",
+      "uslijed"
+    ],
+    [
+      "usmeravati",
+      "usmjeravati"
+    ],
+    [
+      "usmeriti",
+      "usmjeriti"
+    ],
+    [
+      "uteha",
+      "utjeha"
+    ],
+    [
+      "uteloviti",
+      "utjeloviti"
+    ],
+    [
+      "utešiti",
+      "utješiti"
+    ],
+    [
+      "uveriti",
+      "uvjeriti"
+    ],
+    [
+      "uverljiv",
+      "uvjerljiv"
+    ],
+    [
+      "uverljivo",
+      "uvjerljivo"
+    ],
+    [
+      "uvet",
+      "uvjet"
+    ],
+    [
+      "uvideti",
+      "uvidjeti"
+    ],
+    [
+      "uvrediti",
+      "uvrijediti"
+    ],
+    [
+      "večan",
+      "vječan"
+    ],
+    [
+      "većnik",
+      "vijećnik"
+    ],
+    [
+      "večno",
+      "vječno"
+    ],
+    [
+      "večnost",
+      "vječnost"
+    ],
+    [
+      "vek",
+      "vijek"
+    ],
+    [
+      "venac",
+      "vijenac"
+    ],
+    [
+      "venčati",
+      "vjenčati"
+    ],
+    [
+      "veran",
+      "vjeran"
+    ],
+    [
+      "vernik",
+      "vjernik"
+    ],
+    [
+      "verno",
+      "vjerno"
+    ],
+    [
+      "vernost",
+      "vjernost"
+    ],
+    [
+      "verodostojan",
+      "vjerodostojan"
+    ],
+    [
+      "verodostojnost",
+      "vjerodostojnost"
+    ],
+    [
+      "veroučitelj",
+      "vjeroučitelj"
+    ],
+    [
+      "verovnik",
+      "vjerovnik"
+    ],
+    [
+      "vesnik",
+      "vjesnik"
+    ],
+    [
+      "vešt",
+      "vješt"
+    ],
+    [
+      "veštica",
+      "vještica"
+    ],
+    [
+      "vežba",
+      "vježba"
+    ],
+    [
+      "vežbati",
+      "vježbati"
+    ],
+    [
+      "videlo",
+      "vidjelo"
+    ],
+    [
+      "vredan",
+      "vrijedan"
+    ],
+    [
+      "vređati",
+      "vrijeđati"
+    ],
+    [
+      "vrteti",
+      "vrtjeti"
+    ],
+    [
+      "zacelo",
+      "zacijelo"
+    ],
+    [
+      "zagrejati",
+      "zagrijati"
+    ],
+    [
+      "zalepiti",
+      "zalijepiti"
+    ],
+    [
+      "zaleteti",
+      "zaletjeti"
+    ],
+    [
+      "zamerati",
+      "zamjerati"
+    ],
+    [
+      "zameriti",
+      "zamjeriti"
+    ],
+    [
+      "zamerka",
+      "zamjerka"
+    ],
+    [
+      "zapevati",
+      "zapjevati"
+    ],
+    [
+      "zapleniti",
+      "zaplijeniti"
+    ],
+    [
+      "zapoved",
+      "zapovijed"
+    ],
+    [
+      "zapovedati",
+      "zapovijedati"
+    ],
+    [
+      "zapovediti",
+      "zapovjediti"
+    ],
+    [
+      "zapovednik",
+      "zapovjednik"
+    ],
+    [
+      "zapretiti",
+      "zaprijetiti"
+    ],
+    [
+      "zasedanje",
+      "zasjedanje"
+    ],
+    [
+      "zaseniti",
+      "zasjeniti"
+    ],
+    [
+      "zauvek",
+      "zauvijek"
+    ],
+    [
+      "zavera",
+      "zavjera"
+    ],
+    [
+      "zavesa",
+      "zavjesa"
+    ],
+    [
+      "zavet",
+      "zavjet"
+    ],
+    [
+      "zavoleti",
+      "zavoljeti"
+    ],
+    [
+      "zdela",
+      "zdjela"
+    ],
+    [
+      "zdelica",
+      "zdjelica"
+    ],
+    [
+      "ždreb",
+      "ždrijeb"
+    ],
+    [
+      "železan",
+      "željezan"
+    ],
+    [
+      "železara",
+      "željezara"
+    ],
+    [
+      "železnica",
+      "željeznica"
+    ],
+    [
+      "železnički",
+      "željeznički"
+    ],
+    [
+      "železo",
+      "željezo"
+    ],
+    [
+      "žlezda",
+      "žlijezda"
+    ],
+    [
+      "zver",
+      "zvijer"
+    ],
+    [
+      "zvezda",
+      "zvijezda"
+    ],
+    [
+      "zvezdan",
+      "zvjezdan"
+    ],
+    [
+      "zvezdica",
+      "zvjezdica"
     ]
   ],
   "reviews": [
+    {
+      "ekavian": "beda",
+      "ijekavian": "bijeda",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.66 confirms beda јек. bijeda"
+    },
+    {
+      "ekavian": "bedan",
+      "ijekavian": "bijedan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.66 confirms bedan јек. bijedan"
+    },
+    {
+      "ekavian": "beg",
+      "ijekavian": "bijeg",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.66 confirms beg јек. bijeg"
+    },
+    {
+      "ekavian": "belac",
+      "ijekavian": "bijelac",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.71 confirms belac јек. bijelac"
+    },
+    {
+      "ekavian": "belančevina",
+      "ijekavian": "bjelančevina",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.71 confirms belančevina јек. bjelančevina"
+    },
+    {
+      "ekavian": "belo",
+      "ijekavian": "bijelo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.72 confirms belo јек. bijelo"
+    },
+    {
+      "ekavian": "bes",
+      "ijekavian": "bijes",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.75 confirms bes јек. bijes"
+    },
+    {
+      "ekavian": "besan",
+      "ijekavian": "bijesan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.75 confirms besan јек. bijesan"
+    },
+    {
+      "ekavian": "bežati",
+      "ijekavian": "bježati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.67 confirms bežati јек. bježati"
+    },
+    {
+      "ekavian": "bled",
+      "ijekavian": "blijed",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.89 confirms bled јек. blijed"
+    },
+    {
+      "ekavian": "boleti",
+      "ijekavian": "boljeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.97 confirms boleti јек. boljeti"
+    },
+    {
+      "ekavian": "breg",
+      "ijekavian": "brijeg",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.104 confirms breg јек. brijeg"
+    },
+    {
+      "ekavian": "celodnevan",
+      "ijekavian": "cjelodnevan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1452 confirms celodnevan јек. cjelodnevan"
+    },
+    {
+      "ekavian": "celokupan",
+      "ijekavian": "cjelokupan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1452 confirms celokupan јек. cjelokupan"
+    },
+    {
+      "ekavian": "celovit",
+      "ijekavian": "cjelovit",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1452 confirms celovit јек. cjelovit"
+    },
+    {
+      "ekavian": "cenjen",
+      "ijekavian": "cijenjen",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1454 confirms cenjen јек. cijenjen"
+    },
+    {
+      "ekavian": "cev",
+      "ijekavian": "cijev",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1450 confirms cev јек. cijev"
+    },
+    {
+      "ekavian": "cevovod",
+      "ijekavian": "cjevovod",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1451 confirms cevovod јек. cjevovod"
+    },
+    {
+      "ekavian": "čovečanstvo",
+      "ijekavian": "čovječanstvo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1489 confirms čovečanstvo јек. čovječanstvo"
+    },
+    {
+      "ekavian": "crevo",
+      "ijekavian": "crijevo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1464 confirms crevo јек. crijevo"
+    },
+    {
+      "ekavian": "cveće",
+      "ijekavian": "cvijeće",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1449 confirms cveće јек. cvijeće"
+    },
+    {
+      "ekavian": "cvetan",
+      "ijekavian": "cvjetan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1449 confirms cvetan јек. cvjetan"
+    },
+    {
+      "ekavian": "dečak",
+      "ijekavian": "dječak",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.261 confirms dečak јек. dječak"
+    },
+    {
+      "ekavian": "dečica",
+      "ijekavian": "dječica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.261 confirms dečica јек. dječica"
+    },
+    {
+      "ekavian": "dečji",
+      "ijekavian": "dječji",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.261 confirms dečji јек. dječji"
+    },
+    {
+      "ekavian": "delić",
+      "ijekavian": "djelić",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.249 confirms delić јек. djelić"
+    },
+    {
+      "ekavian": "deliti",
+      "ijekavian": "dijeliti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.249 confirms deliti јек. dijeliti"
+    },
+    {
+      "ekavian": "deljenje",
+      "ijekavian": "dijeljenje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.250 confirms deljenje јек. dijeljenje"
+    },
+    {
+      "ekavian": "delotvoran",
+      "ijekavian": "djelotvoran",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.250 confirms delotvoran јек. djelotvoran"
+    },
+    {
+      "ekavian": "deonica",
+      "ijekavian": "dionica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.253 confirms deonica јек. dionica"
+    },
+    {
+      "ekavian": "deoničar",
+      "ijekavian": "dioničar",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.253 confirms deoničar јек. dioničar"
+    },
+    {
+      "ekavian": "desetleće",
+      "ijekavian": "desetljeće",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.256 confirms desetleće јек. desetljeće"
+    },
+    {
+      "ekavian": "detinjstvo",
+      "ijekavian": "djetinjstvo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.260 confirms detinjstvo јек. djetinjstvo"
+    },
+    {
+      "ekavian": "devica",
+      "ijekavian": "djevica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.243 confirms devica јек. djevica"
+    },
+    {
+      "ekavian": "dobronameran",
+      "ijekavian": "dobronamjeran",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.279 confirms dobronameran јек. dobronamjeran"
+    },
+    {
+      "ekavian": "dodeljivati",
+      "ijekavian": "dodjeljivati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.282 confirms dodeljivati јек. dodjeljivati"
+    },
+    {
+      "ekavian": "doprineti",
+      "ijekavian": "doprinijeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.292 confirms doprineti јек. doprinijeti"
+    },
+    {
+      "ekavian": "dosledan",
+      "ijekavian": "dosljedan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.295 confirms dosledan јек. dosljedan"
+    },
+    {
+      "ekavian": "dragocen",
+      "ijekavian": "dragocjen",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.301 confirms dragocen јек. dragocjen"
+    },
+    {
+      "ekavian": "drugde",
+      "ijekavian": "drugdje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.309 confirms drugde јек. drugdje"
+    },
+    {
+      "ekavian": "grejati",
+      "ijekavian": "grijati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.212 confirms grejati јек. grijati"
+    },
+    {
+      "ekavian": "grešiti",
+      "ijekavian": "griješiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.213 confirms grešiti јек. griješiti"
+    },
+    {
+      "ekavian": "igde",
+      "ijekavian": "igdje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.427 confirms igde јек. igdje"
+    },
+    {
+      "ekavian": "isečak",
+      "ijekavian": "isječak",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.464 confirms isečak јек. isječak"
+    },
+    {
+      "ekavian": "ismejavati",
+      "ijekavian": "ismijavati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.468 confirms ismejavati јек. ismijavati"
+    },
+    {
+      "ekavian": "ispoved",
+      "ijekavian": "ispovijed",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.470 confirms ispoved јек. ispovijed"
+    },
+    {
+      "ekavian": "isterati",
+      "ijekavian": "istjerati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.475 confirms isterati јек. istjerati"
+    },
+    {
+      "ekavian": "izbeglica",
+      "ijekavian": "izbjeglica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.431 confirms izbeglica јек. izbjeglica"
+    },
+    {
+      "ekavian": "izlečiti",
+      "ijekavian": "izliječiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.442 confirms izlečiti јек. izliječiti"
+    },
+    {
+      "ekavian": "izmenjivati",
+      "ijekavian": "izmjenjivati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.443 confirms izmenjivati јек. izmjenjivati"
+    },
+    {
+      "ekavian": "izmeriti",
+      "ijekavian": "izmjeriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.443 confirms izmeriti јек. izmjeriti"
+    },
+    {
+      "ekavian": "izmešati",
+      "ijekavian": "izmiješati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.444 confirms izmešati јек. izmiješati"
+    },
+    {
+      "ekavian": "iznedriti",
+      "ijekavian": "iznjedriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.445 confirms iznedriti јек. iznjedriti"
+    },
+    {
+      "ekavian": "izneveriti",
+      "ijekavian": "iznevjeriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.445 confirms izneveriti јек. iznevjeriti"
+    },
+    {
+      "ekavian": "izvestan",
+      "ijekavian": "izvjestan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.434 confirms izvestan јек. izvjestan"
+    },
+    {
+      "ekavian": "izveštavati",
+      "ijekavian": "izvještavati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.434 confirms izveštavati јек. izvještavati"
+    },
+    {
+      "ekavian": "izvoleti",
+      "ijekavian": "izvoljeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.436 confirms izvoleti јек. izvoljeti"
+    },
+    {
+      "ekavian": "koleno",
+      "ijekavian": "koljeno",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.538 confirms koleno јек. koljeno"
+    },
+    {
+      "ekavian": "koren",
+      "ijekavian": "korijen",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.556 confirms koren јек. korijen"
+    },
+    {
+      "ekavian": "lečiti",
+      "ijekavian": "liječiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.624 confirms lečiti јек. liječiti"
+    },
+    {
+      "ekavian": "lekovit",
+      "ijekavian": "ljekovit",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.619 confirms lekovit јек. ljekovit"
+    },
+    {
+      "ekavian": "lepilo",
+      "ijekavian": "ljepilo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.621 confirms lepilo јек. ljepilo"
+    },
+    {
+      "ekavian": "lepiti",
+      "ijekavian": "lijepiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.621 confirms lepiti јек. lijepiti"
+    },
+    {
+      "ekavian": "lepota",
+      "ijekavian": "ljepota",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.622 confirms lepota јек. ljepota"
+    },
+    {
+      "ekavian": "lepotica",
+      "ijekavian": "ljepotica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.622 confirms lepotica јек. ljepotica"
+    },
+    {
+      "ekavian": "lestvica",
+      "ijekavian": "ljestvica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.623 confirms lestvica јек. ljestvica"
+    },
+    {
+      "ekavian": "letelica",
+      "ijekavian": "letjelica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.623 confirms letelica јек. letjelica"
+    },
+    {
+      "ekavian": "leto",
+      "ijekavian": "ljeto",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.624 confirms leto јек. ljeto"
+    },
+    {
+      "ekavian": "letos",
+      "ijekavian": "ljetos",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.624 confirms letos јек. ljetos"
+    },
+    {
+      "ekavian": "levi",
+      "ijekavian": "lijevi",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.616 confirms levi јек. lijevi"
+    },
+    {
+      "ekavian": "levica",
+      "ijekavian": "ljevica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.616 confirms levica јек. ljevica"
+    },
+    {
+      "ekavian": "licemer",
+      "ijekavian": "licemjer",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.633 confirms licemer јек. licemjer"
+    },
+    {
+      "ekavian": "licemeran",
+      "ijekavian": "licemjeran",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.633 confirms licemeran јек. licemjeran"
+    },
+    {
+      "ekavian": "licemerje",
+      "ijekavian": "licemjerje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.633 confirms licemerje јек. licemjerje"
+    },
+    {
+      "ekavian": "maloletan",
+      "ijekavian": "maloljetan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.659 confirms maloletan јек. maloljetan"
+    },
+    {
+      "ekavian": "malopre",
+      "ijekavian": "maloprije",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.660 confirms malopre јек. maloprije"
+    },
+    {
+      "ekavian": "međuvreme",
+      "ijekavian": "međuvrijeme",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.678 confirms međuvreme јек. međuvrijeme"
+    },
+    {
+      "ekavian": "mehur",
+      "ijekavian": "mjehur",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.691 confirms mehur јек. mjehur"
+    },
+    {
+      "ekavian": "menjač",
+      "ijekavian": "mjenjač",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.683 confirms menjač јек. mjenjač"
+    },
+    {
+      "ekavian": "merilo",
+      "ijekavian": "mjerilo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.684 confirms merilo јек. mjerilo"
+    },
+    {
+      "ekavian": "meriti",
+      "ijekavian": "mjeriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.684 confirms meriti јек. mjeriti"
+    },
+    {
+      "ekavian": "merni",
+      "ijekavian": "mjerni",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.685 confirms merni јек. mjerni"
+    },
+    {
+      "ekavian": "merodavan",
+      "ijekavian": "mjerodavan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.685 confirms merodavan јек. mjerodavan"
+    },
+    {
+      "ekavian": "mleti",
+      "ijekavian": "mljeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.705 confirms mleti јек. mljeti"
+    },
+    {
+      "ekavian": "nadomestiti",
+      "ijekavian": "nadomjestiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.749 confirms nadomestiti јек. nadomjestiti"
+    },
+    {
+      "ekavian": "nalepnica",
+      "ijekavian": "naljepnica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.760 confirms nalepnica јек. naljepnica"
+    },
+    {
+      "ekavian": "nameran",
+      "ijekavian": "namjeran",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.762 confirms nameran јек. namjeran"
+    },
+    {
+      "ekavian": "naneti",
+      "ijekavian": "nanijeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.765 confirms naneti јек. nanijeti"
+    },
+    {
+      "ekavian": "naposletku",
+      "ijekavian": "naposljetku",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.770 confirms naposletku јек. naposljetku"
+    },
+    {
+      "ekavian": "nasmejati",
+      "ijekavian": "nasmijati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.779 confirms nasmejati јек. nasmijati"
+    },
+    {
+      "ekavian": "naterati",
+      "ijekavian": "natjerati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.782 confirms naterati јек. natjerati"
+    },
+    {
+      "ekavian": "negovati",
+      "ijekavian": "njegovati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.795 confirms negovati јек. njegovati"
+    },
+    {
+      "ekavian": "neizbežan",
+      "ijekavian": "neizbježan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.798 confirms neizbežan јек. neizbježan"
+    },
+    {
+      "ekavian": "neizvesnost",
+      "ijekavian": "neizvjesnost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.799 confirms neizvesnost јек. neizvjesnost"
+    },
+    {
+      "ekavian": "neizvestan",
+      "ijekavian": "neizvjestan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.799 confirms neizvestan јек. neizvjestan"
+    },
+    {
+      "ekavian": "nemac",
+      "ijekavian": "nijemac",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.802 confirms nemac јек. nijemac"
+    },
+    {
+      "ekavian": "nemački",
+      "ijekavian": "njemački",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.802 confirms nemački јек. njemački"
+    },
+    {
+      "ekavian": "nepoverenje",
+      "ijekavian": "nepovjerenje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.806 confirms nepoverenje јек. nepovjerenje"
+    },
+    {
+      "ekavian": "neprocenjiv",
+      "ijekavian": "neprocjenjiv",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.811 confirms neprocenjiv јек. neprocjenjiv"
+    },
+    {
+      "ekavian": "neretko",
+      "ijekavian": "nerijetko",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.812 confirms neretko јек. nerijetko"
+    },
+    {
+      "ekavian": "nevera",
+      "ijekavian": "nevjera",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.794 confirms nevera јек. nevjera"
+    },
+    {
+      "ekavian": "nezamenjiv",
+      "ijekavian": "nezamjenjiv",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.798 confirms nezamenjiv јек. nezamjenjiv"
+    },
+    {
+      "ekavian": "nežan",
+      "ijekavian": "nježan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.797 confirms nežan јек. nježan"
+    },
+    {
+      "ekavian": "nežno",
+      "ijekavian": "nježno",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.797 confirms nežno јек. nježno"
+    },
+    {
+      "ekavian": "nežnost",
+      "ijekavian": "nježnost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.797 confirms nežnost јек. nježnost"
+    },
+    {
+      "ekavian": "oboleti",
+      "ijekavian": "oboljeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.834 confirms oboleti јек. oboljeti"
+    },
+    {
+      "ekavian": "ocenjivački",
+      "ijekavian": "ocjenjivački",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.888 confirms ocenjivački јек. ocjenjivački"
+    },
+    {
+      "ekavian": "odenuti",
+      "ijekavian": "odjenuti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.843 confirms odenuti јек. odjenuti"
+    },
+    {
+      "ekavian": "odevni",
+      "ijekavian": "odjevni",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.843 confirms odevni јек. odjevni"
+    },
+    {
+      "ekavian": "odneti",
+      "ijekavian": "odnijeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.846 confirms odneti јек. odnijeti"
+    },
+    {
+      "ekavian": "odseći",
+      "ijekavian": "odsjeći",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.849 confirms odseći јек. odsjeći"
+    },
+    {
+      "ekavian": "oduvek",
+      "ijekavian": "oduvijek",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.850 confirms oduvek јек. oduvijek"
+    },
+    {
+      "ekavian": "omer",
+      "ijekavian": "omjer",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.860 confirms omer јек. omjer"
+    },
+    {
+      "ekavian": "onde",
+      "ijekavian": "ondje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.861 confirms onde јек. ondje"
+    },
+    {
+      "ekavian": "opredeljenje",
+      "ijekavian": "opredjeljenje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.866 confirms opredeljenje јек. opredjeljenje"
+    },
+    {
+      "ekavian": "opsesti",
+      "ijekavian": "opsjesti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.867 confirms opsesti јек. opsjesti"
+    },
+    {
+      "ekavian": "osećaj",
+      "ijekavian": "osjećaj",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.874 confirms osećaj јек. osjećaj"
+    },
+    {
+      "ekavian": "osećati",
+      "ijekavian": "osjećati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.875 confirms osećati јек. osjećati"
+    },
+    {
+      "ekavian": "osetljiv",
+      "ijekavian": "osjetljiv",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.874 confirms osetljiv јек. osjetljiv"
+    },
+    {
+      "ekavian": "osetljivost",
+      "ijekavian": "osjetljivost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.874 confirms osetljivost јек. osjetljivost"
+    },
+    {
+      "ekavian": "osvestiti",
+      "ijekavian": "osvijestiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.873 confirms osvestiti јек. osvijestiti"
+    },
+    {
+      "ekavian": "osvetliti",
+      "ijekavian": "osvijetliti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.873 confirms osvetliti јек. osvijetliti"
+    },
+    {
+      "ekavian": "osvetljenje",
+      "ijekavian": "osvjetljenje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.873 confirms osvetljenje јек. osvjetljenje"
+    },
+    {
+      "ekavian": "osveženje",
+      "ijekavian": "osvježenje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.873 confirms osveženje јек. osvježenje"
+    },
+    {
+      "ekavian": "osvežiti",
+      "ijekavian": "osvježiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.873 confirms osvežiti јек. osvježiti"
+    },
+    {
+      "ekavian": "oterati",
+      "ijekavian": "otjerati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.881 confirms oterati јек. otjerati"
+    },
+    {
+      "ekavian": "otpevati",
+      "ijekavian": "otpjevati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.884 confirms otpevati јек. otpjevati"
+    },
+    {
+      "ekavian": "ozleda",
+      "ijekavian": "ozljeda",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.852 confirms ozleda јек. ozljeda"
+    },
+    {
+      "ekavian": "ozlediti",
+      "ijekavian": "ozlijediti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.852 confirms ozlediti јек. ozlijediti"
+    },
+    {
+      "ekavian": "pena",
+      "ijekavian": "pjena",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.906 confirms pena јек. pjena"
+    },
+    {
+      "ekavian": "pešački",
+      "ijekavian": "pješački",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.912 confirms pešački јек. pješački"
+    },
+    {
+      "ekavian": "pešak",
+      "ijekavian": "pješak",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.912 confirms pešak јек. pješak"
+    },
+    {
+      "ekavian": "pešice",
+      "ijekavian": "pješice",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.912 confirms pešice јек. pješice"
+    },
+    {
+      "ekavian": "peške",
+      "ijekavian": "pješke",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.912 confirms peške јек. pješke"
+    },
+    {
+      "ekavian": "pesmica",
+      "ijekavian": "pjesmica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.909 confirms pesmica јек. pjesmica"
+    },
+    {
+      "ekavian": "pesnički",
+      "ijekavian": "pjesnički",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.909 confirms pesnički јек. pjesnički"
+    },
+    {
+      "ekavian": "pesnik",
+      "ijekavian": "pjesnik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.909 confirms pesnik јек. pjesnik"
+    },
+    {
+      "ekavian": "pevač",
+      "ijekavian": "pjevač",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.905 confirms pevač јек. pjevač"
+    },
+    {
+      "ekavian": "pevačica",
+      "ijekavian": "pjevačica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.905 confirms pevačica јек. pjevačica"
+    },
+    {
+      "ekavian": "pevanje",
+      "ijekavian": "pjevanje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.905 confirms pevanje јек. pjevanje"
+    },
+    {
+      "ekavian": "pleniti",
+      "ijekavian": "plijeniti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.919 confirms pleniti јек. plijeniti"
+    },
+    {
+      "ekavian": "pobeći",
+      "ijekavian": "pobjeći",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.923 confirms pobeći јек. pobjeći"
+    },
+    {
+      "ekavian": "pobeda",
+      "ijekavian": "pobjeda",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.923 confirms pobeda јек. pobjeda"
+    },
+    {
+      "ekavian": "pobediti",
+      "ijekavian": "pobijediti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.923 confirms pobediti јек. pobijediti"
+    },
+    {
+      "ekavian": "pobeđivati",
+      "ijekavian": "pobjeđivati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.923 confirms pobeđivati јек. pobjeđivati"
+    },
+    {
+      "ekavian": "podsetiti",
+      "ijekavian": "podsjetiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.938 confirms podsetiti јек. podsjetiti"
+    },
+    {
+      "ekavian": "podsetnik",
+      "ijekavian": "podsjetnik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.939 confirms podsetnik јек. podsjetnik"
+    },
+    {
+      "ekavian": "podupreti",
+      "ijekavian": "poduprijeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.940 confirms podupreti јек. poduprijeti"
+    },
+    {
+      "ekavian": "pogrešiti",
+      "ijekavian": "pogriješiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.930 confirms pogrešiti јек. pogriješiti"
+    },
+    {
+      "ekavian": "poluvreme",
+      "ijekavian": "poluvrijeme",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.952 confirms poluvreme јек. poluvrijeme"
+    },
+    {
+      "ekavian": "pomešati",
+      "ijekavian": "pomiješati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.955 confirms pomešati јек. pomiješati"
+    },
+    {
+      "ekavian": "ponedeljak",
+      "ijekavian": "ponedjeljak",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.957 confirms ponedeljak јек. ponedjeljak"
+    },
+    {
+      "ekavian": "ponegde",
+      "ijekavian": "ponegdje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.956 confirms ponegde јек. ponegdje"
+    },
+    {
+      "ekavian": "poneti",
+      "ijekavian": "ponijeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.957 confirms poneti јек. ponijeti"
+    },
+    {
+      "ekavian": "poreklo",
+      "ijekavian": "porijeklo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.961 confirms poreklo јек. porijeklo"
+    },
+    {
+      "ekavian": "posećivati",
+      "ijekavian": "posjećivati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.964 confirms posećivati јек. posjećivati"
+    },
+    {
+      "ekavian": "poseta",
+      "ijekavian": "posjeta",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.964 confirms poseta јек. posjeta"
+    },
+    {
+      "ekavian": "posetitelj",
+      "ijekavian": "posjetitelj",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.964 confirms posetitelj јек. posjetitelj"
+    },
+    {
+      "ekavian": "posetiti",
+      "ijekavian": "posjetiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.964 confirms posetiti јек. posjetiti"
+    },
+    {
+      "ekavian": "poslepodne",
+      "ijekavian": "poslijepodne",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.965 confirms poslepodne јек. poslijepodne"
+    },
+    {
+      "ekavian": "pospešivati",
+      "ijekavian": "pospješivati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.966 confirms pospešivati јек. pospješivati"
+    },
+    {
+      "ekavian": "posredi",
+      "ijekavian": "posrijedi",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.967 confirms posredi јек. posrijedi"
+    },
+    {
+      "ekavian": "poštedeti",
+      "ijekavian": "poštedjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.978 confirms poštedeti јек. poštedjeti"
+    },
+    {
+      "ekavian": "poterati",
+      "ijekavian": "potjerati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.970 confirms poterati јек. potjerati"
+    },
+    {
+      "ekavian": "potpredsednik",
+      "ijekavian": "potpredsjednik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.973 confirms potpredsednik јек. potpredsjednik"
+    },
+    {
+      "ekavian": "povest",
+      "ijekavian": "povijest",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.925 confirms povest јек. povijest"
+    },
+    {
+      "ekavian": "poželeti",
+      "ijekavian": "poželjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.941 confirms poželeti јек. poželjeti"
+    },
+    {
+      "ekavian": "preboleti",
+      "ijekavian": "preboljeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.987 confirms preboleti јек. preboljeti"
+    },
+    {
+      "ekavian": "predeo",
+      "ijekavian": "predio",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.991 confirms predeo јек. predio"
+    },
+    {
+      "ekavian": "prekomeran",
+      "ijekavian": "prekomjeran",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.997 confirms prekomeran јек. prekomjeran"
+    },
+    {
+      "ekavian": "prelep",
+      "ijekavian": "prelijep",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1000 confirms prelep јек. prelijep"
+    },
+    {
+      "ekavian": "premestiti",
+      "ijekavian": "premjestiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1001 confirms premestiti јек. premjestiti"
+    },
+    {
+      "ekavian": "prepodne",
+      "ijekavian": "prijepodne",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1005 confirms prepodne јек. prijepodne"
+    },
+    {
+      "ekavian": "preteran",
+      "ijekavian": "pretjeran",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1011 confirms preteran јек. pretjeran"
+    },
+    {
+      "ekavian": "preterano",
+      "ijekavian": "pretjerano",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1011 confirms preterano јек. pretjerano"
+    },
+    {
+      "ekavian": "preterati",
+      "ijekavian": "pretjerati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1011 confirms preterati јек. pretjerati"
+    },
+    {
+      "ekavian": "preterivati",
+      "ijekavian": "pretjerivati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1012 confirms preterivati јек. pretjerivati"
+    },
+    {
+      "ekavian": "pretiti",
+      "ijekavian": "prijetiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1012 confirms pretiti јек. prijetiti"
+    },
+    {
+      "ekavian": "preusmeriti",
+      "ijekavian": "preusmjeriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1015 confirms preusmeriti јек. preusmjeriti"
+    },
+    {
+      "ekavian": "preživeti",
+      "ijekavian": "preživjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.995 confirms preživeti јек. preživjeti"
+    },
+    {
+      "ekavian": "primećivati",
+      "ijekavian": "primjećivati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1027 confirms primećivati јек. primjećivati"
+    },
+    {
+      "ekavian": "primenjiv",
+      "ijekavian": "primjenjiv",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1027 confirms primenjiv јек. primjenjiv"
+    },
+    {
+      "ekavian": "primeren",
+      "ijekavian": "primjeren",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1027 confirms primeren јек. primjeren"
+    },
+    {
+      "ekavian": "primeriti",
+      "ijekavian": "primjeriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1027 confirms primeriti јек. primjeriti"
+    },
+    {
+      "ekavian": "prisećati",
+      "ijekavian": "prisjećati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1032 confirms prisećati јек. prisjećati"
+    },
+    {
+      "ekavian": "prodreti",
+      "ijekavian": "prodrijeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1043 confirms prodreti јек. prodrijeti"
+    },
+    {
+      "ekavian": "proleće",
+      "ijekavian": "proljeće",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1049 confirms proleće јек. proljeće"
+    },
+    {
+      "ekavian": "promenjiv",
+      "ijekavian": "promjenjiv",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1050 confirms promenjiv јек. promjenjiv"
+    },
+    {
+      "ekavian": "promer",
+      "ijekavian": "promjer",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1050 confirms promer јек. promjer"
+    },
+    {
+      "ekavian": "propoved",
+      "ijekavian": "propovijed",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1054 confirms propoved јек. propovijed"
+    },
+    {
+      "ekavian": "prosečan",
+      "ijekavian": "prosječan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1057 confirms prosečan јек. prosječan"
+    },
+    {
+      "ekavian": "prosečno",
+      "ijekavian": "prosječno",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1057 confirms prosečno јек. prosječno"
+    },
+    {
+      "ekavian": "proseka",
+      "ijekavian": "prosjeka",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1057 confirms proseka јек. prosjeka"
+    },
+    {
+      "ekavian": "proterati",
+      "ijekavian": "protjerati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1061 confirms proterati јек. protjerati"
+    },
+    {
+      "ekavian": "proživeti",
+      "ijekavian": "proživjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1044 confirms proživeti јек. proživjeti"
+    },
+    {
+      "ekavian": "punoletan",
+      "ijekavian": "punoljetan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1073 confirms punoletan јек. punoljetan"
+    },
+    {
+      "ekavian": "razboleti",
+      "ijekavian": "razboljeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1088 confirms razboleti јек. razboljeti"
+    },
+    {
+      "ekavian": "razmeniti",
+      "ijekavian": "razmijeniti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1099 confirms razmeniti јек. razmijeniti"
+    },
+    {
+      "ekavian": "razmer",
+      "ijekavian": "razmjer",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1099 confirms razmer јек. razmjer"
+    },
+    {
+      "ekavian": "razvejati",
+      "ijekavian": "razvijati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1089 confirms razvejati јек. razvijati"
+    },
+    {
+      "ekavian": "rečnik",
+      "ijekavian": "rječnik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1142 confirms rečnik јек. rječnik"
+    },
+    {
+      "ekavian": "redak",
+      "ijekavian": "rijedak",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1127 confirms redak јек. rijedak"
+    },
+    {
+      "ekavian": "redosled",
+      "ijekavian": "redoslijed",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1128 confirms redosled јек. redoslijed"
+    },
+    {
+      "ekavian": "retko",
+      "ijekavian": "rijetko",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1139 confirms retko јек. rijetko"
+    },
+    {
+      "ekavian": "retkost",
+      "ijekavian": "rijetkost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1139 confirms retkost јек. rijetkost"
+    },
+    {
+      "ekavian": "savest",
+      "ijekavian": "savjest",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1159 confirms savest јек. savjest"
+    },
+    {
+      "ekavian": "savetodavan",
+      "ijekavian": "savjetodavan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1159 confirms savetodavan јек. savjetodavan"
+    },
+    {
+      "ekavian": "savetovanje",
+      "ijekavian": "savjetovanje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1159 confirms savetovanje јек. savjetovanje"
+    },
+    {
+      "ekavian": "savetovati",
+      "ijekavian": "savjetovati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1159 confirms savetovati јек. savjetovati"
+    },
+    {
+      "ekavian": "sećati",
+      "ijekavian": "sjećati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1193 confirms sećati јек. sjećati"
+    },
+    {
+      "ekavian": "sedalo",
+      "ijekavian": "sjedalo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1185 confirms sedalo јек. sjedalo"
+    },
+    {
+      "ekavian": "sedati",
+      "ijekavian": "sjedati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1185 confirms sedati јек. sjedati"
+    },
+    {
+      "ekavian": "sejati",
+      "ijekavian": "sijati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1187 confirms sejati јек. sijati"
+    },
+    {
+      "ekavian": "sekira",
+      "ijekavian": "sjekira",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1187 confirms sekira јек. sjekira"
+    },
+    {
+      "ekavian": "semenka",
+      "ijekavian": "sjemenka",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1189 confirms semenka јек. sjemenka"
+    },
+    {
+      "ekavian": "senilo",
+      "ijekavian": "sjenilo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1190 confirms senilo јек. sjenilo"
+    },
+    {
+      "ekavian": "sever",
+      "ijekavian": "sjever",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1184 confirms sever јек. sjever"
+    },
+    {
+      "ekavian": "sled",
+      "ijekavian": "slijed",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1214 confirms sled јек. slijed"
+    },
+    {
+      "ekavian": "sleme",
+      "ijekavian": "sljeme",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1215 confirms sleme јек. sljeme"
+    },
+    {
+      "ekavian": "slep",
+      "ijekavian": "slijep",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1215 confirms slep јек. slijep"
+    },
+    {
+      "ekavian": "smejati",
+      "ijekavian": "smijati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1220 confirms smejati јек. smijati"
+    },
+    {
+      "ekavian": "smeniti",
+      "ijekavian": "smijeniti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1220 confirms smeniti јек. smijeniti"
+    },
+    {
+      "ekavian": "smer",
+      "ijekavian": "smjer",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1221 confirms smer јек. smjer"
+    },
+    {
+      "ekavian": "smernica",
+      "ijekavian": "smjernica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1221 confirms smernica јек. smjernica"
+    },
+    {
+      "ekavian": "smesa",
+      "ijekavian": "smjesa",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1221 confirms smesa јек. smjesa"
+    },
+    {
+      "ekavian": "smešak",
+      "ijekavian": "smiješak",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1221 confirms smešak јек. smiješak"
+    },
+    {
+      "ekavian": "smešan",
+      "ijekavian": "smiješan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1221 confirms smešan јек. smiješan"
+    },
+    {
+      "ekavian": "smešno",
+      "ijekavian": "smiješno",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1222 confirms smešno јек. smiješno"
+    },
+    {
+      "ekavian": "smeštati",
+      "ijekavian": "smještati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1222 confirms smeštati јек. smještati"
+    },
+    {
+      "ekavian": "smrdeti",
+      "ijekavian": "smrdjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1223 confirms smrdeti јек. smrdjeti"
+    },
+    {
+      "ekavian": "snežan",
+      "ijekavian": "snježan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1226 confirms snežan јек. snježan"
+    },
+    {
+      "ekavian": "spreda",
+      "ijekavian": "sprijeda",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1234 confirms spreda јек. sprijeda"
+    },
+    {
+      "ekavian": "štedeti",
+      "ijekavian": "štedjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1520 confirms štedeti јек. štedjeti"
+    },
+    {
+      "ekavian": "stena",
+      "ijekavian": "stijena",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1246 confirms stena јек. stijena"
+    },
+    {
+      "ekavian": "stideti",
+      "ijekavian": "stidjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1247 confirms stideti јек. stidjeti"
+    },
+    {
+      "ekavian": "stoleće",
+      "ijekavian": "stoljeće",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1249 confirms stoleće јек. stoljeće"
+    },
     {
       "ekavian": "sudelovanje",
       "ijekavian": "sudjelovanje",
       "reviewer": "human-reviewer",
       "notes": ""
+    },
+    {
+      "ekavian": "sused",
+      "ijekavian": "susjed",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1269 confirms sused јек. susjed"
+    },
+    {
+      "ekavian": "suseda",
+      "ijekavian": "susjeda",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1269 confirms suseda јек. susjeda"
+    },
+    {
+      "ekavian": "susedstvo",
+      "ijekavian": "susjedstvo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1269 confirms susedstvo јек. susjedstvo"
+    },
+    {
+      "ekavian": "sveća",
+      "ijekavian": "svijeća",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1179 confirms sveća јек. svijeća"
+    },
+    {
+      "ekavian": "svedočanstvo",
+      "ijekavian": "svjedočanstvo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1175 confirms svedočanstvo јек. svjedočanstvo"
+    },
+    {
+      "ekavian": "svedočiti",
+      "ijekavian": "svjedočiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1175 confirms svedočiti јек. svjedočiti"
+    },
+    {
+      "ekavian": "svesnost",
+      "ijekavian": "svjesnost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1176 confirms svesnost јек. svjesnost"
+    },
+    {
+      "ekavian": "svestan",
+      "ijekavian": "svjestan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1177 confirms svestan јек. svjestan"
+    },
+    {
+      "ekavian": "svet",
+      "ijekavian": "svijet",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1177 confirms svet јек. svijet"
+    },
+    {
+      "ekavian": "svetao",
+      "ijekavian": "svijetao",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1177 confirms svetao јек. svijetao"
+    },
+    {
+      "ekavian": "svetiljka",
+      "ijekavian": "svjetiljka",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1178 confirms svetiljka јек. svjetiljka"
+    },
+    {
+      "ekavian": "svetlo",
+      "ijekavian": "svjetlo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1178 confirms svetlo јек. svjetlo"
+    },
+    {
+      "ekavian": "svetlosni",
+      "ijekavian": "svjetlosni",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1178 confirms svetlosni јек. svjetlosni"
+    },
+    {
+      "ekavian": "svetlost",
+      "ijekavian": "svjetlost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1178 confirms svetlost јек. svjetlost"
+    },
+    {
+      "ekavian": "svetonazor",
+      "ijekavian": "svjetonazor",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1179 confirms svetonazor јек. svjetonazor"
+    },
+    {
+      "ekavian": "svež",
+      "ijekavian": "svjež",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1175 confirms svež јек. svjež"
+    },
+    {
+      "ekavian": "svežina",
+      "ijekavian": "svježina",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1175 confirms svežina јек. svježina"
+    },
+    {
+      "ekavian": "svideti",
+      "ijekavian": "svidjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1180 confirms svideti јек. svidjeti"
+    },
+    {
+      "ekavian": "telesni",
+      "ijekavian": "tjelesni",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1285 confirms telesni јек. tjelesni"
+    },
+    {
+      "ekavian": "terati",
+      "ijekavian": "tjerati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1288 confirms terati јек. tjerati"
+    },
+    {
+      "ekavian": "tešiti",
+      "ijekavian": "tješiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1293 confirms tešiti јек. tješiti"
+    },
+    {
+      "ekavian": "testenina",
+      "ijekavian": "tjestenina",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1291 confirms testenina јек. tjestenina"
+    },
+    {
+      "ekavian": "testo",
+      "ijekavian": "tijesto",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1291 confirms testo јек. tijesto"
+    },
+    {
+      "ekavian": "tromesečje",
+      "ijekavian": "tromjesečje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1317 confirms tromesečje јек. tromjesečje"
+    },
+    {
+      "ekavian": "trpeti",
+      "ijekavian": "trpjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1319 confirms trpeti јек. trpjeti"
+    },
+    {
+      "ekavian": "ucena",
+      "ijekavian": "ucjena",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1395 confirms ucena јек. ucjena"
+    },
+    {
+      "ekavian": "ucenjivati",
+      "ijekavian": "ucjenjivati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1395 confirms ucenjivati јек. ucjenjivati"
+    },
+    {
+      "ekavian": "ugrejati",
+      "ijekavian": "ugrijati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1343 confirms ugrejati јек. ugrijati"
+    },
+    {
+      "ekavian": "umeće",
+      "ijekavian": "umijeće",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1366 confirms umeće јек. umijeće"
+    },
+    {
+      "ekavian": "umeren",
+      "ijekavian": "umjeren",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1365 confirms umeren јек. umjeren"
+    },
+    {
+      "ekavian": "umereno",
+      "ijekavian": "umjereno",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1365 confirms umereno јек. umjereno"
+    },
+    {
+      "ekavian": "umetnik",
+      "ijekavian": "umjetnik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1365 confirms umetnik јек. umjetnik"
+    },
+    {
+      "ekavian": "umetnost",
+      "ijekavian": "umjetnost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1366 confirms umetnost јек. umjetnost"
+    },
+    {
+      "ekavian": "unaprediti",
+      "ijekavian": "unaprijediti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1369 confirms unaprediti јек. unaprijediti"
+    },
+    {
+      "ekavian": "usev",
+      "ijekavian": "usjev",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1381 confirms usev јек. usjev"
+    },
+    {
+      "ekavian": "usled",
+      "ijekavian": "uslijed",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1383 confirms usled јек. uslijed"
+    },
+    {
+      "ekavian": "usmeravati",
+      "ijekavian": "usmjeravati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1383 confirms usmeravati јек. usmjeravati"
+    },
+    {
+      "ekavian": "usmeriti",
+      "ijekavian": "usmjeriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1383 confirms usmeriti јек. usmjeriti"
+    },
+    {
+      "ekavian": "uteha",
+      "ijekavian": "utjeha",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1391 confirms uteha јек. utjeha"
+    },
+    {
+      "ekavian": "uteloviti",
+      "ijekavian": "utjeloviti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1391 confirms uteloviti јек. utjeloviti"
+    },
+    {
+      "ekavian": "utešiti",
+      "ijekavian": "utješiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1391 confirms utešiti јек. utješiti"
+    },
+    {
+      "ekavian": "uveriti",
+      "ijekavian": "uvjeriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1337 confirms uveriti јек. uvjeriti"
+    },
+    {
+      "ekavian": "uverljiv",
+      "ijekavian": "uvjerljiv",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1337 confirms uverljiv јек. uvjerljiv"
+    },
+    {
+      "ekavian": "uverljivo",
+      "ijekavian": "uvjerljivo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1337 confirms uverljivo јек. uvjerljivo"
+    },
+    {
+      "ekavian": "uvet",
+      "ijekavian": "uvjet",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1337 confirms uvet јек. uvjet"
+    },
+    {
+      "ekavian": "uvideti",
+      "ijekavian": "uvidjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1337 confirms uvideti јек. uvidjeti"
+    },
+    {
+      "ekavian": "uvrediti",
+      "ijekavian": "uvrijediti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.1339 confirms uvrediti јек. uvrijediti"
+    },
+    {
+      "ekavian": "večan",
+      "ijekavian": "vječan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.136 confirms večan јек. vječan"
+    },
+    {
+      "ekavian": "većnik",
+      "ijekavian": "vijećnik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.136 confirms većnik јек. vijećnik"
+    },
+    {
+      "ekavian": "večno",
+      "ijekavian": "vječno",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.136 confirms večno јек. vječno"
+    },
+    {
+      "ekavian": "večnost",
+      "ijekavian": "vječnost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.136 confirms večnost јек. vječnost"
+    },
+    {
+      "ekavian": "vek",
+      "ijekavian": "vijek",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.128 confirms vek јек. vijek"
+    },
+    {
+      "ekavian": "venac",
+      "ijekavian": "vijenac",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.131 confirms venac јек. vijenac"
+    },
+    {
+      "ekavian": "venčati",
+      "ijekavian": "vjenčati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.131 confirms venčati јек. vjenčati"
+    },
+    {
+      "ekavian": "veran",
+      "ijekavian": "vjeran",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.132 confirms veran јек. vjeran"
+    },
+    {
+      "ekavian": "vernik",
+      "ijekavian": "vjernik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.132 confirms vernik јек. vjernik"
+    },
+    {
+      "ekavian": "verno",
+      "ijekavian": "vjerno",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.132 confirms verno јек. vjerno"
+    },
+    {
+      "ekavian": "vernost",
+      "ijekavian": "vjernost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.132 confirms vernost јек. vjernost"
+    },
+    {
+      "ekavian": "verodostojan",
+      "ijekavian": "vjerodostojan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.133 confirms verodostojan јек. vjerodostojan"
+    },
+    {
+      "ekavian": "verodostojnost",
+      "ijekavian": "vjerodostojnost",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.133 confirms verodostojnost јек. vjerodostojnost"
+    },
+    {
+      "ekavian": "veroučitelj",
+      "ijekavian": "vjeroučitelj",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.133 confirms veroučitelj јек. vjeroučitelj"
+    },
+    {
+      "ekavian": "verovnik",
+      "ijekavian": "vjerovnik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.133 confirms verovnik јек. vjerovnik"
+    },
+    {
+      "ekavian": "vesnik",
+      "ijekavian": "vjesnik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.134 confirms vesnik јек. vjesnik"
+    },
+    {
+      "ekavian": "vešt",
+      "ijekavian": "vješt",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.136 confirms vešt јек. vješt"
+    },
+    {
+      "ekavian": "veštica",
+      "ijekavian": "vještica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.137 confirms veštica јек. vještica"
+    },
+    {
+      "ekavian": "vežba",
+      "ijekavian": "vježba",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.127 confirms vežba јек. vježba"
+    },
+    {
+      "ekavian": "vežbati",
+      "ijekavian": "vježbati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.127 confirms vežbati јек. vježbati"
+    },
+    {
+      "ekavian": "videlo",
+      "ijekavian": "vidjelo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.138 confirms videlo јек. vidjelo"
+    },
+    {
+      "ekavian": "vredan",
+      "ijekavian": "vrijedan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.161 confirms vredan јек. vrijedan"
+    },
+    {
+      "ekavian": "vređati",
+      "ijekavian": "vrijeđati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.161 confirms vređati јек. vrijeđati"
+    },
+    {
+      "ekavian": "vrteti",
+      "ijekavian": "vrtjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.164 confirms vrteti јек. vrtjeti"
+    },
+    {
+      "ekavian": "zacelo",
+      "ijekavian": "zacijelo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.406 confirms zacelo јек. zacijelo"
+    },
+    {
+      "ekavian": "zagrejati",
+      "ijekavian": "zagrijati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.371 confirms zagrejati јек. zagrijati"
+    },
+    {
+      "ekavian": "zalepiti",
+      "ijekavian": "zalijepiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.382 confirms zalepiti јек. zalijepiti"
+    },
+    {
+      "ekavian": "zaleteti",
+      "ijekavian": "zaletjeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.382 confirms zaleteti јек. zaletjeti"
+    },
+    {
+      "ekavian": "zamerati",
+      "ijekavian": "zamjerati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.385 confirms zamerati јек. zamjerati"
+    },
+    {
+      "ekavian": "zameriti",
+      "ijekavian": "zamjeriti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.385 confirms zameriti јек. zamjeriti"
+    },
+    {
+      "ekavian": "zamerka",
+      "ijekavian": "zamjerka",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.385 confirms zamerka јек. zamjerka"
+    },
+    {
+      "ekavian": "zapevati",
+      "ijekavian": "zapjevati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.391 confirms zapevati јек. zapjevati"
+    },
+    {
+      "ekavian": "zapleniti",
+      "ijekavian": "zaplijeniti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.392 confirms zapleniti јек. zaplijeniti"
+    },
+    {
+      "ekavian": "zapoved",
+      "ijekavian": "zapovijed",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.393 confirms zapoved јек. zapovijed"
+    },
+    {
+      "ekavian": "zapovedati",
+      "ijekavian": "zapovijedati",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.393 confirms zapovedati јек. zapovijedati"
+    },
+    {
+      "ekavian": "zapovediti",
+      "ijekavian": "zapovjediti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.393 confirms zapovediti јек. zapovjediti"
+    },
+    {
+      "ekavian": "zapovednik",
+      "ijekavian": "zapovjednik",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.393 confirms zapovednik јек. zapovjednik"
+    },
+    {
+      "ekavian": "zapretiti",
+      "ijekavian": "zaprijetiti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.394 confirms zapretiti јек. zaprijetiti"
+    },
+    {
+      "ekavian": "zasedanje",
+      "ijekavian": "zasjedanje",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.398 confirms zasedanje јек. zasjedanje"
+    },
+    {
+      "ekavian": "zaseniti",
+      "ijekavian": "zasjeniti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.398 confirms zaseniti јек. zasjeniti"
+    },
+    {
+      "ekavian": "zauvek",
+      "ijekavian": "zauvijek",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.404 confirms zauvek јек. zauvijek"
+    },
+    {
+      "ekavian": "zavera",
+      "ijekavian": "zavjera",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.366 confirms zavera јек. zavjera"
+    },
+    {
+      "ekavian": "zavesa",
+      "ijekavian": "zavjesa",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.366 confirms zavesa јек. zavjesa"
+    },
+    {
+      "ekavian": "zavet",
+      "ijekavian": "zavjet",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.366 confirms zavet јек. zavjet"
+    },
+    {
+      "ekavian": "zavoleti",
+      "ijekavian": "zavoljeti",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.368 confirms zavoleti јек. zavoljeti"
+    },
+    {
+      "ekavian": "zdela",
+      "ijekavian": "zdjela",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.414 confirms zdela јек. zdjela"
+    },
+    {
+      "ekavian": "zdelica",
+      "ijekavian": "zdjelica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.414 confirms zdelica јек. zdjelica"
+    },
+    {
+      "ekavian": "ždreb",
+      "ijekavian": "ždrijeb",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.351 confirms ždreb јек. ždrijeb"
+    },
+    {
+      "ekavian": "železan",
+      "ijekavian": "željezan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.352 confirms železan јек. željezan"
+    },
+    {
+      "ekavian": "železara",
+      "ijekavian": "željezara",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.352 confirms železara јек. željezara"
+    },
+    {
+      "ekavian": "železnica",
+      "ijekavian": "željeznica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.352 confirms železnica јек. željeznica"
+    },
+    {
+      "ekavian": "železnički",
+      "ijekavian": "željeznički",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.352 confirms železnički јек. željeznički"
+    },
+    {
+      "ekavian": "železo",
+      "ijekavian": "željezo",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.352 confirms železo јек. željezo"
+    },
+    {
+      "ekavian": "žlezda",
+      "ijekavian": "žlijezda",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.357 confirms žlezda јек. žlijezda"
+    },
+    {
+      "ekavian": "zver",
+      "ijekavian": "zvijer",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.411 confirms zver јек. zvijer"
+    },
+    {
+      "ekavian": "zvezda",
+      "ijekavian": "zvijezda",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.411 confirms zvezda јек. zvijezda"
+    },
+    {
+      "ekavian": "zvezdan",
+      "ijekavian": "zvjezdan",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.411 confirms zvezdan јек. zvjezdan"
+    },
+    {
+      "ekavian": "zvezdica",
+      "ijekavian": "zvjezdica",
+      "reviewer": "owner-rsj-2011",
+      "notes": "RSJ 2011 p.411 confirms zvezdica јек. zvjezdica"
     }
   ]
 }
