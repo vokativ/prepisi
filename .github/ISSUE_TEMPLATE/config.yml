@@ -1,1 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/vokativ/prepisi/security/policy
+    about: Use GitHub's private vulnerability reporting; do not open a public issue for exploits or private data.
+  - name: Privacy policy
+    url: https://github.com/vokativ/prepisi/blob/main/PRIVACY.md
+    about: What Prepiši does and does not collect.

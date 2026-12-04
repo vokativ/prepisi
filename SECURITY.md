@@ -7,15 +7,19 @@ that promise are especially important.
 
 ## Supported versions
 
-Security fixes are made on the latest development branch and, once public store
-releases exist, the latest released version. Older development archives and
-superseded store versions are not separately supported.
+Security fixes are made on `main` and released as a new version through the
+Chrome Web Store, Microsoft Edge Add-ons and Firefox Add-ons. Version 1.0.0 is
+in store review and 0.9.3 is the live store version at the time of writing; once
+1.0.0 is published, only the latest published version is supported. Older
+development archives and superseded store versions are not separately supported.
 
 ## Reporting a vulnerability
 
 Use GitHub's **Report a vulnerability** private-reporting form for this repository.
-If private vulnerability reporting is temporarily unavailable, contact a
-maintainer through a private channel listed on the maintainer's GitHub profile.
+The form is at <https://github.com/vokativ/prepisi/security/advisories/new>.
+If private vulnerability reporting is temporarily unavailable, open a public
+issue that says only that you have a security report and asks for a private
+channel; do not include any details of the vulnerability in it.
 Do not open a public issue containing an exploit, private browsing data, or an
 unpatched vulnerability.
 
@@ -65,6 +69,6 @@ reports, unless they also create one of the impacts above.
   protected-span boundaries.
 - Pin, integrity-check, and attribute networked research inputs. Source corpora
   are build-time inputs and must never be fetched while users browse.
-- Inspect `dist/` contents before release. The current package is expected to
-  contain only the manifest, runtime source, raster assets, privacy and attribution
-  notices, and the project license.
+- Inspect `dist/` contents before release. The package is expected to contain only
+  the manifest, runtime source, localized messages, raster assets, privacy and
+  attribution notices, and the project license.

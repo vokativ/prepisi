@@ -147,7 +147,7 @@ The following figures describe the version 0.9.1 language-data snapshot
 as generated on 2026-12-04. They are
 useful audit checks, not language-wide totals or permanent acceptance thresholds:
 
-- 52 manually curated families and 29,876 merged exact surface groups;
+- 52 manually curated families and 29,869 merged exact surface groups;
 - 257 merged groups have a reviewed Ikavian third form;
 - 3,633 deduplicated lemma relationships were considered by the lexicon builder,
   3,455 of them from `data/rsj-2011/lemmas.json`;

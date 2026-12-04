@@ -1,5 +1,11 @@
 # Prepiši
 
+> Read Serbian, Croatian, Bosnian and Montenegrin web pages in the script and
+> pronunciation you prefer: Latin ↔ Cyrillic and Ekavian ↔ Ijekavian ↔ Ikavian,
+> entirely offline.
+
+[![Checks](https://github.com/vokativ/prepisi/actions/workflows/ci.yml/badge.svg)](https://github.com/vokativ/prepisi/actions/workflows/ci.yml)
+
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb">
     <img src="docs/images/badges/badge-chrome.svg" alt="Available in the Chrome Web Store" height="48">
@@ -16,163 +22,152 @@
   <img src="docs/images/preview-conversion.png" alt="Prepiši on N1, Index.hr, and Klix — dialect and script conversion" width="100%">
 </p>
 
-Prepiši is a privacy-first browser extension for reading Serbian, Croatian,
-Bosnian, and Montenegrin web text in a preferred script and pronunciation.
-The Chromium Manifest V3 build is working today. Firefox and Safari builds are
-generated from the same offline engine so browser support can grow without
-forking the conversion rules or vocabulary.
-
-## What works
-
-- Latin → Cyrillic and Cyrillic → Latin conversion, including `lj`, `nj`, and `dž`
-  capitalization, Montenegrin `ś / ź`, and common false-digraph cases such as
-  `injekcija`.
-- Bidirectional Ekavian ↔ Ijekavian conversion from reviewed families, aligned
-  corpus observations, and compact srLex/hrLex-derived inflections, with
-  reviewed three-way Ikavian coverage where available.
-- Cyrillic → Latin covers Ukrainian, Belarusian, Russian, Bulgarian, Macedonian,
-  and Kazakh letters. Russian follows the Pravopis transcription (`Объект` →
-  `Objekt`, `Ельцин` → `Jeljcin`), with a lexicon of major Russian cities and
-  figures (`Sankt Peterburg`, `Rostov na Donu`, `Dostojevski`). Foreign names are
-  not half-converted (`Ciudad de México`, `Chicago`, `St. George's Hospital`).
-- Latin → Cyrillic capital-city names for all world capitals, following the
-  Serbian government commission list (`Washington` → `Вашингтон`, `Bruxelles` →
-  `Брисел`, `Canberra` → `Канбера`). The options-page setting **Prilagođeni
-  nazivi stranih glavnih gradova** is on by default; when off, the original Latin
-  name is kept.
-- A reviewed table of 127 loanword spellings that Croatian keeps in the original
-  form and Serbian adapts (`summit` → `самит`, `jazz` → `џез`, `e-mail` →
-  `имејл`).
-- Combined conversion in one action, for example Ijekavian Cyrillic → Ekavian Latin.
-- One-click controls: choosing a script, pronunciation, or highlight setting applies
-  immediately to the active page.
-- Page-specific controls: reopening the popup reads the active tab's real state;
-  a different tab starts at the source settings by default.
-- Per-site continuity: **Remember on this site** reapplies the selected modes
-  after navigation. Reviewed news portals share rules across a finite list of
-  explicit editorial aliases such as the apex and `www` host; unknown sites
-  remain exact-host. Firefox predeclares the reviewed portal catalog for its
-  event page. The Mozilla-signed listing is live at v0.9.3 (1.0.0 is in AMO
-  review); exact signed-package regression validation remains pending.
-- A one-click Latin/Cyrillic interface switch, stored locally and independent of
-  the script selected for the web page.
-- Optional dialect-only highlighting through browser-native text ranges; page HTML
-  is not wrapped or rewritten to produce the highlight.
-- Reversible page changes: every conversion is recalculated from the original text.
-- Dynamic-page support through a scoped DOM observer.
-- Preservation of code, form fields, editable areas, URLs, email addresses, handles,
-  explicitly foreign-language spans, built-in brands, and custom protected names.
-- Official-capitalization protection for 805 unique names: companies from the 2026
-  Fortune 500, FTSE 100, CAC 40, DAX 40, and IBEX 35 snapshots, plus notable
-  free and open-source software foundations and projects such as Apache, Mozilla,
-  Eclipse, and Debian.
-- No server, telemetry, analytics, account, or network request.
-- Minimal platform-appropriate permissions: Chrome, Edge, and Safari touch only
-  the active page until an exact host or finite reviewed portal family is
-  remembered. Firefox additionally predeclares that editorial-portal batch,
-  surfaced by Firefox through its install, settings, or first-use permission UI.
+Prepiši converts the text of the page you are reading, in place and reversibly.
+Pick a script (Latin or Cyrillic) and a pronunciation (Ekavian, Ijekavian or
+Ikavian beta) from the popup and the choice applies immediately. Conversion runs
+locally in the browser from bundled data: there is no server, account, analytics
+or telemetry, and no network request is made while you browse.
 
 ## Install
 
-<p align="left">
-  <a href="https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb">
-    <img src="docs/images/badges/badge-chrome.svg" alt="Available in the Chrome Web Store" height="44">
-  </a>
-  <a href="https://addons.mozilla.org/firefox/addon/prepisi-converter/">
-    <img src="docs/images/badges/badge-firefox.svg" alt="Available on Firefox Add-ons" height="44">
-  </a>
-  <a href="https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool">
-    <img src="docs/images/badges/badge-edge.svg" alt="Available on Microsoft Edge Add-ons" height="44">
-  </a>
+| Browser | Listing | Live version | Version 1.0.0 |
+|---|---|---|---|
+| Chrome / Chromium | [Chrome Web Store](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) | 0.9.3 | submitted 2026-12-04, pending review |
+| Firefox (desktop and Android) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/prepisi-converter/) | 0.9.3 | submitted 2026-12-04, awaiting review |
+| Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) | 0.9.3 | submitted 2026-12-04, in review |
+
+The source on `main` is already at 1.0.0 and carries further unreleased work;
+see the [changelog](CHANGELOG.md). Store versions were last checked on
+2026-12-03 (see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)). Safari
+builds can be generated from the same source, but Prepiši is not on the App
+Store.
+
+To run the current source instead, see [Quickstart for developers](#quickstart-for-developers).
+
+## Features
+
+- **Script conversion:** Latin ↔ Cyrillic, including `lj`, `nj` and `dž`
+  capitalization, Montenegrin `ś / ź`, and false-digraph cases such as
+  `injekcija`. The interface script can be switched independently.
+- **Ekavian ↔ Ijekavian ↔ Ikavian:** reviewed word families and exact forms
+  built from pinned sources, including the Matica srpska *Rečnik srpskoga jezika*
+  (2011) reference list, with srLex/hrLex-derived inflections. Ikavian is
+  labelled beta and covers a smaller reviewed set. Conversions combine, for
+  example Ijekavian Cyrillic → Ekavian Latin. Details and evidence levels:
+  [`docs/DIALECT_DATA.md`](docs/DIALECT_DATA.md).
+- **Capital-city exonyms:** foreign capitals become Serbian Cyrillic names
+  (`Washington` → `Вашингтон`, `Bruxelles` → `Брисел`). The options-page setting
+  **Prilagođeni nazivi stranih glavnih gradova** is on by default; off keeps the
+  original Latin name.
+- **Loanwords:** a reviewed table of 127 spellings that Croatian keeps and
+  Serbian adapts (`summit` → `самит`, `jazz` → `џез`, `e-mail` → `имејл`).
+- **Russian and other Cyrillic → Latin:** Ukrainian, Belarusian, Russian,
+  Bulgarian, Macedonian and Kazakh letters; Russian follows the Pravopis
+  transcription (`Объект` → `Objekt`, `Ельцин` → `Jeljcin`) with a lexicon of
+  major cities and figures.
+- **Protected names:** code, form fields, editable areas, URLs, emails, handles,
+  explicitly foreign-language spans, built-in brands, 805 official-capitalization
+  company and open-source names, and your own custom protected terms stay
+  untouched; foreign names are not half-converted.
+- **Reversible and page-aware:** every conversion is recalculated from the
+  original text, a scoped observer handles dynamic pages, and an optional
+  highlight marks only dialect changes using browser-native text ranges without
+  rewriting page HTML.
+- **Remember on this site:** optionally reapply your choices after navigation,
+  for the exact host or a finite reviewed list of news-portal aliases.
+- **Privacy:** offline, no telemetry, no browsing-data storage, minimal
+  permissions. See [`PRIVACY.md`](PRIVACY.md) and [`SECURITY.md`](SECURITY.md).
+
+### Screenshots
+
+<p align="center">
+  <img src="docs/images/store/screenshot-1-dialect-n1.png" alt="Dialect conversion on N1" width="48%">
+  <img src="docs/images/store/screenshot-2-script-n1.png" alt="Script conversion on N1" width="48%">
+</p>
+<p align="center">
+  <img src="docs/images/store/screenshot-3-script-index.png" alt="Script conversion on Index.hr" width="48%">
+  <img src="docs/images/store/screenshot-4-privacy-klix.png" alt="Privacy summary shown with Klix" width="48%">
 </p>
 
-- **Chrome / Chromium:** [**Chrome Web Store**](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) (v0.9.3 published; 1.0.0 pending review)
-- **Firefox (Desktop & Android):** [**Mozilla Add-ons**](https://addons.mozilla.org/firefox/addon/prepisi-converter/) (v0.9.3 — published; 1.0.0 awaiting review)
-- **Microsoft Edge:** [**Microsoft Edge Add-ons**](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) (v0.9.3 — published; 1.0.0 in review; desktop/mobile smoke tests remain)
+## Quickstart for developers
 
-## Load unpacked for development
-
-
-1. Open `chrome://extensions` (or `edge://extensions`).
-2. Enable **Developer mode**.
-3. Choose **Load unpacked** and select this repository folder, or run
-   `npm run build:chromium` and select `build/chromium`.
-4. Open a normal web page, click **Prepiši**, and choose a script or pronunciation.
-   Each choice is applied immediately.
-
-For target-specific Chrome, Edge, and Firefox development folders—including the
-exact Firefox temporary-add-on steps—see [`docs/LOCAL_INSTALL.md`](docs/LOCAL_INSTALL.md).
-
-The extension cannot run on browser system pages, extension stores, or other pages
-where browsers forbid extensions. Temporary access normally ends when the user
-leaves the page. A user may opt into a hostname, or a finite set of reviewed
-editorial aliases, so links keep the selected conversion. Prepiši never uses a
-registrable-domain wildcard and never requests required access to every site.
-See the [curated portal catalog and research](research/CURATED_EDITORIAL_PORTALS.md).
-
-Firefox Android manual conversion has passed, but automatic remembered
-navigation has not yet passed in an unsigned temporary installation. Firefox's
-settings page includes an opt-in, single-host local diagnostic log for the next
-device pass. The log is limited to technical stages and stores neither page text
-nor full URLs. See the [dated Android test](docs/FIREFOX_ANDROID_TEST.md) and
-[MV3 event-page research](research/FIREFOX_MV3_ANDROID_EVENT_PAGES.md).
-
-## Run the checks
-
-With Node.js installed:
+The runtime and the ordinary tests and builds need only Node.js (22 is what
+continuous integration uses; [`CONTRIBUTING.md`](CONTRIBUTING.md) documents 18 or
+newer) and no `npm install`.
 
 ```text
-npm test
-npm run check
-npm run discover:jat
-npm run discover:ikavian
-npm run audit:countries
-npm run audit:territories
-npm run build:data
-npm run build:all
-npm run package
+npm run check               # syntax checks plus the offline test suite
+npm run build:all           # unpacked chromium, edge, firefox, safari in build/
+node scripts/verify-build-outputs.mjs   # structural check of build/
+npm run package             # ZIPs in dist/ (Chromium, Edge, Firefox, Safari source)
+npm run test:browser-dom    # fixture checks in headless Chrome and Firefox
+npm run test:extension-smoke  # installs the built extension and drives popup/options
+npm run bench               # converter load time and throughput
 ```
 
-`npm run build:all` creates ignored, unpacked targets under `build/`. `npm run
-package` creates clean Chromium and Firefox ZIPs plus a Safari source ZIP under
-`dist/`; tests, research caches, private fonts, and project metadata are excluded.
+`build/` and `dist/` are git-ignored. To load a build, open `chrome://extensions`
+(or `edge://extensions`), enable **Developer mode**, choose **Load unpacked** and
+select `build/chromium` (or this repository folder). Firefox temporary-add-on
+steps are in [`docs/LOCAL_INSTALL.md`](docs/LOCAL_INSTALL.md). The browser tests
+and the manual test matrix are described under
+[Testing in detail](#testing-in-detail).
 
-## Contributing and linguistic data
+The extension cannot run on browser system pages, extension stores or other pages
+where browsers forbid extensions. Temporary access normally ends when you leave
+the page. Prepiši never uses a registrable-domain wildcard and never requests
+required access to every site; see the
+[curated portal catalog and research](research/CURATED_EDITORIAL_PORTALS.md).
 
-The public-facing project structure keeps reviewed rules, generated data, and
-research candidates visibly separate:
+Firefox Android manual conversion has passed, but automatic remembered
+navigation has not yet passed in an unsigned temporary installation. See the
+[dated Android test](docs/FIREFOX_ANDROID_TEST.md) and the
+[MV3 event-page research](research/FIREFOX_MV3_ANDROID_EVENT_PAGES.md).
 
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) explains local setup, pull requests, and
-  the safe review workflow for `jat-candidates.csv`;
-- [`docs/DIALECT_DATA.md`](docs/DIALECT_DATA.md) explains exactly what each
-  pronunciation choice means, evidence levels, source files, and how to add or
-  reject a relation;
-- [`research/COUNTRY_DEMONYM_AUDIT.md`](research/COUNTRY_DEMONYM_AUDIT.md)
-  records the separate full-lexicon check for jat-sensitive country and citizen
-  names, including known corpus gaps;
-- [`research/CAPITAL_NAMES.md`](research/CAPITAL_NAMES.md),
-  [`research/SERBIAN_EXONYM_AUTHORITIES.md`](research/SERBIAN_EXONYM_AUTHORITIES.md),
-  and [`research/LOANWORD_SPELLINGS.md`](research/LOANWORD_SPELLINGS.md) record the
-  evidence behind the capital-city exonyms and loanword spellings;
-- [`docs/RELEASE_1.0.0.md`](docs/RELEASE_1.0.0.md) holds the 1.0.0 release notes, submission status, permission diff, and store checklists;
-- [`research/BROWSER_COMPATIBILITY.md`](research/BROWSER_COMPATIBILITY.md) records
-  browser support decisions and official vendor sources;
-- [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) is the concise machine-handoff
-  note with the verified baseline and next release work;
-- [`docs/PERSONAL_PUBLISHER_ACCOUNTS.md`](docs/PERSONAL_PUBLISHER_ACCOUNTS.md)
-  records the personal-account setup, store-registration choices, and submission
-  order for Chrome, Edge, Firefox, and Safari;
-- [`docs/LAUNCH_AND_SOCIAL.md`](docs/LAUNCH_AND_SOCIAL.md) is the 0.9.1 review
-  wait list, check-back dates, and social-post drafts;
-- [`AGENTS.md`](AGENTS.md) gives coding agents the repository guardrails and the
-  current Firefox Android/macOS handoff;
-- [`SECURITY.md`](SECURITY.md), [`PRIVACY.md`](PRIVACY.md), and
-  [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) make the local-only boundary and source
-  responsibilities explicit.
+## Project layout
 
-Bad-conversion and dialect-data issue forms are included under `.github/`, and
-the continuous-integration workflow runs the complete offline test suite on every
-push and pull request.
+| Path | Contents |
+|---|---|
+| `src/` | Runtime: converter, dialect data, content script, popup, options, platform adapter, and `src/generated/` data |
+| `manifest.json`, `manifests/` | Base (Chromium) manifest and the Edge, Firefox and Safari overlays merged at build time |
+| `_locales/` | Extension name and description in English, Serbian, Croatian and Bosnian |
+| `assets/` | Toolbar icons and popup wordmark |
+| `data/` | Reviewed dialect-relation inputs, review ledgers and RSJ 2011 lemma data |
+| `scripts/` | Data builders, discovery and audit tools, build, verify and package scripts, browser test drivers, benchmark |
+| `test/` | Unit, integration and fixture tests (`node --test`) |
+| `research/` | Evidence notes and generated review reports |
+| `docs/` | Status, release notes, test reports, dialect-data guide, screenshots and badges |
+| `design/` | Brand concept sketches |
+
+## Documentation
+
+- [`CHANGELOG.md`](CHANGELOG.md): what changed in each release.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): local setup, pull requests, and the safe review workflow for `jat-candidates.csv`.
+- [`docs/DIALECT_DATA.md`](docs/DIALECT_DATA.md): what each pronunciation choice means, evidence levels, source files, and how to add or reject a relation.
+- [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md): verified baseline, store status and next release work.
+- [`docs/RELEASE_1.0.0.md`](docs/RELEASE_1.0.0.md): 1.0.0 release notes, permission diff and store checklists.
+- [`docs/RELEASE_COVERAGE.md`](docs/RELEASE_COVERAGE.md): release coverage notes.
+- [`docs/LOCAL_INSTALL.md`](docs/LOCAL_INSTALL.md): per-browser development installs.
+- [`HUMAN_TEST.md`](HUMAN_TEST.md): the pre-publication real-site pass.
+- [`research/BROWSER_COMPATIBILITY.md`](research/BROWSER_COMPATIBILITY.md): browser support decisions and official vendor sources.
+- [`research/DIALECT_RESEARCH.md`](research/DIALECT_RESEARCH.md), [`research/COUNTRY_DEMONYM_AUDIT.md`](research/COUNTRY_DEMONYM_AUDIT.md), [`research/CAPITAL_NAMES.md`](research/CAPITAL_NAMES.md), [`research/SERBIAN_EXONYM_AUTHORITIES.md`](research/SERBIAN_EXONYM_AUTHORITIES.md), [`research/LOANWORD_SPELLINGS.md`](research/LOANWORD_SPELLINGS.md): evidence behind the data.
+- [`SECURITY.md`](SECURITY.md), [`PRIVACY.md`](PRIVACY.md), [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md): security policy, privacy policy, source credits, community standards.
+- [`AGENTS.md`](AGENTS.md): repository guardrails for coding agents.
+
+Bad-conversion and dialect-data issue forms are under `.github/ISSUE_TEMPLATE`,
+and the [continuous-integration workflow](.github/workflows/ci.yml) runs
+`npm run check`, the all-target build and the build verification on every push
+and pull request.
+
+## License and attribution
+
+Prepiši is distributed under the **GNU General Public License v3.0 only**
+(`GPL-3.0-only`); see [`LICENSE`](LICENSE). Language data keeps durable
+attribution to its source datasets in [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md),
+including COMtext.SR, srLex/hrLex, the Mići Princ corpus, Unicode CLDR and
+Matica srpska's RSJ 2011. See [License and integration](#license-and-integration)
+below for the licensing details.
+
+## Testing in detail
 
 For a controlled installed-extension test, serve `test/fixture.html` from a
 local HTTP server, load the extension, and exercise the matrix below through the
@@ -230,7 +225,7 @@ history, inflection, meaning, and regional usage matter. The prototype therefore
 starts with 52 auditable word families and 317 reviewed form rows in
 `src/dialect-data.js` instead of a global `e → ije` rule that would corrupt
 ordinary words. It then adds compact generated rows from pinned source data,
-for 4,102 exact rows in version 0.9 and 29,876 merged exact rows now (most of
+for 4,102 exact rows in version 0.9 and 29,869 merged exact rows now (most of
 the growth comes from the Matica srpska RSJ 2011 reference list). There are 257 three-way
 Ekavian/Ijekavian/Ikavian rows, including 80 inflections derived from 15
 Mići Princ-attested lemma families; the remainder deliberately support the safer
@@ -410,24 +405,21 @@ redistribution terms remain a public-release gate even though the project owners
 describe the resources as intended for unrestricted, including commercial, use.
 The privately licensed Balkan Sans font binaries are never part of this repository.
 
-## Release gaps
+## Open work
 
-- Obtain a larger reviewed lemma-relation source (ideally Leximirka or an
-  author-supplied equivalent) and keep improving the conservative morphology
-  matcher.
-- Continue reviewing the remaining ranked Ikavian candidates. Version 0.6 ships
-  only the 15 safe lemma families attested in Mići Princ; mechanical suggestions
-  and collision-prone forms remain excluded.
-- Confirm COMtext redistribution terms with its authors before public release.
-- Add foreign-name orthography only as a separate, explicit user choice.
-- Keep optional Windows ML/Core ML name recognition as a research-only native
-  companion possibility; see `research/ON_DEVICE_NAME_RECOGNITION.md`.
-- Human-test the optional exact-host/finite-alias persistence prompt and navigation flow
-  in every release browser.
-- Test shadow DOM, frames, very large pages, and accessibility with human testers.
-- Test the exact store-signed Firefox package on desktop and Android and the
-  exact TestFlight/App Store Safari builds before describing those packages as
-  fully supported releases. The 0.9.1 local macOS/iPhone publishing smoke pass
-  is recorded in `docs/APPLE_PLATFORM_TEST_2026-08-13.md`.
-- Produce the required store icon sizes, screenshots, localized descriptions, and
-  publish the privacy policy at a stable public URL.
+The dated list of next steps lives in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+Items that affect what is claimed here:
+
+- Resolve the popup-wordmark rights question (the current raster is Balkan Sans-derived;
+  the font binaries are never in this repository) or replace `assets/wordmark.png`.
+- Retest the Mozilla-signed Firefox package on desktop and Android before
+  describing remembered navigation as fully supported there.
+- Safari: Apple wrapper and device QA remain, and no App Store submission has been made.
+- Obtain a larger reviewed lemma-relation source and keep improving the
+  conservative morphology matcher; continue reviewing the remaining ranked Ikavian
+  candidates (only the 15 safe Mići Princ-attested lemma families ship).
+- Add foreign-name orthography only as a separate, explicit user choice; optional
+  Windows ML/Core ML name recognition stays research-only
+  ([`research/ON_DEVICE_NAME_RECOGNITION.md`](research/ON_DEVICE_NAME_RECOGNITION.md)).
+- Human-test the remember-this-site prompt and navigation flow in every release
+  browser, and test shadow DOM, frames, very large pages and accessibility.
