@@ -69,10 +69,10 @@ Repository, Firefox Android, and partial Apple-platform validation completed on
 - Exact evidence and pending gates are recorded in
   [`docs/APPLE_PLATFORM_TEST_2026-08-12.md`](APPLE_PLATFORM_TEST_2026-08-12.md).
 
-## Version 1.0.0 (prepared 2026-12-03; not submitted)
+## Version 1.0.0 (submitted 2026-12-04; in review)
 
-Automated checks (offline, `npm run check`; run on the final committed tree
-before packaging, not yet run for this section):
+Automated checks (offline, `npm run check`; passed 142/142 on the tagged tree
+`v1.0.0` on 2026-12-04, with build verification 24/24 and `web-ext lint` 0/0/0):
 
 - `test/capital-exonyms.test.js` and `test/loanword-spellings.test.js` cover the
   bundled capital-exonym and loanword tables; `test/converter.test.js` covers the

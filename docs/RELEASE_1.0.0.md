@@ -1,7 +1,8 @@
 # Prepiši 1.0.0 — release preparation
 
-Status (2026-12-03): **prepared, not submitted.** Nothing below has been uploaded
-to any store. Source version is 1.0.0 (`package.json` and `manifest.json`;
+Status (2026-12-04): **submitted to Chrome Web Store, Microsoft Edge Add-ons and Firefox AMO; 1.0.0 is in review.** Commit `1f9c11d` and tag `v1.0.0` are pushed to origin.
+Chrome Web Store: Pending review (publishes automatically after review). Edge: In review. Firefox AMO (desktop + Android): Awaiting Review. 0.9.3 stays live on all three until 1.0.0 is approved.
+Source version is 1.0.0 (`package.json` and `manifest.json`;
 `scripts/build-extension.mjs` and `scripts/package.mjs` read them, so
 `dist/prepisi-1.0.0-*.zip` is what `npm run package` produces).
 
@@ -117,9 +118,9 @@ commit them.
 
 Common (all stores):
 
-- [ ] Working tree committed, tagged `v1.0.0`, and pushed (the store notes link
+- [x] Working tree committed, tagged `v1.0.0`, and pushed (the store notes link
       to the public repository).
-- [ ] `npm run check` passes; `npm run build:all` and `npm run package` produce
+- [x] `npm run check` passes; `npm run build:all` and `npm run package` produce
       1.0.0 artifacts; manifest `version` reads `1.0.0` in every target.
 - [ ] Permission diff re-run against the final tree if `manifests/`,
       `scripts/build-extension.mjs` or `src/curated-portals.js` changed.
@@ -127,20 +128,20 @@ Common (all stores):
 
 Chrome Web Store (dashboard, automatic publishing as for 0.9.3):
 
-- [ ] Upload `dist/prepisi-1.0.0-chromium.zip`.
+- [x] Upload `dist/prepisi-1.0.0-chromium.zip`.
 - [ ] Privacy tab unchanged (no data collected; same permission justifications).
 - [ ] Optional description sentence (above); add reviewer note.
 
 Microsoft Edge Add-ons (Partner Center):
 
-- [ ] Upload `dist/prepisi-1.0.0-edge.zip`.
-- [ ] Paste the "Notes for certification" text above.
+- [x] Upload `dist/prepisi-1.0.0-edge.zip`.
+- [x] Paste the "Notes for certification" text above.
 
 Firefox AMO (desktop and Android):
 
-- [ ] `web-ext lint` reports 0 errors/warnings.
-- [ ] Upload `dist/prepisi-1.0.0-firefox.zip`.
-- [ ] **Source-code archive required**: the package contains generated data
+- [x] `web-ext lint` reports 0 errors/warnings.
+- [x] Upload `dist/prepisi-1.0.0-firefox.zip`.
+- [x] **Source-code archive required**: the package contains generated data
       (`src/generated/*.js`, company-name, lexicon and comtext data) that reviewers
       cannot read as hand-written source. Upload the tagged source archive, built
       from the committed tag so git-ignored caches and archives are excluded:
@@ -151,10 +152,10 @@ Firefox AMO (desktop and Android):
       regenerates the data only when the uncommitted large local inputs
       (`research/cache/`, srLex/hrLex archives) are supplied; the generated
       files are committed.
-- [ ] Paste the AMO release notes above (en); no data-collection change.
+- [x] Paste the AMO release notes above (en); no data-collection change.
 
 Safari: **postponed** (Apple Developer Program not enrolled); the
-`safari-source` zip is generated for the future wrapper only and is not submitted.
+`safari-source` zip is generated for the future wrapper only and is not uploaded to any store.
 
 ## Manual smoke test of the new toggle
 
@@ -169,13 +170,13 @@ Run on Chrome and Firefox desktop with the built 1.0.0 package:
 4. Re-tick, Save, reconvert: the Cyrillic forms return. Restore must return the
    original text exactly in both states.
 
-## Manual owner actions (not done here)
+## Owner actions
 
-- Log in to the Chrome, Edge and AMO dashboards and submit the packages
-  (nothing was submitted or logged into during preparation).
-- Re-check live store versions after each submission and before announcing.
+- Submitted to the Chrome, Edge and AMO dashboards on 2026-12-04.
+- Created the `v1.0.0` tag and the AMO source archive.
+- Re-check live store versions after approval and before announcing.
+- Manual smoke test of the toggle on Chrome and Firefox desktop remains open (`scripts/run-browser-dom.mjs` is macOS-only).
 - Retest the Mozilla-signed XPI on Firefox desktop and Android (remembered
-  navigation); still open from 0.9.3.
-- Create the `v1.0.0` tag and the AMO source archive.
+      navigation); still open from 0.9.3.
 - Optional: Edge desktop/mobile smoke tests and a Linux smoke pass remain open as
-  before.
+      before.

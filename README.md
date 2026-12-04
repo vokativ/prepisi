@@ -52,8 +52,8 @@ forking the conversion rules or vocabulary.
   after navigation. Reviewed news portals share rules across a finite list of
   explicit editorial aliases such as the apex and `www` host; unknown sites
   remain exact-host. Firefox predeclares the reviewed portal catalog for its
-  event page. The Mozilla-signed listing is live at v0.9.3 (1.0.0 is prepared,
-  not submitted); exact signed-package regression validation remains pending.
+  event page. The Mozilla-signed listing is live at v0.9.3 (1.0.0 is in AMO
+  review); exact signed-package regression validation remains pending.
 - A one-click Latin/Cyrillic interface switch, stored locally and independent of
   the script selected for the web page.
 - Optional dialect-only highlighting through browser-native text ranges; page HTML
@@ -86,9 +86,9 @@ forking the conversion rules or vocabulary.
   </a>
 </p>
 
-- **Chrome / Chromium:** [**Chrome Web Store**](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) (v0.9.3 published; 1.0.0 prepared, not submitted)
-- **Firefox (Desktop & Android):** [**Mozilla Add-ons**](https://addons.mozilla.org/firefox/addon/prepisi-converter/) (v0.9.3 — published; 1.0.0 prepared, not submitted)
-- **Microsoft Edge:** [**Microsoft Edge Add-ons**](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) (v0.9.3 — published; 1.0.0 prepared, not submitted; desktop/mobile smoke tests remain)
+- **Chrome / Chromium:** [**Chrome Web Store**](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) (v0.9.3 published; 1.0.0 pending review)
+- **Firefox (Desktop & Android):** [**Mozilla Add-ons**](https://addons.mozilla.org/firefox/addon/prepisi-converter/) (v0.9.3 — published; 1.0.0 awaiting review)
+- **Microsoft Edge:** [**Microsoft Edge Add-ons**](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) (v0.9.3 — published; 1.0.0 in review; desktop/mobile smoke tests remain)
 
 ## Load unpacked for development
 
@@ -154,8 +154,7 @@ research candidates visibly separate:
   [`research/SERBIAN_EXONYM_AUTHORITIES.md`](research/SERBIAN_EXONYM_AUTHORITIES.md),
   and [`research/LOANWORD_SPELLINGS.md`](research/LOANWORD_SPELLINGS.md) record the
   evidence behind the capital-city exonyms and loanword spellings;
-- [`docs/RELEASE_1.0.0.md`](docs/RELEASE_1.0.0.md) holds the prepared (not
-  submitted) 1.0.0 release notes, permission diff, and store checklists;
+- [`docs/RELEASE_1.0.0.md`](docs/RELEASE_1.0.0.md) holds the 1.0.0 release notes, submission status, permission diff, and store checklists;
 - [`research/BROWSER_COMPATIBILITY.md`](research/BROWSER_COMPATIBILITY.md) records
   browser support decisions and official vendor sources;
 - [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) is the concise machine-handoff
@@ -345,10 +344,10 @@ All browser packages use the same files in `src/`, including one small
 
 | Target | Repository state | Distribution path |
 |---|---|---|
-| Chrome desktop | Generated Chromium build; tested primary target; v0.9.3 published; 1.0.0 prepared, not submitted | Chrome Web Store |
-| Edge desktop, Android, and iOS | Generated Edge package; v0.9.3 published, 1.0.0 prepared, not submitted; desktop and both mobile platforms still require smoke tests | Microsoft Edge Add-ons |
+| Chrome desktop | Generated Chromium build; tested primary target; v0.9.3 published; 1.0.0 pending review | Chrome Web Store |
+| Edge desktop, Android, and iOS | Generated Edge package; v0.9.3 published, 1.0.0 in review; desktop and both mobile platforms still require smoke tests | Microsoft Edge Add-ons |
 | Brave and Opera desktop | Chromium compatibility candidates; test before claiming support | Chrome Web Store / Opera Add-ons |
-| Firefox desktop and Android | Generated MV3 build; v0.9.3 signed and published, 1.0.0 prepared, not submitted; exact signed-package device regression remains | Mozilla Add-ons |
+| Firefox desktop and Android | Generated MV3 build; v0.9.3 signed and published, 1.0.0 awaiting review; exact signed-package device regression remains | Mozilla Add-ons |
 | Safari macOS, iOS, and iPadOS | Generated web-extension source; Apple wrapper and device QA still required; App Store submission postponed | Xcode/App Store/TestFlight |
 | Yandex Android | Exploratory Chromium-mobile target after a published Chrome build | Chrome/Opera catalog or developer loading |
 | Orion iOS/iPadOS | Exploratory manual Safari-extension compatibility test, not a release target | User-installed compatible extension |
@@ -357,7 +356,7 @@ All browser packages use the same files in `src/`, including one small
 
 The Edge target is a separately named package for Microsoft Partner Center but
 shares the Chromium manifest and runtime. Its v0.9.3 package is published
-in Microsoft Edge Add-ons (source 1.0.0 is prepared, not submitted); desktop and mobile smoke tests remain separate from
+in Microsoft Edge Add-ons (1.0.0 is in review); desktop and mobile smoke tests remain separate from
 store publication. The Firefox target declares desktop 140 and Android 142
 minimums, a stable add-on ID, and no data collection; its v0.9.3 listing is
 signed and live, while exact signed-package regression testing remains open.

@@ -3,8 +3,7 @@
 Last updated: 2026-12-03. Live store versions re-checked on 2026-12-03 without
 logging in: Chrome Web Store 0.9.3 (listing updated 2026-08-27), Firefox AMO
 0.9.3 (public, file created 2026-08-25), and Microsoft Edge 0.9.3 (last update
-2026-08-25). Source is at **1.0.0, prepared but not submitted to any store**
-(see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)); the working tree is uncommitted.
+2026-08-25). Source is at **1.0.0, submitted 2026-12-04 to Chrome, Edge and AMO and in review** (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)); commit `1f9c11d` and tag `v1.0.0` are pushed to origin. 0.9.3 remains live on all three stores.
 
 ## Current state
 
@@ -289,7 +288,7 @@ commands documented in `CONTRIBUTING.md` and `docs/DIALECT_DATA.md`.
       2026, and submitted for review with automatic publishing enabled (status:
       **Pending review**).
 
-11. **Live versions and v1.0.0 preparation (2026-12-03).** One polite fetch per
+11. **Live versions and v1.0.0 submission (2026-12-03 fetch, 2026-12-04 submission).** One polite fetch per
     store, no login, no browser automation: the Chrome Web Store listing shows
     version 0.9.3 (updated August 27, 2026; the earlier "In review" state has
     cleared); AMO API `addons/addon/prepisi-converter` reports status `public`,
@@ -306,10 +305,13 @@ commands documented in `CONTRIBUTING.md` and `docs/DIALECT_DATA.md`.
     (`localizeCapitals`, on by default), and 127 loanword lemmas (summit →
     самит, jazz → џез). Generated Chromium, Edge, Firefox and Safari manifests
     are byte-identical to `HEAD`'s apart from the version, so there are **no new
-    permissions**. Not yet run for 1.0.0: `npm run check`, `npm run package`,
-    `web-ext lint`. Owner actions: commit/tag `v1.0.0`, submit to Chrome, Edge
-    and AMO (AMO needs the source archive), re-check live versions afterwards,
-    and retest the signed Firefox XPI on Android. Safari stays postponed.
+    permissions**. Gates on the tagged tree: `npm run check` 142/142, build
+    verification 24/24, `web-ext lint` 0/0/0; AMO source archive built from
+    `v1.0.0` with `git archive`. Submitted 2026-12-04: Chrome Web Store (Pending
+    review, automatic publishing), Edge Partner Center (In review), AMO desktop
+    + Android (Awaiting Review). Still open: the manual toggle smoke test on
+    Chrome/Firefox desktop and the signed-XPI Android retest. Re-check live
+    versions after approval. Safari stays postponed.
 
 ## Browser test status and platform handoff
 
