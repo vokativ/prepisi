@@ -20,7 +20,8 @@
     const stored = await webext.storage.local.get({
       [persistence.STORAGE_KEY]: {},
       customProtectedTerms: [],
-      respectForeignLanguageSpans: true
+      respectForeignLanguageSpans: true,
+      localizeCapitals: true
     });
     if (!persistence.ruleForSite(stored[persistence.STORAGE_KEY], site)) {
       await diagnostics?.record("rule-missing", { host: site.key, tabId });

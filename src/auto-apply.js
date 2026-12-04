@@ -16,7 +16,8 @@
   const defaults = {
     [persistence.STORAGE_KEY]: {},
     customProtectedTerms: [],
-    respectForeignLanguageSpans: true
+    respectForeignLanguageSpans: true,
+    localizeCapitals: true
   };
   const stored = await webext.storage.local.get(defaults);
   const rule = persistence.ruleForSite(stored[persistence.STORAGE_KEY], site);
@@ -25,6 +26,7 @@
   const result = await globalThis.__PREPISI__.apply({
     customProtectedTerms: stored.customProtectedTerms,
     respectForeignLanguageSpans: stored.respectForeignLanguageSpans,
+    localizeCapitals: stored.localizeCapitals,
     ...rule
   });
   return { stage: "auto-apply-complete", changedTextNodes: result?.changedTextNodes || 0 };

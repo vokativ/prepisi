@@ -93,10 +93,52 @@ vocabulary.
 
 Prepiši includes company names only—not financial values—from 2026 snapshots of
 the Fortune 500, FTSE 100, CAC 40, DAX 40, and IBEX 35. There are 715 list
-positions and 711 unique names after overlap. The snapshot sources and dates are
+positions and 711 unique names after overlap. A separate 94-name list of notable
+free and open-source software foundations, organizations, and projects is drawn
+from Wikipedia's "List of free and open-source software organizations"
+(2026-12-02), supplemented by the organizations' own official names; the combined
+snapshot has 809 list positions and 805 unique names. The snapshot sources and dates are
 embedded in `src/generated/company-names.js`; official index pages are retained
 there as methodology links. These facts are compiled into the extension and are
 never requested while a user browses.
+
+## Capital-city exonyms
+
+`src/capital-exonyms.js` maps 668 unconditional and 63 sentence-context-gated Croatian,
+Bosnian and Montenegrin Latin surface forms (inflections included), in 124 and 8 entries, of
+the world's capitals (wherever the Croatian or Bosnian form does not already convert to the
+Serbian one) and a few major news cities to Serbian Cyrillic. The Serbian forms are the names
+in the list "Имена држава на српском језику" of the Commission for the Standardization of
+Geographical Names of the Government of the Republic of Serbia, published by the Republic
+Geodetic Authority in 2025 (https://www.rgz.gov.rs/standardizacija-geografskih-imena; the page
+is given in `sources` where an entry was added or changed for it, the other entries were checked
+against it in research/CAPITAL_NAMES.md), except Kazakhstan, where the list's outdated Нур-Султан is not used. For
+entities outside that list (Taiwan, Hong Kong, news cities, the Cook Islands, Niue, Western
+Sahara, Somaliland, capitals younger than the list) and for the case forms they are the
+article titles and article text of the Serbian Wikipedia (sr.wikipedia.org, CC BY-SA 4.0). The
+Croatian forms and their genitive and locative forms come from the Leksikografski zavod
+Miroslav Krleža's "Hrvatski egzonimi" (https://egzonimi.lzmk.hr/), consulted as a reference,
+from hr.wikipedia and bs.wikipedia article titles, and from spellings printed in Croatian and
+Bosnian news pages (the URLs are listed per entry). Only names, spellings and URLs are
+recorded, which are facts and not copyrightable expression; no article text, layout or table
+is copied, and no endorsement by the Commission or the Geodetic Authority is implied. Each
+entry lists its source pages in `sources`. Everything is compiled into the extension and never
+requested while a user browses.
+
+## Loanword spellings
+
+`src/loanword-spellings.js` maps 663 Croatian and Bosnian original-spelling surface forms
+(inflections included) of 127 loanwords (summit, jazz, online, e-mail, ...) to their Serbian
+Cyrillic forms (самит, џез, онлајн, имејл, ...). The Serbian forms were checked against page
+counts of the Serbian Wikipedia (sr.wikipedia.org, CC BY-SA 4.0), Serbo-Croatian entries of the
+English Wiktionary (CC BY-SA 4.0) and, for фриленсер, the Serbian Tax Administration's
+"Фриленсери" portal; the URLs are listed per entry in `sources`. Only spellings and URLs are
+recorded, which are facts and not copyrightable expression; no article text is copied.
+Spellings and genders were also verified, for the maintainers only, against a private local
+PDF copy (text layer read with pdftotext) of Matica srpska, "Rečnik srpskoga jezika" (2011); the
+research notes cite printed page numbers. No dictionary text or data is shipped or committed.
+Everything is compiled into the extension and never requested while a user browses. See
+`research/LOANWORD_SPELLINGS.md`.
 
 ## Brand identity
 

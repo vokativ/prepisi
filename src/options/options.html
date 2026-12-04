@@ -33,6 +33,14 @@
         </label>
       </section>
 
+      <section class="checkbox-row">
+        <input id="localize-capitals" type="checkbox">
+        <label for="localize-capitals">
+          <strong data-i18n="localizeCapitals">Prilagođeni nazivi stranih glavnih gradova</strong>
+          <span data-i18n="localizeCapitalsHelp">Npr. Washington → Вашингтон. Kada je isključeno, izvorni naziv ostaje na latinici.</span>
+        </label>
+      </section>
+
       <details>
         <summary data-i18n="builtInNames">Ugrađeni zaštićeni nazivi</summary>
         <p id="builtins"></p>
@@ -73,6 +81,8 @@
     <script src="../generated/comtext-pairs.js"></script>
     <script src="../generated/lexicon-pairs.js"></script>
     <script src="../dialect-data.js"></script>
+    <script src="../capital-exonyms.js"></script>
+    <script src="../loanword-spellings.js"></script>
     <script src="../converter.js"></script>
     <script src="options.js"></script>
   </body>

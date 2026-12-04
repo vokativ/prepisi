@@ -161,6 +161,8 @@ function createController(document, { highlights = false } = {}) {
   vm.runInContext(fs.readFileSync(path.join(root, "src/generated/comtext-pairs.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(root, "src/generated/lexicon-pairs.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(root, "src/dialect-data.js"), "utf8"), context);
+  vm.runInContext(fs.readFileSync(path.join(root, "src/capital-exonyms.js"), "utf8"), context);
+  vm.runInContext(fs.readFileSync(path.join(root, "src/loanword-spellings.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(root, "src/converter.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(root, "src/content.js"), "utf8"), context);
   return { controller: context.__PREPISI__, observer: FakeMutationObserver.instances[0], highlightRegistry };
@@ -232,6 +234,27 @@ test("page controller converts dynamically inserted and externally changed text"
   controller.apply({ targetScript: "original", targetDialect: "original" });
   assert.equal(original.text.nodeValue, "Dete pije mleko.");
   assert.equal(dynamic.text.nodeValue, "Novo mesto i vreme.");
+});
+
+test("page controller defaults localizeCapitals on and honours false for initial and dynamic text", () => {
+  const document = new FakeDocument();
+  const first = element("p", "Iz Washingtona.");
+  document.body.append(first.node);
+  const { controller, observer } = createController(document);
+  assert.equal(controller.getStatus().options.localizeCapitals, true);
+
+  controller.apply({ targetScript: "cyrillic", targetDialect: "original" });
+  assert.equal(controller.getStatus().options.localizeCapitals, true);
+  assert.notEqual(first.text.nodeValue, "Из Washingtona.");
+
+  controller.apply({ targetScript: "cyrillic", targetDialect: "original", localizeCapitals: false });
+  assert.equal(controller.getStatus().options.localizeCapitals, false);
+  assert.equal(first.text.nodeValue, "Из Washingtona.");
+
+  const dynamic = element("p", "Iz Washingtona.");
+  document.body.append(dynamic.node);
+  observer.emit([{ type: "childList", addedNodes: [dynamic.node] }]);
+  assert.equal(dynamic.text.nodeValue, "Из Washingtona.");
 });
 
 test("page controller highlights dialect changes without wrapping page content", () => {

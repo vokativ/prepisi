@@ -33,13 +33,243 @@ test("keeps morphological non-digraphs separate in Latin-to-Cyrillic conversion"
   );
 });
 
+test("keeps attested n+j stems separate in all letter cases", () => {
+  const cases = [
+    ["vanjezični izvanjezički", "ванјезични изванјезички"],
+    ["Tanjug Tanjugov", "Танјуг Танјугов"],
+    ["TANJUG", "ТАНЈУГ"],
+    ["anjon Anjonski", "анјон Анјонски"],
+    ["injunkcija Injunkcija", "инјункција Инјункција"],
+    ["konjuktivitis konjunktivitis konjukcija", "конјуктивитис конјунктивитис конјукција"],
+    ["konjektura Konjektura", "конјектура Конјектура"],
+    ["Šenjang ŠENJANG Šenjanga", "Шенјанг ШЕНЈАНГ Шенјанга"],
+    ["INJEKCIJA KONJUGACIJA", "ИНЈЕКЦИЈА КОНЈУГАЦИЈА"]
+  ];
+  for (const [latin, cyrillic] of cases) {
+    assert.equal(converter.convertText(latin, script("cyrillic")), cyrillic);
+  }
+});
+
+test("keeps attested d+ž stems separate in all letter cases", () => {
+  const cases = [
+    ["odžaliti Odžaliti ODŽALITI odžaljeti", "оджалити Оджалити ОДЖАЛИТИ оджаљети"],
+    ["odžvaliti odželeti odživeti", "оджвалити оджелети одживети"],
+    ["nadživjeti nadžnjeti nadžanjem nadžeti", "надживјети наджњети наджањем наджети"],
+    ["nadžupnik Nadžupnik NADŽUPNIK", "наджупник Наджупник НАДЖУПНИК"],
+    ["nadždrelni podždrelni", "надждрелни подждрелни"],
+    ["podžupan Podžupan PODŽUPANIJA", "поджупан Поджупан ПОДЖУПАНИЈА"],
+    ["podžariti podžigati podžigač podželudnjača", "поджарити поджигати поджигач поджелудњача"],
+    ["predželudac predželudnik", "преджелудац преджелудник"],
+    ["Andžej Andžeja ANDŽEJ", "Анджеј Анджеја АНДЖЕЈ"]
+  ];
+  for (const [latin, cyrillic] of cases) {
+    assert.equal(converter.convertText(latin, script("cyrillic")), cyrillic);
+  }
+});
+
+test("keeps the nj and dž digraphs where the letters are not separate", () => {
+  const cases = [
+    ["kanjon KANJON", "кањон КАЊОН"],
+    ["hodža hodžalija", "хоџа хоџалија"],
+    ["nadžak nadžekati", "наџак наџекати"],
+    ["menadžer menadžment", "менаџер менаџмент"],
+    ["budžak džak", "буџак џак"],
+    ["odžak odžakčija", "оџак оџакчија"],
+    ["poddžarnuti predžonjati", "подџарнути преџоњати"],
+    ["Andžela", "Анџела"],
+    ["konj njegov", "коњ његов"]
+  ];
+  for (const [latin, cyrillic] of cases) {
+    assert.equal(converter.convertText(latin, script("cyrillic")), cyrillic);
+  }
+});
+
 test("keeps d+j separate from the letters đ and dž", () => {
   assert.equal(converter.convertText("ovdje, đe i džem", script("cyrillic")), "овдје, ђе и џем");
   assert.equal(converter.convertText("овдје, ђе и џем", script("latin")), "ovdje, đe i džem");
 });
 
 test("does not create mixed-script words for unsupported Latin letters", () => {
-  assert.equal(converter.convertText("Washington quiz", script("cyrillic")), "Washington quiz");
+  assert.equal(
+    converter.convertText("Washington qwerty", { ...script("cyrillic"), localizeCapitals: false }),
+    "Washington qwerty"
+  );
+});
+
+test("converts non-Serbian Cyrillic letters to Latin without leaving mixed script", () => {
+  const cyrillicLetter = /\p{Script=Cyrillic}/u;
+  const cases = [
+    ["Київ", "Kijev"], ["Мінск", "Minsk"], ["София", "Sofija"],
+    ["Кишинёв", "Kišinjev"], ["Скопје", "Skopje"], ["Щука", "Ščuka"],
+    ["ЩУКА", "ŠČUKA"], ["Ѓорѓи Ќосе Ѕвезда", "Đorđi Ćose Dzvezda"],
+    ["Қазақстан", "Kazakstan"]
+  ];
+  for (const [source, expected] of cases) {
+    const converted = converter.convertText(source, script("latin"));
+    assert.equal(converted, expected);
+    assert.equal(cyrillicLetter.test(converted), false);
+  }
+});
+
+test("transcribes the Russian hard and soft signs and ё like Serbian and Croatian orthography", () => {
+  // Pravopis srpskoga jezika (Matica srpska 2010), "Transkripcija: ruski";
+  // Croatian practice: Hrvatski pravopis 6.2 (Anatoljevič), Hrvatska enciklopedija (Jeljcin).
+  const cases = [
+    ["Объект", "Objekt"], ["подъезд", "podjezd"], ["Объём", "Objom"],
+    ["Захарьин", "Zaharjin"], ["Подъячев", "Podjačev"], ["Марья", "Marja"],
+    ["Прокофьев", "Prokofjev"], ["Муравьёв", "Muravjov"], ["Дьяконов", "Djakonov"],
+    ["Гоголь", "Gogolj"], ["Казань", "Kazanj"], ["Тюмень", "Tjumenj"],
+    ["Арсеньев", "Arsenjev"], ["Ильич", "Iljič"], ["Ильюшин", "Iljušin"],
+    ["Ольга", "Olga"], ["Ольгой", "Olgoj"],
+    ["Ельцин", "Jeljcin"], ["ЕЛЬЦИН", "JELJCIN"], ["Евгений", "Jevgenij"],
+    ["Лихачёв", "Lihačov"], ["Хрущёв", "Hruščov"], ["Фёдор", "Fjodor"],
+    ["Тюмень, Казань и Гоголь.", "Tjumenj, Kazanj i Gogolj."]
+  ];
+  for (const [source, expected] of cases) {
+    assert.equal(converter.convertText(source, script("latin")), expected, source);
+  }
+  assert.equal(converter.convertText("Объект Ельцин Казань Хрущёв", script("cyrillic")), "Објект Јељцин Казањ Хрушчов");
+});
+
+test("Russian-only Cyrillic rules leave Serbian and Ukrainian text unchanged", () => {
+  assert.equal(
+    converter.convertText("Елена једе еклер. Европа, електрична енергија, Ђорђе и Његош.", script("latin")),
+    "Elena jede ekler. Evropa, električna energija, Đorđe i Njegoš."
+  );
+  assert.equal(
+    converter.convertText("Елена једе еклер. Европа, електрична енергија.", script("cyrillic")),
+    "Елена једе еклер. Европа, електрична енергија."
+  );
+  // Words with Ukrainian-only letters keep their plain е; Russian-like words
+  // without any marker letter are unchanged too, except surnames whose
+  // vowel+ев ending the Pravopis lists (Андрејев).
+  assert.equal(converter.convertText("Мелітополь Одеса Київ", script("latin")), "Melitopolj Odesa Kijev");
+  assert.equal(converter.convertText("Андреев", script("latin")), "Andrejev");
+});
+
+test("keeps Latin names with initial or inner foreign digraphs whole in Cyrillic output", () => {
+  for (const name of ["Chisinau", "Chicago", "Shanghai", "Chile", "Thailand", "Philadelphia"]) {
+    assert.equal(converter.convertText(`Idem u ${name} sutra.`, script("cyrillic")), `Идем у ${name} сутра.`);
+  }
+  assert.equal(converter.convertText("Pariz je lep.", script("cyrillic")), "Париз је леп.");
+});
+
+test("keeps whole multi-word names Latin when one part needs foreign letters", () => {
+  // Capital exonyms are covered separately; this checks the Latin-phrase guard alone.
+  const latinNames = { ...script("cyrillic"), localizeCapitals: false };
+  assert.equal(converter.convertText("Potres u Ciudad de México je jak.", latinNames), "Потрес у Ciudad de México је јак.");
+  assert.equal(converter.convertText("Živi u San José danas.", latinNames), "Живи у San José данас.");
+  assert.equal(converter.convertText("Turisti u Città del Vaticano stoje.", latinNames), "Туристи у Città del Vaticano стоје.");
+  assert.equal(converter.convertText("Santiago de Chile je lep.", latinNames), "Santiago de Chile је леп.");
+  // Serbian words that look like particles must not drag a plain name along.
+  assert.equal(converter.convertText("Od Beograda do Chicaga.", script("cyrillic")), "Од Београда до Chicaga.");
+});
+
+test("capital exonyms are localized or kept per localizeCapitals", (t) => {
+  let exonyms;
+  try {
+    exonyms = require("../src/capital-exonyms.js");
+  } catch (error) {
+    if (error.code !== "MODULE_NOT_FOUND") throw error;
+    t.skip("src/capital-exonyms.js is not present");
+    return;
+  }
+  const forms = exonyms.LATIN_TO_CYRILLIC;
+  for (const latin of ["Washington", "Washingtona", "Bruxelles", "Ciudad de México"]) {
+    assert.ok(forms[latin], `${latin} is in the exonym data`);
+  }
+  const localized = converter.convertText("Iz Washingtona u Bruxelles. WASHINGTON.", script("cyrillic"));
+  assert.equal(localized, `Из ${forms.Washingtona} у ${forms.Bruxelles}. ${forms.Washington.toLocaleUpperCase("sr")}.`);
+  assert.equal(
+    converter.convertText("Potres u Ciudad de México je jak.", script("cyrillic")),
+    `Потрес у ${forms["Ciudad de México"]} је јак.`
+  );
+  const kept = { ...script("cyrillic"), localizeCapitals: false };
+  assert.equal(converter.convertText("Iz Washingtona u Bruxelles. WASHINGTON.", kept), "Из Washingtona у Bruxelles. WASHINGTON.");
+  assert.equal(converter.convertText("Washington", script("latin")), "Washington");
+  assert.equal(converter.convertText("Washington", { ...script("latin"), localizeCapitals: true }), "Washington");
+  assert.equal(converter.normaliseOptions({}).localizeCapitals, true);
+  assert.equal(converter.normaliseOptions({ localizeCapitals: false }).localizeCapitals, false);
+});
+
+function loadConverterWithExonyms(exonymData) {
+  const modulePath = require.resolve("../src/converter.js");
+  const savedConverter = globalThis.PrepisiConverter;
+  const savedExonyms = globalThis.PrepisiCapitalExonyms;
+  const savedModule = require.cache[modulePath];
+  delete globalThis.PrepisiConverter;
+  delete require.cache[modulePath];
+  globalThis.PrepisiCapitalExonyms = exonymData;
+  try {
+    return require(modulePath);
+  } finally {
+    globalThis.PrepisiConverter = savedConverter;
+    if (savedExonyms === undefined) delete globalThis.PrepisiCapitalExonyms;
+    else globalThis.PrepisiCapitalExonyms = savedExonyms;
+    require.cache[modulePath] = savedModule;
+  }
+}
+
+test("exonym keys with punctuation match as whole units and context-gated forms need their sentence context", () => {
+  const exonyms = {
+    LATIN_TO_CYRILLIC: {
+      "Washington": "Вашингтон", "Washington, D.C.": "Вашингтон", "St. John's": "Сент Џонс",
+      "Port-au-Prince": "Порт о Пренс"
+    },
+    CONTEXTUAL: [{
+      capital: "Saint George's", country: "Grenada", serbianCyrillic: "Сент Џорџес", sources: [],
+      forms: [["Saint George", "Сент Џорџ"], ["Georgetown", "Џорџтаун"]],
+      context: ["grenad", "kostarik"]
+    }]
+  };
+  const mock = loadConverterWithExonyms(exonyms);
+  const cyr = (text, options = {}) => mock.convertText(text, { targetScript: "cyrillic", targetDialect: "original", ...options });
+  // Punctuation inside a key; the abbreviation dots are not sentence ends.
+  assert.equal(cyr("Iz Washington, D.C. stiže. Sutra St. John’s i Port-au-Prince."),
+    "Из Вашингтон стиже. Сутра Сент Џонс и Порт о Пренс.");
+  assert.equal(cyr("Iz Washington, D.C. i ST. JOHN'S."), "Из Вашингтон и СЕНТ ЏОНС.");
+  assert.equal(cyr("Washington, D.C.", { localizeCapitals: false }), "Washington, D.C.");
+  // Context in the same sentence (also across "St."), but not in a neighbouring one.
+  assert.equal(cyr("U Grenadi je Georgetown lep."), "У Гренади је Џорџтаун леп.");
+  assert.equal(cyr("Georgetown je lep, kaže St. Grenadin."), "Џорџтаун је леп, каже Ст. Гренадин.");
+  assert.equal(cyr("GRENADA I GEORGETOWN."), "ГРЕНАДА И ЏОРЏТАУН.");
+  assert.equal(cyr("Grenada: Saint George!", { localizeCapitals: false }), "Гренада: Saint George!");
+  assert.equal(cyr("Georgetown je u Gvajani. U Grenadi je lepo."), "Georgetown је у Гвајани. У Гренади је лепо.");
+});
+
+test("real exonym data: Washington, D.C. and context-gated forms", (t) => {
+  let exonyms;
+  try {
+    exonyms = require("../src/capital-exonyms.js");
+  } catch (error) {
+    if (error.code !== "MODULE_NOT_FOUND") throw error;
+    t.skip("src/capital-exonyms.js is not present");
+    return;
+  }
+  const cyr = (text, options = {}) => converter.convertText(text, { ...script("cyrillic"), ...options });
+  if (exonyms.LATIN_TO_CYRILLIC["Washington, D.C."]) {
+    const expected = exonyms.LATIN_TO_CYRILLIC["Washington, D.C."];
+    assert.equal(cyr("Iz Washington, D.C. stiže."), `Из ${expected} стиже.`);
+    assert.equal(cyr("Iz Washington, D.C. stiže.", { localizeCapitals: false }), "Из Washington, D.C. стиже.");
+  } else {
+    t.diagnostic('no "Washington, D.C." key in LATIN_TO_CYRILLIC');
+  }
+  if (!Array.isArray(exonyms.CONTEXTUAL) || exonyms.CONTEXTUAL.length === 0) {
+    t.diagnostic("no CONTEXTUAL entries");
+    return;
+  }
+  for (const entry of exonyms.CONTEXTUAL) {
+    const [form, cyrillic] = entry.forms[0];
+    const word = `${entry.context[0]}a`;
+    const plain = converter.convertText(word, script("cyrillic"));
+    assert.equal(cyr(`Vidim ${form} ${word}.`), `Видим ${cyrillic} ${plain}.`, form);
+    assert.equal(cyr(`Vidim ${form} ${word}.`, { localizeCapitals: false }), `Видим ${form} ${plain}.`, form);
+    assert.equal(
+      cyr(`Vidim ${form}. ${word} je lepa.`),
+      `${cyr(`Vidim ${form}.`)} ${cyr(`${word} je lepa.`)}`,
+      form
+    );
+  }
 });
 
 test("converts common Ekavian forms to Ijekavian", () => {
@@ -237,6 +467,14 @@ test("protects the bundled company lists only in official capitalization", () =>
   );
 });
 
+test("curated full names absorb overlapping structural ranges", () => {
+  assert.equal(
+    converter.convertText("OpenJS Foundation i MariaDB Foundation", script("cyrillic")),
+    "OpenJS Foundation и MariaDB Foundation"
+  );
+  assert.equal(converter.convertText("WordPress Apache", script("cyrillic")), "WordPress Apache");
+});
+
 test("reports exact output ranges for dialect changes only", () => {
   const converted = converter.convertTextDetailed("Vetar i lepo mesto.", {
     targetScript: "cyrillic", targetDialect: "ijekavian"
@@ -321,4 +559,224 @@ test("dialect data is organised as auditable word families", () => {
     "secondary"
   );
   assert.ok(converter.DIALECT_SOURCES.lexicons.addedPairs > 0);
+});
+
+test("foreign name phrases absorb English name abbreviations but not Serbian ones", () => {
+  const cyr = script("cyrillic");
+  assert.equal(converter.convertText("St. George’s Hospital u Londonu.", cyr), "St. George’s Hospital у Лондону.");
+  assert.equal(converter.convertText("Ft. Lauderdale je lep.", cyr), "Ft. Lauderdale је леп.");
+  assert.equal(converter.convertText("Sv. Juraj je zaštitnik.", cyr), "Св. Јурај је заштитник.");
+  assert.equal(converter.convertText("U Grenadi, St. George’s je mali.", cyr), "У Гренади, Сент Џорџиз је мали.");
+});
+
+test("Russian names follow the Pravopis word-by-word and adjectival rules", () => {
+  // Pravopis srpskoga jezika (2010), "Transkripcija: ruski", as listed at
+  // sr.wikipedia.org "Википедија:Транскрипција са руског језика".
+  const cases = [
+    // -нин -> -њин, ль/нь before е/и in listed words, -лев/-нев -> -љев/-њев.
+    ["Ленин", "Lenjin"], ["Калинин", "Kalinjin"], ["Калининград", "Kalinjingrad"],
+    ["Сусанин", "Susanjin"], ["Рахманинов", "Rahmanjinov"], ["Карениной", "Karenjinoj"],
+    ["Нижний Новгород", "Nižnji Novgorod"], ["Нижнего Новгорода", "Nižnjeg Novgoroda"],
+    ["Менделеев", "Mendeljejev"], ["Тургенев", "Turgenjev"], ["Брежнев", "Brežnjev"],
+    ["Яковлев", "Jakovljev"], ["Королев", "Koroljev"], ["Ковалевская", "Kovaljevska"],
+    ["Рублев", "Rubljov"], ["Плетнев", "Pletnjov"], ["Кишинев", "Kišinjev"],
+    ["Лермонтов", "Ljermontov"], ["Некрасов", "Nekrasov"], ["Деникин", "Denjikin"],
+    ["Алехин", "Aljehin"], ["Немен", "Njemen"], ["Онега", "Onjega"],
+    ["Днепр", "Dnjepar"], ["Днестра", "Dnjestra"],
+    ["Черненко", "Černjenko"], ["Иваненко", "Ivanjenko"], ["Москаленко", "Moskaljenko"],
+    ["Екатеринбург", "Jekaterinburg"], ["Екатеринбурга", "Jekaterinburga"], ["Воронеж", "Voronjež"],
+    ["Воронежа", "Voronježa"], ["Воронеже", "Voronježe"],
+    ["Новокузнецк", "Novokuznjeck"], ["Сталинград", "Staljingrad"],
+    ["Казань", "Kazanj"], ["Тюмень", "Tjumenj"], ["Ярославль", "Jaroslavlj"], ["Рязань", "Rjazanj"],
+    ["Астрахань", "Astrahan"], ["Архангельск", "Arhangeljsk"], ["Севастополь", "Sevastopolj"],
+    ["Грозный", "Grozni"], ["Калининград", "Kalinjingrad"], ["Челябинск", "Čeljabinsk"],
+    ["Екатерина II", "Jekaterina II"], ["Пётр Великий", "Petar Veliki"], ["Иван Грозный", "Ivan Grozni"],
+    ["Фёдор Достоевский", "Fjodor Dostojevski"], ["Николай II", "Nikolaj II"], ["Хрущёв", "Hruščov"],
+    ["Сталин", "Staljin"], ["Сталина", "Staljina"], ["Бунин", "Bunjin"], ["Есенин", "Jesenjin"],
+    ["Есенина", "Jesenjina"], ["Солженицын", "Solženjicin"], ["Грибоедов", "Gribojedov"],
+    ["Навальный", "Navaljni"], ["Навального", "Navaljnog"], ["Ельцин", "Jeljcin"], ["Гоголь", "Gogolj"],
+    ["Мандельштам", "Mandeljštam"], ["Прокофьев", "Prokofjev"], ["Нуреев", "Nurejev"],
+    ["Горбачёв", "Gorbačov"], ["Королёв", "Koroljov"], ["Скрябин", "Skrjabin"],
+    // Adjectival and feminine surname endings.
+    ["Достоевский", "Dostojevski"], ["Достоевского", "Dostojevskog"], ["Чайковский", "Čajkovski"],
+    ["Горький", "Gorki"], ["Чёрный", "Čorni"], ["Чёрного", "Čornog"], ["Чёрная", "Čorna"],
+    ["Жуковская", "Žukovska"], ["Крупская", "Krupska"], ["ДОСТОЕВСКИЙ", "DOSTOJEVSKI"],
+    ["Толстой", "Tolstoj"], ["Толстого", "Tolstoja"], ["Корчной", "Korčnoj"],
+    ["Трубецкой", "Trubecki"], ["Шаховской", "Šahovski"],
+    ["Мережковский", "Mereškovski"], ["Витебск", "Vitepsk"], ["Образцов", "Obrascov"],
+    ["Юрий", "Jurij"], ["Анатолий", "Anatolij"], ["Евгений", "Jevgenij"],
+    // Adjective + noun names: adapted and deliberately unadapted forms.
+    ["Царское Село", "Carsko Selo"], ["Кривой Рог", "Krivi Rog"], ["Московская правда", "Moskovska pravda"],
+    ["Большой театр", "Boljšoj teatr"], ["Большого театра", "Boljšog teatra"],
+    ["Видное", "Vidnoje"],
+    // е after a vowel, patronymics, soft д/т, individual traditional forms.
+    ["Андреев", "Andrejev"], ["Нечаев", "Nečajev"], ["Николаевич", "Nikolajevič"], ["Тимофеич", "Timofejič"],
+    ["Репин", "Rjepin"], ["Белинский", "Bjelinski"],
+    ["Распутин", "Raspućin"], ["Будённый", "Buđoni"], ["Рудин", "Ruđin"],
+    ["Орёл", "Orel"], ["Потёмкин", "Potemkin"], ["Соловьёв", "Solovjev"], ["Хрущев", "Hruščov"],
+    ["Пётр", "Petar"], ["Александр Григорьевич", "Aleksandar Grigorjevič"], ["Лев Толстой", "Lav Tolstoj"], ["Льва", "Lava"],
+    // German names in Russian, Ukrainian and Belarusian traditional forms.
+    ["Эйзенштейн", "Ajzenštajn"], ["Рубинштейн", "Rubinštajn"], ["Кронштадт", "Kronštat"],
+    ["Київ", "Kijev"], ["Харків", "Harkov"], ["Львів", "Lavov"], ["Дніпро", "Dnjepar"],
+    ["Щербицький", "Ščerbicki"], ["Стоўбцы", "Stovpci"], ["Рєпін", "Rjepin"],
+    // Unchanged by the lexical rules: -янин, the plain letter rules and the Olga exception.
+    ["Северянин", "Severjanin"], ["Невский", "Nevski"], ["Леонид", "Leonid"], ["Тюмень", "Tjumenj"],
+    ["Ольга", "Olga"], ["Москва", "Moskva"], ["Петербург", "Peterburg"], ["Васильенко", "Vasiljenko"]
+  ];
+  for (const [source, expected] of cases) {
+    assert.equal(converter.convertText(source, script("latin")), expected, source);
+  }
+  // The Serbian Cyrillic output of the same names.
+  assert.equal(converter.convertText("Достоевский и Нижний Новгород", script("cyrillic")), "Достојевски и Нижњи Новгород");
+  assert.equal(converter.convertText("Ленин, Менделеев, Рублев", script("cyrillic")), "Лењин, Мендељејев, Рубљов");
+});
+
+test("Russian cities and figures follow the sr.wikipedia titles", () => {
+  const latin = script("latin");
+  // Surname part of the sr.wikipedia article title, or the city title.
+  const cases = [
+    ["Воронеж", "Voronjež"], ["Тольятти", "Toljati"], ["Астрахань", "Astrahan"], ["Тверь", "Tver"],
+    ["Пермь", "Perm"], ["Чебоксары", "Čeboksari"], ["Норильск", "Noriljsk"], ["Брянск", "Brjansk"],
+    ["Красноярск", "Krasnojarsk"], ["Ульяновск", "Uljanovsk"], ["Махачкала", "Mahačkala"],
+    ["Хрущёв", "Hruščov"], ["Брежнев", "Brežnjev"], ["Черненко", "Černjenko"], ["Ельцин", "Jeljcin"],
+    ["Навальный", "Navaljni"], ["Лесков", "Ljeskov"], ["Малевич", "Maljevič"], ["Малевича", "Maljeviča"],
+    ["Барышников", "Barišnjikov"], ["Барышникова", "Barišnjikova"], ["Плисецкая", "Plisecka"],
+    ["Чайковский", "Čajkovski"], ["Мусоргский", "Musorgski"], ["Рахманинов", "Rahmanjinov"],
+    ["Скрябин", "Skrjabin"], ["Прокофьев", "Prokofjev"], ["Хачатурян", "Hačaturjan"],
+    ["Рублёв", "Rubljov"], ["Репин", "Rjepin"], ["Шишкин", "Šiškin"], ["Левитан", "Levitan"],
+    ["Айвазовский", "Ajvazovski"], ["Кандинский", "Kandinski"], ["Эйзенштейн", "Ajzenštajn"],
+    ["Тарковский", "Tarkovski"], ["Станиславский", "Stanislavski"], ["Нуреев", "Nurejev"],
+    ["Менделеев", "Mendeljejev"], ["Циолковский", "Ciolkovski"], ["Терешкова", "Tereškova"],
+    ["Курчатов", "Kurčatov"], ["Лобачевский", "Lobačevski"], ["Маяковский", "Majakovski"],
+    ["Бродский", "Brodski"], ["Цветаева", "Cvetajeva"], ["Крылов", "Krilov"], ["Гончаров", "Gončarov"]
+  ];
+  for (const [source, expected] of cases) {
+    assert.equal(converter.convertText(source, latin), expected, source);
+  }
+  // Multi-word and hyphenated names are matched as units (sr.wikipedia: Санкт Петербург,
+  // Ростов на Дону, Набережније Челни, Нижњи Новгород).
+  const phrases = [
+    ["Санкт-Петербург", "Sankt Peterburg"], ["Санкт-Петербурга", "Sankt Peterburga"],
+    ["Санкт-Петербурге", "Sankt Peterburge"], ["Санкт Петербург", "Sankt Peterburg"],
+    ["САНКТ-ПЕТЕРБУРГ", "SANKT PETERBURG"], ["Санкт‑Петербургом", "Sankt Peterburgom"],
+    ["Ростов-на-Дону", "Rostov na Donu"], ["Ростова-на-Дону", "Rostova na Donu"],
+    ["Ростове-на-Дону", "Rostove na Donu"], ["Набережные Челны", "Naberežnije Čelni"],
+    ["Нижний Новгород", "Nižnji Novgorod"],
+    ["Из Санкт-Петербурга в Ростов-на-Дону, а затем в Набережные Челны.",
+      "Iz Sankt Peterburga v Rostov na Donu, a zatem v Naberežnije Čelni."]
+  ];
+  for (const [source, expected] of phrases) {
+    assert.equal(converter.convertText(source, latin), expected, source);
+  }
+  assert.equal(
+    converter.convertText("Ростов-на-Дону и Санкт-Петербург, Набережные Челны", script("cyrillic")),
+    "Ростов на Дону и Санкт Петербург, Набережније Челни"
+  );
+  // Serbian Cyrillic is unchanged, whether or not a phrase matches.
+  assert.equal(converter.convertText("Санкт Петербург и Ростов на Дону", script("cyrillic")), "Санкт Петербург и Ростов на Дону");
+  assert.equal(converter.convertText("Ростов је град.", latin), "Rostov je grad.");
+});
+
+test("Russian lexical rules only fire on Russian forms, never on Serbian Cyrillic", () => {
+  const controls = [
+    ["Милена и Миленко једу поетски европски ручак.", "Milena i Milenko jedu poetski evropski ručak."],
+    ["Грађанин Лав воли двоје и кое-шта.", "Građanin Lav voli dvoje i koe-šta."],
+    ["Нови Сад, Београд и Крушевац.", "Novi Sad, Beograd i Kruševac."],
+    ["Конфликт, лев, нижи и ленији.", "Konflikt, lev, niži i leniji."]
+  ];
+  for (const [source, latin] of controls) {
+    assert.equal(converter.convertText(source, script("latin")), latin, source);
+    assert.equal(converter.convertText(source, script("cyrillic")), source, source);
+  }
+  // Common words in lowercase keep the plain letter rules; only names adapt.
+  assert.equal(converter.convertText("красный чёрный лев", script("latin")), "krasnij čornij lev");
+  assert.equal(converter.convertText("Какая погода", script("latin")), "Kakaja pogoda");
+});
+
+function loadConverterWithGlobals(globals, { hideLoanwordModule = false } = {}) {
+  const modulePath = require.resolve("../src/converter.js");
+  const Module = require("node:module");
+  const savedConverter = globalThis.PrepisiConverter;
+  const savedModule = require.cache[modulePath];
+  const saved = {};
+  for (const name of Object.keys(globals)) saved[name] = globalThis[name];
+  const originalLoad = Module._load;
+  delete globalThis.PrepisiConverter;
+  delete require.cache[modulePath];
+  Object.assign(globalThis, globals);
+  for (const name of Object.keys(globals)) if (globals[name] === undefined) delete globalThis[name];
+  if (hideLoanwordModule) {
+    Module._load = function load(request, ...rest) {
+      if (request === "./loanword-spellings.js") {
+        throw Object.assign(new Error("Cannot find module"), { code: "MODULE_NOT_FOUND" });
+      }
+      return originalLoad.call(this, request, ...rest);
+    };
+  }
+  try {
+    return require(modulePath);
+  } finally {
+    Module._load = originalLoad;
+    globalThis.PrepisiConverter = savedConverter;
+    for (const [name, value] of Object.entries(saved)) {
+      if (value === undefined) delete globalThis[name];
+      else globalThis[name] = value;
+    }
+    require.cache[modulePath] = savedModule;
+  }
+}
+
+test("loanword spellings are replaced whole-word with the source casing", () => {
+  const mock = loadConverterWithGlobals({
+    PrepisiLoanwords: {
+      LATIN_TO_CYRILLIC: {
+        "summit": "самит", "summita": "самита", "e-mail": "имејл", "jazz": "џез"
+      }
+    }
+  });
+  const cyr = (text, options = {}) => mock.convertText(text, { targetScript: "cyrillic", targetDialect: "original", ...options });
+  assert.equal(cyr("Summit u Briselu."), "Самит у Бриселу.");
+  assert.equal(cyr("summit SUMMIT Summita"), "самит САМИТ Самита");
+  assert.equal(cyr("E-mail, e-mail i E-MAIL."), "Имејл, имејл и ИМЕЈЛ.");
+  // Always on: not tied to localizeCapitals.
+  assert.equal(cyr("Summit", { localizeCapitals: false }), "Самит");
+  // Whole words only: a longer word that is not a key is converted letter by letter.
+  assert.equal(cyr("Summiti i summit2 i jazzu"), "Суммити и summit2 и јаззу");
+  // Structural protection wins: URLs and emails stay untouched.
+  assert.equal(
+    cyr("Summit: https://summit.example/summit ili ana@summit.hr."),
+    "Самит: https://summit.example/summit или ana@summit.hr."
+  );
+  // Protected terms keep the user's spelling.
+  assert.equal(cyr("Summit i jazz", { customProtectedTerms: ["Summit"] }), "Summit и џез");
+  // Other target scripts leave the Latin spelling alone.
+  assert.equal(mock.convertText("Summit u Briselu.", { targetScript: "latin", targetDialect: "original" }), "Summit u Briselu.");
+});
+
+test("capital exonyms win over overlapping loanword spellings", () => {
+  const mock = loadConverterWithGlobals({
+    PrepisiCapitalExonyms: { LATIN_TO_CYRILLIC: { "Summit City": "Самит Сити" } },
+    PrepisiLoanwords: { LATIN_TO_CYRILLIC: { "summit": "самит" } }
+  });
+  const cyr = (text, options = {}) => mock.convertText(text, { targetScript: "cyrillic", targetDialect: "original", ...options });
+  assert.equal(cyr("U Summit City je summit."), "У Самит Сити је самит.");
+  assert.equal(cyr("U Summit City je summit.", { localizeCapitals: false }), "У Summit City је самит.");
+});
+
+test("missing loanword data is a no-op", () => {
+  const mock = loadConverterWithGlobals({ PrepisiLoanwords: undefined }, { hideLoanwordModule: true });
+  assert.equal(
+    mock.convertText("Summit u Briselu.", { targetScript: "cyrillic", targetDialect: "original", localizeCapitals: false }),
+    "Суммит у Бриселу."
+  );
+});
+
+test("capitalized loanwords inside foreign names keep the whole name Latin, standalone ones convert", () => {
+  const cyr = (text) => converter.convertText(text, script("cyrillic"));
+  for (const name of ["Chris Rock", "The Rock", "Daily Express", "Windows Live", "Sky Shop"]) {
+    assert.equal(cyr(name), name);
+  }
+  assert.equal(cyr("Summit u Briselu."), "Самит у Бриселу.");
+  assert.equal(cyr("Jazz festival"), "Џез фестивал");
+  assert.equal(cyr("SUMMIT"), "САМИТ");
 });

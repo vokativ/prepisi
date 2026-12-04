@@ -18,6 +18,8 @@
     "src/generated/comtext-pairs.js",
     "src/generated/lexicon-pairs.js",
     "src/dialect-data.js",
+    "src/capital-exonyms.js",
+    "src/loanword-spellings.js",
     "src/converter.js",
     "src/content.js",
     "src/auto-apply.js"

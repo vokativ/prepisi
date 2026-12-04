@@ -1,11 +1,10 @@
 # Project status and machine handoff
 
-Last updated: 2026-08-27. Current live versions: Chrome 0.9.1 (0.9.3 in
-review), Firefox AMO 0.9.3, and Edge 0.9.3. Firefox AMO and Microsoft Edge
-Add-ons have both accepted and published version 0.9.3. Chrome's earlier
-promo-tile review cleared (listing updated August 25, 2026), and Chrome v0.9.3
-was uploaded and submitted for review on August 27, 2026 (Pending review,
-configured for automatic publishing upon approval).
+Last updated: 2026-12-03. Live store versions re-checked on 2026-12-03 without
+logging in: Chrome Web Store 0.9.3 (listing updated 2026-08-27), Firefox AMO
+0.9.3 (public, file created 2026-08-25), and Microsoft Edge 0.9.3 (last update
+2026-08-25). Source is at **1.0.0, prepared but not submitted to any store**
+(see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)); the working tree is uncommitted.
 
 ## Current state
 
@@ -22,6 +21,9 @@ configured for automatic publishing upon approval).
   remembered-navigation testing; it stores no page text or full URLs.
 - The interface can switch independently between Latin and Cyrillic.
 - Dialect changes can be highlighted without wrapping or rewriting page HTML.
+- Foreign capital names can be written as Serbian Cyrillic exonyms; the options
+  page toggle (`localizeCapitals`) is on by default and stored locally (source
+  1.0.0, not yet published).
 - The project makes no browsing-time network request and stores no page text.
 
 ## Verified baseline
@@ -286,6 +288,28 @@ commands documented in `CONTRIBUTING.md` and `docs/DIALECT_DATA.md`.
       was uploaded to the Chrome Web Store Developer Dashboard on August 27,
       2026, and submitted for review with automatic publishing enabled (status:
       **Pending review**).
+
+11. **Live versions and v1.0.0 preparation (2026-12-03).** One polite fetch per
+    store, no login, no browser automation: the Chrome Web Store listing shows
+    version 0.9.3 (updated August 27, 2026; the earlier "In review" state has
+    cleared); AMO API `addons/addon/prepisi-converter` reports status `public`,
+    current version 0.9.3 with `activeTab`, `scripting`, `storage`,
+    `webNavigation` and 600 host patterns; Edge's public listing endpoint
+    reports 0.9.3 (updated 2026-08-25). Source version is bumped to 1.0.0
+    (`package.json`, `manifest.json`). Changes since 0.9.3: software-foundation
+    protected names (711 → 805 unique), OOoTranslit-derived digraph exceptions,
+    full Cyrillic → Latin coverage of Ukrainian, Belarusian, Russian, Bulgarian,
+    Macedonian and Kazakh letters with Pravopis Russian transcription and a
+    Russian city/figure lexicon, no half-converted foreign names, capital-city
+    exonyms for all world capitals (Serbian government commission list) behind
+    the new options toggle **Prilagođeni nazivi stranih glavnih gradova**
+    (`localizeCapitals`, on by default), and 127 loanword lemmas (summit →
+    самит, jazz → џез). Generated Chromium, Edge, Firefox and Safari manifests
+    are byte-identical to `HEAD`'s apart from the version, so there are **no new
+    permissions**. Not yet run for 1.0.0: `npm run check`, `npm run package`,
+    `web-ext lint`. Owner actions: commit/tag `v1.0.0`, submit to Chrome, Edge
+    and AMO (AMO needs the source archive), re-check live versions afterwards,
+    and retest the signed Firefox XPI on Android. Safari stays postponed.
 
 ## Browser test status and platform handoff
 

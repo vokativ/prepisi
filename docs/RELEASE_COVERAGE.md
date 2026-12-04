@@ -69,6 +69,38 @@ Repository, Firefox Android, and partial Apple-platform validation completed on
 - Exact evidence and pending gates are recorded in
   [`docs/APPLE_PLATFORM_TEST_2026-08-12.md`](APPLE_PLATFORM_TEST_2026-08-12.md).
 
+## Version 1.0.0 (prepared 2026-12-03; not submitted)
+
+Automated checks (offline, `npm run check`; run on the final committed tree
+before packaging, not yet run for this section):
+
+- `test/capital-exonyms.test.js` and `test/loanword-spellings.test.js` cover the
+  bundled capital-exonym and loanword tables; `test/converter.test.js` covers the
+  `localizeCapitals` option on and off, Russian/Ukrainian/Belarusian/Bulgarian/
+  Macedonian/Kazakh Cyrillic → Latin transcription, foreign names that must not
+  be half-converted, and digraph exceptions.
+- `test/content.test.js` covers the page controller honouring
+  `localizeCapitals` (default on) for initial and dynamically inserted text;
+  `test/site-persistence.test.js` covers the automatic content script passing the
+  stored value; `test/extension.test.js` covers the packaged file list and the
+  809-position / 805-unique-name protected-company data; `test/build.test.js` and
+  `scripts/verify-build-outputs.mjs` cover manifest version agreement with
+  `package.json` for all four targets.
+- Permission surface: generated Chromium, Edge, Firefox and Safari manifests were
+  diffed against `git HEAD` and are byte-identical apart from the version.
+
+Needs a manual smoke test (not covered by automation, installed package only):
+
+- Options toggle **Prilagođeni nazivi stranih glavnih gradova** on and off on a
+  Croatian news page, for example an index.hr article that mentions Washington,
+  Bruxelles and a summit: on gives Вашингтон, Брисел, самит; off keeps
+  `Washington` and `Bruxelles` in Latin while loanwords such as `summit` still
+  convert; Restore returns the original text in both states.
+- The saved setting survives closing and reopening the options page and applies
+  to remembered-site navigation (new document) without reopening the popup.
+- Firefox desktop and the Mozilla-signed XPI on Android (remembered navigation)
+  and an Edge desktop pass remain open from 0.9.3.
+
 ## Intended coverage
 
 | Platform | Package | Current gate | Intended status |

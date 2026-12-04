@@ -7,7 +7,8 @@
 
   const DEFAULTS = {
     customProtectedTerms: [],
-    respectForeignLanguageSpans: true
+    respectForeignLanguageSpans: true,
+    localizeCapitals: true
   };
   const UI_PREFERENCE = { uiScript: globalThis.PrepisiUI.DEFAULT_SCRIPT };
   const ORIGINAL_PAGE_STATE = Object.freeze({
@@ -179,6 +180,7 @@
     const settings = {
       customProtectedTerms: preferences.customProtectedTerms,
       respectForeignLanguageSpans: preferences.respectForeignLanguageSpans,
+      localizeCapitals: preferences.localizeCapitals,
       ...ORIGINAL_PAGE_STATE,
       ...(isRemembered ? rememberedRule : {}),
       ...(current?.options || {})
@@ -209,7 +211,7 @@
       files: [
         "/src/generated/company-names.js",
         "/src/generated/comtext-pairs.js", "/src/generated/lexicon-pairs.js",
-        "/src/dialect-data.js", "/src/converter.js", "/src/content.js"
+        "/src/dialect-data.js", "/src/capital-exonyms.js", "/src/loanword-spellings.js", "/src/converter.js", "/src/content.js"
       ]
     });
     const results = await webext.scripting.executeScript({

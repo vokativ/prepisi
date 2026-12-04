@@ -1,0 +1,4007 @@
+[
+  {
+    "country": "Algeria",
+    "unMember": true,
+    "capitalEnglish": "Algiers",
+    "role": "capital",
+    "wikidata": "Q3561",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "الجزائر",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Alger",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "Lezzayer",
+        "language": "Kabyle",
+        "script": "Latin"
+      },
+      {
+        "name": "Dzayer",
+        "language": "Algerian Arabic",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Alžir",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=80",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Al-Ğazāʼir (arapski)",
+    "croatianDeclension": {
+      "gen": "Alžira",
+      "loc": "Alžiru",
+      "ins": "Alžirom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "alžirski",
+    "croatianDemonym": "Alžirac, Alžirka, Alžirci",
+    "hrWikipediaTitle": "Alžir (grad)",
+    "bosnian": "Alžir",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Alžir_(grad)",
+    "serbianCyrillic": "Алжир",
+    "serbianCyrillicTitle": "Алжир (град)",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Алжир_(град)",
+    "serbianLatin": "Alžir",
+    "serbianDeclension": {
+      "gen": "Алжира",
+      "dat": "Алжиру",
+      "acc": "Алжир",
+      "ins": "Алжиром"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…говачка активност између Алжира и Шпаније, али је само н…»",
+      "dat": "sr.wikipedia attested: «…што је затекао и видео у Алжиру, описујући Европски део…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "sr.wikipedia attested: «…прихвати суверенитет над Алжиром и припоји га Османском ц…»"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Alžir is also the Croatian name of the country (LZMK has separate entries for the state and the city)"
+    ],
+    "notes": "Wikipedia titles of the city carry a disambiguator (\"Alžir (grad)\", \"Алжир (град)\"). French Alger, English Algiers."
+  },
+  {
+    "country": "Angola",
+    "unMember": true,
+    "capitalEnglish": "Luanda",
+    "role": "capital",
+    "wikidata": "Q3897",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Luanda",
+        "language": "Portuguese",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Luanda",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3146",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Luanda (portugalski)",
+    "croatianDeclension": {
+      "gen": "Luande",
+      "loc": "Luandi",
+      "ins": "Luandom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "luandski",
+    "croatianDemonym": "Luanđanin, Luanđanka, Luanđani",
+    "hrWikipediaTitle": "Luanda",
+    "bosnian": "Luanda",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Luanda",
+    "serbianCyrillic": "Луанда",
+    "serbianCyrillicTitle": "Луанда",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Луанда",
+    "serbianLatin": "Luanda",
+    "serbianDeclension": {
+      "gen": "Луанде",
+      "dat": "Луанди",
+      "acc": "Луанду",
+      "ins": "Луандом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…новништво ==  Становници Луанде су углавном припадници н…»",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Luanda is also the name of Luanda Province"
+    ],
+    "notes": ""
+  },
+  {
+    "country": "Benin",
+    "unMember": true,
+    "capitalEnglish": "Porto-Novo",
+    "role": "official capital (seat of government is Cotonou)",
+    "wikidata": "Q3799",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Porto-Novo",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "Àjàṣẹ́",
+        "language": "Yoruba",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Porto-Novo",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3196",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Porto-Novo (francuski)",
+    "croatianDeclension": {
+      "gen": "Porto-Nova",
+      "loc": "Porto-Novu",
+      "ins": "Porto-Novom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "portonovljanski",
+    "croatianDemonym": "Portonovljanin, Portonovljanka, Portonovljani",
+    "hrWikipediaTitle": "Porto-Novo",
+    "bosnian": "Porto-Novo",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Porto-Novo",
+    "serbianCyrillic": "Порто Ново",
+    "serbianCyrillicTitle": "Порто Ново",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Порто_Ново",
+    "serbianLatin": "Porto Novo",
+    "serbianDeclension": {
+      "gen": "Порто Нова",
+      "dat": "Порто Нову",
+      "acc": "Порто Ново",
+      "ins": "Порто Новом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…ваком погледу важнији од Порто Нова. У региону око града про…»",
+      "dat": "sr.wikipedia attested: «…разилци су се населили у Порто Нову по повратку у Африку нак…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -о)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Porto Novo is also a municipality on Santo Antão, Cape Verde, and the colonial name of Parangipettai in Tamil Nadu, India"
+    ],
+    "notes": "Benin: Porto-Novo is the constitutional capital; Cotonou is the economic capital and seat of the presidency and government. sr.wikipedia writes two words without hyphen (Порто Ново); hr/bs keep the hyphen."
+  },
+  {
+    "country": "Benin",
+    "unMember": true,
+    "capitalEnglish": "Cotonou",
+    "role": "seat of government and largest city (not the constitutional capital)",
+    "wikidata": "Q43595",
+    "rowType": "seat-of-government",
+    "native": [
+      {
+        "name": "Cotonou",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "Kútɔ̀nú",
+        "language": "Fon",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Cotonou",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3104",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Cotonou (francuski)",
+    "croatianDeclension": {
+      "gen": "Cotonoua",
+      "loc": "Cotonouu",
+      "ins": "Cotonouom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "cotonouanski / kotonuanski",
+    "croatianDemonym": "Kotonuanac, Kotonuanka, Kotonuanc",
+    "hrWikipediaTitle": "Cotonou",
+    "bosnian": "Cotonou",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Cotonou",
+    "serbianCyrillic": "Котону",
+    "serbianCyrillicTitle": "Котону",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Котону",
+    "serbianLatin": "Kotonu",
+    "serbianDeclension": {
+      "gen": "Котону",
+      "dat": "Котону",
+      "acc": "Котону",
+      "ins": "Котону"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (invariable)",
+      "dat": "derived (invariable)",
+      "acc": "derived (invariable)",
+      "ins": "derived (invariable)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Cotonou is also the Cotonou Agreement (EU-ACP partnership, 2000), so \"Sporazum iz Cotonoua\" is a treaty reference"
+    ],
+    "notes": "See Porto-Novo. LZMK lists the adjective cotonouanski / kotonuanski."
+  },
+  {
+    "country": "Botswana",
+    "unMember": true,
+    "capitalEnglish": "Gaborone",
+    "role": "capital",
+    "wikidata": "Q3919",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Gaborone",
+        "language": "Tswana",
+        "script": "Latin"
+      },
+      {
+        "name": "Gaborone",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Gaborone",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3119",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Gaborone (engleski)",
+    "croatianDeclension": {
+      "gen": "Gaboronea",
+      "loc": "Gaboroneu",
+      "ins": "Gaboroneom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "gaboronski",
+    "croatianDemonym": "Gaboronac, Gaboronka, Gaboronci",
+    "hrWikipediaTitle": "Gaborone",
+    "bosnian": "Gaborone",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Gaborone",
+    "serbianCyrillic": "Габороне",
+    "serbianCyrillicTitle": "Габороне",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Габороне",
+    "serbianLatin": "Gaborone",
+    "serbianDeclension": {
+      "gen": "Габоронеа",
+      "dat": "Габоронеу",
+      "acc": "Габороне",
+      "ins": "Габоронеом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm; same pattern as attested forms of other names in -е)",
+      "dat": "derived (regular paradigm; same pattern as attested forms of other names in -е)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -е)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": ""
+  },
+  {
+    "country": "Burkina Faso",
+    "unMember": true,
+    "capitalEnglish": "Ouagadougou",
+    "role": "capital",
+    "wikidata": "Q3777",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Ouagadougou",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Ouagadougou",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3185",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Ouagadougou (francuski)",
+    "croatianDeclension": {
+      "gen": "Ouagadougoua",
+      "loc": "Ouagadougouu",
+      "ins": "Ouagadougouom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "ouagadougouanski / uagaduguanski",
+    "croatianDemonym": "Uagaduguanac, Uagaduguanka, Uagaduguanci",
+    "hrWikipediaTitle": "Ouagadougou",
+    "bosnian": "Ouagadougou",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Ouagadougou",
+    "serbianCyrillic": "Уагадугу",
+    "serbianCyrillicTitle": "Уагадугу",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Уагадугу",
+    "serbianLatin": "Uagadugu",
+    "serbianDeclension": {
+      "gen": "Уагадугу",
+      "dat": "Уагадугу",
+      "acc": "Уагадугу",
+      "ins": "Уагадугу"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (invariable)",
+      "dat": "derived (invariable)",
+      "acc": "derived (invariable)",
+      "ins": "derived (invariable)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "LZMK keeps the French spelling for the place name but derives its ethnic and adjective forms from the transcribed stem (uagaduguanski, Uagaduguanac)."
+  },
+  {
+    "country": "Burundi",
+    "unMember": true,
+    "capitalEnglish": "Gitega",
+    "role": "political capital since 2019",
+    "wikidata": "Q167551",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Gitega",
+        "language": "Kirundi",
+        "script": "Latin"
+      },
+      {
+        "name": "Gitega",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Gitega",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=6912",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Gitega, Gitega (rundi (kirundi), francuski)",
+    "croatianDeclension": {
+      "gen": "Gitege",
+      "loc": "Gitegi",
+      "ins": "Gitegom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "giteški",
+    "croatianDemonym": "Gitežanin, Gitežanka, Gitežani",
+    "hrWikipediaTitle": "Gitega",
+    "bosnian": "Gitega",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Gitega",
+    "serbianCyrillic": "Гитега",
+    "serbianCyrillicTitle": "Гитега",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Гитега",
+    "serbianLatin": "Gitega",
+    "serbianDeclension": {
+      "gen": "Гитеге",
+      "dat": "Гитези",
+      "acc": "Гитегу",
+      "ins": "Гитегом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm with sibilarisation; the non-sibilarised dative Гитеги is also possible for foreign names)",
+      "acc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Gitega is also the name of Gitega Province"
+    ],
+    "notes": "Burundi has two capitals since 2019: Gitega (political) and Bujumbura (economic)."
+  },
+  {
+    "country": "Burundi",
+    "unMember": true,
+    "capitalEnglish": "Bujumbura",
+    "role": "economic capital and largest city; capital until 2019",
+    "wikidata": "Q3854",
+    "rowType": "former-capital/major-city",
+    "native": [
+      {
+        "name": "Bujumbura",
+        "language": "Kirundi",
+        "script": "Latin"
+      },
+      {
+        "name": "Bujumbura",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Bujumbura",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3096",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Bujumbura, Bujumbura (rundi (kirundi), francuski)",
+    "croatianDeclension": {
+      "gen": "Bujumbure",
+      "loc": "Bujumburi",
+      "ins": "Bujumburom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "bujumburski / bužumburski",
+    "croatianDemonym": "Bužumburac, Bužumburka, Bužumburci",
+    "hrWikipediaTitle": "Bujumbura",
+    "bosnian": "Bujumbura",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Bujumbura",
+    "serbianCyrillic": "Буџумбура",
+    "serbianCyrillicTitle": "Буџумбура",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Буџумбура",
+    "serbianLatin": "Budžumbura",
+    "serbianDeclension": {
+      "gen": "Буџумбуре",
+      "dat": "Буџумбури",
+      "acc": "Буџумбуру",
+      "ins": "Буџумбуром"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…еда ==  Централна пијаца Буџумбуре налази се у центру града…»",
+      "dat": "sr.wikipedia attested: «…због централне пијаце у Буџумбури. Сходно томе, продавци с…»",
+      "acc": "sr.wikipedia attested: «…тивни и културни центар. Буџумбуру су основали немачки коло…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Bujumbura is also the Bujumbura Mairie province; colonial name Usumbura"
+    ],
+    "notes": "Wikidata ends the capital statement on 2019-01-15 when Gitega became the political capital. Old and some current news still call Bujumbura the capital."
+  },
+  {
+    "country": "Cameroon",
+    "unMember": true,
+    "capitalEnglish": "Yaoundé",
+    "role": "capital",
+    "wikidata": "Q3808",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Yaoundé",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "Yaoundé",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Yaoundé",
+    "croatianAlternates": [
+      "Jaunde"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3249",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Yaoundé, Yaoundé (francuski, engleski)",
+    "croatianDeclension": {
+      "gen": "Yaoundéa",
+      "loc": "Yaoundéu",
+      "ins": "Yaoundéom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "yaoundeanski / jaundeanski",
+    "croatianDemonym": "Jaundeanac, Jaundeanka, Jaundeanci",
+    "hrWikipediaTitle": "Yaoundé",
+    "bosnian": "Yaoundé",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Yaoundé",
+    "serbianCyrillic": "Јаунде",
+    "serbianCyrillicTitle": "Јаунде",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Јаунде",
+    "serbianLatin": "Jaunde",
+    "serbianDeclension": {
+      "gen": "Јаундеа",
+      "dat": "Јаундеу",
+      "acc": "Јаунде",
+      "ins": "Јаундеом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm; same pattern as attested forms of other names in -е)",
+      "dat": "sr.wikipedia attested: «…уна. Главне индустрије у Јаундеу су производња цигарета,…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -е)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "LZMK lists the ASCII fallback form Jaunde as a separate (non-capital-subtype) entry."
+  },
+  {
+    "country": "Cape Verde",
+    "unMember": true,
+    "capitalEnglish": "Praia",
+    "role": "capital",
+    "wikidata": "Q3751",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Praia",
+        "language": "Portuguese",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Praia",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3198",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Praia (portugalski)",
+    "croatianDeclension": {
+      "gen": "Praie",
+      "loc": "Praii",
+      "ins": "Praiom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "praiski / prajski",
+    "croatianDemonym": "Prajanin, Prajanka, Prajani",
+    "hrWikipediaTitle": "Praia",
+    "bosnian": "Praia",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Praia",
+    "serbianCyrillic": "Праја",
+    "serbianCyrillicTitle": "Праја",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Праја",
+    "serbianLatin": "Praja",
+    "serbianDeclension": {
+      "gen": "Праје",
+      "dat": "Праји",
+      "acc": "Прају",
+      "ins": "Прајом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…Поморска битка код Порто Праје одиграла се у луци Праја…»",
+      "dat": "sr.wikipedia attested: «…архипелагу Сотавенто. У Праји се налазе два аеродрома.…»",
+      "acc": "sr.wikipedia attested: «…а, мало падавина пада на Прају. У граду у просеку падне…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "praia is the Portuguese common noun for \"beach\" and an element of many toponyms (Praia da Luz, Praia de Faro)"
+    ],
+    "notes": "Serbian transcribes with ј (Праја)."
+  },
+  {
+    "country": "Central African Republic",
+    "unMember": true,
+    "capitalEnglish": "Bangui",
+    "role": "capital",
+    "wikidata": "Q3832",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Bangui",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "Bangî",
+        "language": "Sango",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Bangui",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3076",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Bangui, Bangî (francuski, sango)",
+    "croatianDeclension": {
+      "gen": "Banguija",
+      "loc": "Banguiju",
+      "ins": "Banguijem"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "banguijski / bangijski",
+    "croatianDemonym": "Bangijac, Bangijka, Bangijci",
+    "hrWikipediaTitle": "Bangui",
+    "bosnian": "Bangui",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Bangui",
+    "serbianCyrillic": "Банги",
+    "serbianCyrillicTitle": "Банги",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Банги",
+    "serbianLatin": "Bangi",
+    "serbianDeclension": {
+      "gen": "Бангија",
+      "dat": "Бангију",
+      "acc": "Банги",
+      "ins": "Бангијем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…док је подручје Великог Бангија, са суседним општинама Б…»",
+      "dat": "sr.wikipedia attested: «…укоба. Од 2014. године у Бангију се налази седиште мировн…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -и)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Bangui is also a municipality in Ilocos Norte, Philippines"
+    ],
+    "notes": "LZMK also records the Sango form Bangî."
+  },
+  {
+    "country": "Chad",
+    "unMember": true,
+    "capitalEnglish": "N'Djamena",
+    "role": "capital",
+    "wikidata": "Q3659",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "N’Djaména",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "انجمينا",
+        "language": "Arabic",
+        "script": "Arabic"
+      }
+    ],
+    "croatian": "NʼDjamena",
+    "croatianAlternates": [
+      "N'Djamena (hr.wikipedia title)"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3173",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Niğāmīnā, NʼDjamena (arapski, francuski)",
+    "croatianDeclension": {
+      "gen": "NʼDjamene",
+      "loc": "NʼDjameni",
+      "ins": "NʼDjamenom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "hrWikipediaTitle": "N'Djamena",
+    "bosnian": "N'Djamena",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/N'Djamena",
+    "serbianCyrillic": "Нџамена",
+    "serbianCyrillicTitle": "Нџамена",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Нџамена",
+    "serbianLatin": "Ndžamena",
+    "serbianDeclension": {
+      "gen": "Нџамене",
+      "dat": "Нџамени",
+      "acc": "Нџамену",
+      "ins": "Нџаменом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…,10%). Градови побратими Нџамене су Тулуз и Марсељ у Фран…»",
+      "dat": "sr.wikipedia attested: «…е.   == Образовање ==  У Нџамени се образовање може сматр…»",
+      "acc": "sr.wikipedia attested: «…је у десет арондисмана. Нџамену је основао као Форт Лами…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Former colonial name Fort-Lamy"
+    ],
+    "notes": "LZMK writes NʼDjamena with U+02BC MODIFIER LETTER APOSTROPHE; hr/bs.wikipedia use the ASCII apostrophe, French uses U+2019 (N’Djaména). sr.wikipedia title Нџамена transliterates mechanically to Nџamena -> Ndžamena."
+  },
+  {
+    "country": "Comoros",
+    "unMember": true,
+    "capitalEnglish": "Moroni",
+    "role": "capital",
+    "wikidata": "Q3901",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Moroni",
+        "language": "Comorian/French",
+        "script": "Latin"
+      },
+      {
+        "name": "موروني",
+        "language": "Arabic",
+        "script": "Arabic"
+      }
+    ],
+    "croatian": "Moroni",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3168",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Moroni, Mūrūnī, Moroni (komorski, arapski, francuski)",
+    "croatianDeclension": {
+      "gen": "Moronija",
+      "loc": "Moroniju",
+      "ins": "Moronijem"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "moronijski",
+    "croatianDemonym": "Moronijac, Moronijka, Moronijci",
+    "hrWikipediaTitle": "Moroni",
+    "bosnian": "Moroni",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Moroni",
+    "serbianCyrillic": "Морони",
+    "serbianCyrillicTitle": "Морони",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Морони",
+    "serbianLatin": "Moroni",
+    "serbianDeclension": {
+      "gen": "Моронија",
+      "dat": "Моронију",
+      "acc": "Морони",
+      "ins": "Моронијем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm; same pattern as attested forms of other names in -и)",
+      "dat": "sr.wikipedia attested: «…т и туризам, налази се у Моронију, као и Национална агенци…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -и)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Moroni is an Italian surname and a city in Utah, US; Moroni is also a figure of the Book of Mormon"
+    ],
+    "notes": ""
+  },
+  {
+    "country": "Democratic Republic of the Congo",
+    "unMember": true,
+    "capitalEnglish": "Kinshasa",
+    "role": "capital",
+    "wikidata": "Q3838",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Kinshasa",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Kinshasa",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3136",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Kinshasa (francuski)",
+    "croatianDeclension": {
+      "gen": "Kinshase",
+      "loc": "Kinshasi",
+      "ins": "Kinshasom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "kinshaški / kinšaški",
+    "croatianDemonym": "Kinšašanin, Kinšašanka, Kinšašani",
+    "hrWikipediaTitle": "Kinshasa",
+    "bosnian": "Kinshasa",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Kinshasa",
+    "serbianCyrillic": "Киншаса",
+    "serbianCyrillicTitle": "Киншаса",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Киншаса",
+    "serbianLatin": "Kinšasa",
+    "serbianDeclension": {
+      "gen": "Киншасе",
+      "dat": "Киншаси",
+      "acc": "Киншасу",
+      "ins": "Киншасом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…октобру 2012. Становници Киншасе су познати као киноа (Ki…»",
+      "dat": "sr.wikipedia attested: «…орасла је важност луке у Киншаси, јер се одатле роба узво…»",
+      "acc": "sr.wikipedia attested: «…преименовао Леополдвил у Киншасу, по имену села које је н…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Former colonial name Léopoldville"
+    ],
+    "notes": "Distinct from Brazzaville, capital of the Republic of the Congo."
+  },
+  {
+    "country": "Republic of the Congo",
+    "unMember": true,
+    "capitalEnglish": "Brazzaville",
+    "role": "capital",
+    "wikidata": "Q3844",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Brazzaville",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Brazzaville",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3092",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Brazzaville (francuski)",
+    "croatianDeclension": {
+      "gen": "Brazzavillea",
+      "loc": "Brazzavilleu",
+      "ins": "Brazzavilleom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "brazzavillski / brazavilski",
+    "croatianDemonym": "Brazavilac, Brazavilka, Brazavilci",
+    "hrWikipediaTitle": "Brazzaville",
+    "bosnian": "Brazzaville",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Brazzaville",
+    "serbianCyrillic": "Бразавил",
+    "serbianCyrillicTitle": "Бразавил",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Бразавил",
+    "serbianLatin": "Brazavil",
+    "serbianDeclension": {
+      "gen": "Бразавила",
+      "dat": "Бразавилу",
+      "acc": "Бразавил",
+      "ins": "Бразавилом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…Конга, директно наспрам Бразавила. Да би се направила разл…»",
+      "dat": "sr.wikipedia attested: «…еце. Најсушнији месеци у Бразавилу, јул и август, у просеку…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Named after Pierre Savorgnan de Brazza; Brazza is the Italian name of the Croatian island Brač"
+    ],
+    "notes": "Capital of the Republic of the Congo (Kongo), across the river from Kinshasa."
+  },
+  {
+    "country": "Djibouti",
+    "unMember": true,
+    "capitalEnglish": "Djibouti",
+    "role": "capital",
+    "wikidata": "Q3604",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Djibouti",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "جيبوتي",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Jabuuti",
+        "language": "Somali",
+        "script": "Latin"
+      },
+      {
+        "name": "Gabuuti",
+        "language": "Afar",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Džibuti",
+    "croatianAlternates": [
+      "Djibouti (hr.wikipedia title)"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=656",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Ǧibūtī, Djibouti (arapski, francuski)",
+    "croatianDeclension": {
+      "gen": "Džibutija",
+      "loc": "Džibutiju",
+      "ins": "Džibutijem"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "džibutski",
+    "croatianDemonym": "Džibućanin, Džibućanka, Džibućani",
+    "hrWikipediaTitle": "Djibouti",
+    "bosnian": "Djibouti",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Djibouti",
+    "serbianCyrillic": "Џибути",
+    "serbianCyrillicTitle": "Џибути (град)",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Џибути_(град)",
+    "serbianLatin": "Džibuti",
+    "serbianDeclension": {
+      "gen": "Џибутија",
+      "dat": "Џибутију",
+      "acc": "Џибути",
+      "ins": "Џибутијем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm; same pattern as attested forms of other names in -и)",
+      "dat": "derived (regular paradigm; same pattern as attested forms of other names in -и)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -и)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Džibuti is also the Croatian name of the country (LZMK has separate entries for the state and the city)"
+    ],
+    "notes": "hr.wikipedia title is Djibouti (French spelling); LZMK uses the adapted Džibuti. sr.wikipedia title carries a disambiguator, Џибути (град)."
+  },
+  {
+    "country": "Egypt",
+    "unMember": true,
+    "capitalEnglish": "Cairo",
+    "role": "capital",
+    "wikidata": "Q85",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "القاهرة",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "al-Qāhira",
+        "language": "Arabic (romanised)",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Kairo",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=1255",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Al-Qāhira (arapski)",
+    "croatianDeclension": {
+      "gen": "Kaira",
+      "loc": "Kairu",
+      "ins": "Kairom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "kairski",
+    "croatianDemonym": "Kairac, Kairka, Kairci",
+    "hrWikipediaTitle": "Kairo",
+    "bosnian": "Kairo",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Kairo",
+    "serbianCyrillic": "Каиро",
+    "serbianCyrillicTitle": "Каиро",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Каиро",
+    "serbianLatin": "Kairo",
+    "serbianDeclension": {
+      "gen": "Каира",
+      "dat": "Каиру",
+      "acc": "Каиро",
+      "ins": "Каиром"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…не од бораца посланих из Каира (Монголи, крсташи и Осма…»",
+      "dat": "sr.wikipedia attested: «…је имала своје седиште у Каиру током највећег дела свог…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "sr.wikipedia attested: «…ених стаза. Док западним Каиром доминирају зграде владе…»"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Cairo, Illinois (US) is a different place with the same English spelling"
+    ],
+    "notes": "Egypt is relocating government functions to the New Administrative Capital east of Cairo; Wikidata still lists Cairo as the capital."
+  },
+  {
+    "country": "Egypt",
+    "unMember": true,
+    "capitalEnglish": "Alexandria",
+    "role": "second-largest city of Egypt (not the capital)",
+    "wikidata": "Q87",
+    "rowType": "major-city",
+    "native": [
+      {
+        "name": "الإسكندرية",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Alexandrie",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Aleksandrija",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=59",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Al-Iskandarīya (arapski)",
+    "croatianDeclension": {
+      "gen": "Aleksandrije",
+      "loc": "Aleksandriji",
+      "ins": "Aleksandrijom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "derived (regular paradigm; hr.wikipedia attests accusative Aleksandriju)",
+      "loc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "hrWikipediaTitle": "Aleksandrija",
+    "bosnian": "Aleksandrija",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Aleksandrija",
+    "serbianCyrillic": "Александрија",
+    "serbianCyrillicTitle": "Александрија",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Александрија",
+    "serbianLatin": "Aleksandrija",
+    "serbianDeclension": {
+      "gen": "Александрије",
+      "dat": "Александрији",
+      "acc": "Александрију",
+      "ins": "Александријом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…олемеја су, владајући из Александрије, проширили власт над цел…»",
+      "dat": "sr.wikipedia attested: «…некадашњем Светионику у Александрији (на Фаросу) који је убра…»",
+      "acc": "sr.wikipedia attested: «…800. п. н. е. Грчки град Александрију је планирао и основао Ал…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Alexandria is also a city in Romania (Teleorman County) and in Virginia and Louisiana, US; LZMK has a separate entry Aleksandrija for the Romanian city"
+    ],
+    "notes": "Croatian and Serbian agree (Aleksandrija / Александрија)."
+  },
+  {
+    "country": "Equatorial Guinea",
+    "unMember": true,
+    "capitalEnglish": "Ciudad de la Paz",
+    "role": "capital since January 2026 (Wikidata); formerly called Oyala",
+    "wikidata": "Q1140136",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Ciudad de la Paz",
+        "language": "Spanish",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Ciudad de la Paz",
+    "croatianAlternates": [],
+    "croatianSource": "https://hr.wikipedia.org/wiki/Ciudad_de_la_Paz",
+    "croatianSourceType": "hr.wikipedia (no LZMK entry found)",
+    "croatianDeclension": {
+      "gen": "Ciudad de la Paza",
+      "loc": "Ciudad de la Pazu",
+      "ins": "Ciudad de la Pazom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "derived, low confidence (multi-word Spanish name; may also stay uninflected)",
+      "loc": "derived, low confidence (multi-word Spanish name; may also stay uninflected)",
+      "ins": "derived, low confidence (multi-word Spanish name; may also stay uninflected)"
+    },
+    "hrWikipediaTitle": "Ciudad de la Paz",
+    "bosnian": "Ciudad de la Paz",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Ciudad_de_la_Paz",
+    "serbianCyrillic": "Сијудад де ла Паз",
+    "serbianCyrillicTitle": "Сијудад де ла Паз",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Сијудад_де_ла_Паз",
+    "serbianLatin": "Sijudad de la Paz",
+    "serbianDeclension": {
+      "gen": "Сијудад де ла Паза",
+      "dat": "Сијудад де ла Пазу",
+      "acc": "Сијудад де ла Паз",
+      "ins": "Сијудад де ла Пазом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "\"paz\" is the Spanish common noun for \"peace\""
+    ],
+    "notes": "Mainland planned city (Río Muni) replacing Malabo. Multi-word Spanish name; the Croatian declension of the multi-word form is not attested in LZMK or hr.wikipedia."
+  },
+  {
+    "country": "Equatorial Guinea",
+    "unMember": true,
+    "capitalEnglish": "Malabo",
+    "role": "former capital until January 2026 (Wikidata); still the largest city",
+    "wikidata": "Q3818",
+    "rowType": "former-capital/major-city",
+    "native": [
+      {
+        "name": "Malabo",
+        "language": "Spanish",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Malabo",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3152",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Malabo, Malabo, Malabo (španjolski, francuski, portugalski)",
+    "croatianDeclension": {
+      "gen": "Malaba",
+      "loc": "Malabu",
+      "ins": "Malabom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "malapski",
+    "croatianDemonym": "Malabljanin, Malabljanka, Malabljani",
+    "hrWikipediaTitle": "Malabo",
+    "bosnian": "Malabo",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Malabo",
+    "serbianCyrillic": "Малабо",
+    "serbianCyrillicTitle": "Малабо",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Малабо",
+    "serbianLatin": "Malabo",
+    "serbianDeclension": {
+      "gen": "Малаба",
+      "dat": "Малабу",
+      "acc": "Малабо",
+      "ins": "Малабом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…46' 25,32\" источно. Југ Малаба је ограничен реком Консу…»",
+      "dat": "sr.wikipedia attested: «…цењује на око 100.000. У Малабу влада тропска клима. У л…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -о)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Former colonial name Santa Isabel"
+    ],
+    "notes": "On Bioko island. The capital moved to Ciudad de la Paz in 2026 per Wikidata."
+  },
+  {
+    "country": "Eritrea",
+    "unMember": true,
+    "capitalEnglish": "Asmara",
+    "role": "capital",
+    "wikidata": "Q3642",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "ኣስመራ",
+        "language": "Tigrinya",
+        "script": "Ethiopic"
+      },
+      {
+        "name": "أسمرة",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Asmara",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Asmara",
+    "croatianAlternates": [
+      "Asmera",
+      "Asmera"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3070",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Asmera, Asmara, Asmara (tigrinja, arapski, engleski)",
+    "croatianDeclension": {
+      "gen": "Asmare / Asmere",
+      "loc": "Asmari / Asmeri",
+      "ins": "Asmarom / Asmerom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "asmarski / asmerski",
+    "croatianDemonym": "Asmarac / Asmerac, Asmarka / Asmerka, Asmarci / Asmerci",
+    "hrWikipediaTitle": "Asmera",
+    "bosnian": "Asmara",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Asmara",
+    "serbianCyrillic": "Асмара",
+    "serbianCyrillicTitle": "Асмара",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Асмара",
+    "serbianLatin": "Asmara",
+    "serbianDeclension": {
+      "gen": "Асмаре",
+      "dat": "Асмари",
+      "acc": "Асмару",
+      "ins": "Асмаром"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…која су живела у области Асмаре: Геза Гуртом, Геза Шелел…»",
+      "dat": "sr.wikipedia attested: «…ито далеко од пустиње. У Асмари у просеку годишње падне…»",
+      "acc": "sr.wikipedia attested: «…стоницу из Ади Таклаја у Асмару. Број становника се пове…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": "LZMK lists two equal forms Asmara / Asmera; hr.wikipedia title is Asmera, bs/sr use Asmara/Асмара."
+  },
+  {
+    "country": "Eswatini",
+    "unMember": true,
+    "capitalEnglish": "Mbabane",
+    "role": "administrative capital",
+    "wikidata": "Q3904",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Mbabane",
+        "language": "Swazi/English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Mbabane",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3161",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "ÉMbábáne, Mbabane (svazi, engleski)",
+    "croatianDeclension": {
+      "gen": "Mbabanea",
+      "loc": "Mbabaneu",
+      "ins": "Mbabaneom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "mbabaneanski",
+    "croatianDemonym": "Mbabaneanac, Mbabaneanka, Mbabaneanci",
+    "hrWikipediaTitle": "Mbabane",
+    "bosnian": "Mbabane",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Mbabane",
+    "serbianCyrillic": "Мбабане",
+    "serbianCyrillicTitle": "Мбабане",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Мбабане",
+    "serbianLatin": "Mbabane",
+    "serbianDeclension": {
+      "gen": "Мбабанеа",
+      "dat": "Мбабанеу",
+      "acc": "Мбабане",
+      "ins": "Мбабанеом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…ику, изграђена у близини Мбабанеа 1964. године, служила је…»",
+      "dat": "sr.wikipedia attested: «…ме је добио по поглавици Мбабанеу Куненеу, који је живео н…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -е)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": "Eswatini has two capitals: Mbabane (administrative) and Lobamba (legislative and royal). LZMK uses the old country name Svazi."
+  },
+  {
+    "country": "Eswatini",
+    "unMember": true,
+    "capitalEnglish": "Lobamba",
+    "role": "legislative and royal capital",
+    "wikidata": "Q101418",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Lobamba",
+        "language": "Swazi/English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Lobamba",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3143",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Lobamba, Lobamba (svazi, engleski)",
+    "croatianDeclension": {
+      "gen": "Lobambe",
+      "loc": "Lobambi",
+      "ins": "Lobambom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "lobampski",
+    "croatianDemonym": "Lobambljanin, Lobambljanka, Lobambljani",
+    "hrWikipediaTitle": null,
+    "bosnian": "Lobamba",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Lobamba",
+    "serbianCyrillic": "Лобамба",
+    "serbianCyrillicTitle": "Лобамба",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Лобамба",
+    "serbianLatin": "Lobamba",
+    "serbianDeclension": {
+      "gen": "Лобамбе",
+      "dat": "Лобамби",
+      "acc": "Лобамбу",
+      "ins": "Лобамбом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…оивичене алеје јужно од Лобамбе налази се краљевско село…»",
+      "dat": "sr.wikipedia attested: «…баји, краљевском обору у Лобамби. Свечаност проглашења не…»",
+      "acc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": "Wikidata lists Lobamba alongside Mbabane."
+  },
+  {
+    "country": "Ethiopia",
+    "unMember": true,
+    "capitalEnglish": "Addis Ababa",
+    "role": "capital",
+    "wikidata": "Q3624",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "አዲስ አበባ",
+        "language": "Amharic",
+        "script": "Ethiopic"
+      },
+      {
+        "name": "Finfinne",
+        "language": "Oromo",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Addis Abeba",
+    "croatianAlternates": [
+      "Adis Abeba (hr.wikipedia title)"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3060",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Addis Abeba (amharski)",
+    "croatianDeclension": {
+      "gen": "Addis Abebe",
+      "loc": "Addis Abebi",
+      "ins": "Addis Abebom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "addisabebski / adisabepski",
+    "croatianDemonym": "Adisabebac, Adisabepka, Adisabepci",
+    "hrWikipediaTitle": "Adis Abeba",
+    "bosnian": "Adis Abeba",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Adis_Abeba",
+    "serbianCyrillic": "Адис Абеба",
+    "serbianCyrillicTitle": "Адис Абеба",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Адис_Абеба",
+    "serbianLatin": "Adis Abeba",
+    "serbianDeclension": {
+      "gen": "Адис Абебе",
+      "dat": "Адис Абеби",
+      "acc": "Адис Абебу",
+      "ins": "Адис Абебом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "sr.wikipedia attested: «…Афричке уније. Такође, у Адис Абеби је седиште Економске ком…»",
+      "acc": "sr.wikipedia attested: «…анске трупе су окупирале Адис Абебу током Другог италијанско…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "LZMK form is Addis Abeba (double d); hr/bs.wikipedia use Adis Abeba (single d); sr.wikipedia Адис Абеба. English Addis Ababa."
+  },
+  {
+    "country": "Gabon",
+    "unMember": true,
+    "capitalEnglish": "Libreville",
+    "role": "capital",
+    "wikidata": "Q3825",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Libreville",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Libreville",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3140",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Libreville (francuski)",
+    "croatianDeclension": {
+      "gen": "Librevillea",
+      "loc": "Librevilleu",
+      "ins": "Librevilleom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "librevillski / librevilski",
+    "croatianDemonym": "Librevilac, Librevilka, Librevilci",
+    "hrWikipediaTitle": "Libreville",
+    "bosnian": "Libreville",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Libreville",
+    "serbianCyrillic": "Либрвил",
+    "serbianCyrillicTitle": "Либрвил",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Либрвил",
+    "serbianLatin": "Librvil",
+    "serbianDeclension": {
+      "gen": "Либрвила",
+      "dat": "Либрвилу",
+      "acc": "Либрвил",
+      "ins": "Либрвилом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…забран за градоначелника Либрвила. Либрвил је био админист…»",
+      "dat": "sr.wikipedia attested: «…раки, Габон, на данашњем Либрвилу, 1842. Године 1846, браз…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": ""
+  },
+  {
+    "country": "The Gambia",
+    "unMember": true,
+    "capitalEnglish": "Banjul",
+    "role": "capital",
+    "wikidata": "Q3726",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Banjul",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Banjul",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3077",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Banjul (engleski)",
+    "croatianDeclension": {
+      "gen": "Banjula",
+      "loc": "Banjulu",
+      "ins": "Banjulom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "banjulski / bandžulski",
+    "croatianDemonym": "Bandžulac, Bandžulka, Bandžulci",
+    "hrWikipediaTitle": "Banjul",
+    "bosnian": "Banjul",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Banjul",
+    "serbianCyrillic": "Банџул",
+    "serbianCyrillicTitle": "Банџул",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Банџул",
+    "serbianLatin": "Bandžul",
+    "serbianDeclension": {
+      "gen": "Банџула",
+      "dat": "Банџулу",
+      "acc": "Банџул",
+      "ins": "Банџулом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "sr.wikipedia attested: «…л 1973. 22. јула 1994. у Банџулу се одвио државни удар у…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Former colonial name Bathurst."
+  },
+  {
+    "country": "Ghana",
+    "unMember": true,
+    "capitalEnglish": "Accra",
+    "role": "capital",
+    "wikidata": "Q3761",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Accra",
+        "language": "English",
+        "script": "Latin"
+      },
+      {
+        "name": "Nkran",
+        "language": "Akan",
+        "script": "Latin"
+      },
+      {
+        "name": "Gaga",
+        "language": "Ga",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Accra",
+    "croatianAlternates": [
+      "Akra"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3059",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Accra (engleski)",
+    "croatianDeclension": {
+      "gen": "Accre",
+      "loc": "Accri",
+      "ins": "Accrom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "accarski / akarski",
+    "croatianDemonym": "Akranin, Akranka, Akrani",
+    "hrWikipediaTitle": "Accra",
+    "bosnian": "Accra",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Accra",
+    "serbianCyrillic": "Акра",
+    "serbianCyrillicTitle": "Акра",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Акра",
+    "serbianLatin": "Akra",
+    "serbianDeclension": {
+      "gen": "Акре",
+      "dat": "Акри",
+      "acc": "Акру",
+      "ins": "Акром"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…метрополитанско подручје Акре, које служи као главни г…»",
+      "dat": "derived (regular paradigm)",
+      "acc": "sr.wikipedia attested: «…се користе као синоними. Акру је основао народ Га, око…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "LZMK has two entries: Accra (capital subtype) and the adapted form Akra"
+    ],
+    "notes": "Croatian standard form Accra keeps English spelling; Serbian form is Акра (Akra), which is the secondary LZMK adaptation."
+  },
+  {
+    "country": "Guinea",
+    "unMember": true,
+    "capitalEnglish": "Conakry",
+    "role": "capital",
+    "wikidata": "Q3733",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Conakry",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "Kɔnakiri",
+        "language": "Susu",
+        "script": "Latin"
+      },
+      {
+        "name": "ߞߐߣߊߞߙߌ߫",
+        "language": "Maninka",
+        "script": "N'Ko"
+      }
+    ],
+    "croatian": "Conakry",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3103",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Conakry (francuski)",
+    "croatianDeclension": {
+      "gen": "Conakryja",
+      "loc": "Conakryju",
+      "ins": "Conakryjem"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "conakryjski / konakrijski",
+    "croatianDemonym": "Konakrijac, Konakrijka, Konakrijci",
+    "hrWikipediaTitle": "Conakry",
+    "bosnian": "Conakry",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Conakry",
+    "serbianCyrillic": "Конакри",
+    "serbianCyrillicTitle": "Конакри",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Конакри",
+    "serbianLatin": "Konakri",
+    "serbianDeclension": {
+      "gen": "Конакрија",
+      "dat": "Конакрију",
+      "acc": "Конакри",
+      "ins": "Конакријем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…ију. Просечно становници Конакрија месечно зарађују 225.000…»",
+      "dat": "derived (regular paradigm; same pattern as attested forms of other names in -и)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -и)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "LZMK adjective conakryjski / konakrijski; ethnic Konakrijac."
+  },
+  {
+    "country": "Guinea-Bissau",
+    "unMember": true,
+    "capitalEnglish": "Bissau",
+    "role": "capital",
+    "wikidata": "Q3739",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Bissau",
+        "language": "Portuguese",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Bissau",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3085",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Bissau (portugalski)",
+    "croatianDeclension": {
+      "gen": "Bissaua",
+      "loc": "Bissauu",
+      "ins": "Bissauom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "bissauanski / bisauanski",
+    "croatianDemonym": "Bisauanac, Bisauanka, Bisauanci",
+    "hrWikipediaTitle": "Bissau",
+    "bosnian": "Bissau",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Bissau",
+    "serbianCyrillic": "Бисао",
+    "serbianCyrillicTitle": "Бисао",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Бисао",
+    "serbianLatin": "Bisao",
+    "serbianDeclension": {
+      "gen": "Бисао",
+      "dat": "Бисао",
+      "acc": "Бисао",
+      "ins": "Бисао"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (kept invariable; declension of names in -ао not attested in sr.wikipedia text)",
+      "dat": "derived (kept invariable; declension of names in -ао not attested in sr.wikipedia text)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (kept invariable; declension of names in -ао not attested in sr.wikipedia text)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Bissau is also the short name of the country Guinea-Bissau (Gvineja Bisau)"
+    ],
+    "notes": ""
+  },
+  {
+    "country": "Ivory Coast",
+    "unMember": true,
+    "capitalEnglish": "Yamoussoukro",
+    "role": "political and administrative capital",
+    "wikidata": "Q3768",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Yamoussoukro",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Yamoussoukro",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3248",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Yamoussoukro (francuski)",
+    "croatianDeclension": {
+      "gen": "Yamoussoukra",
+      "loc": "Yamoussoukru",
+      "ins": "Yamoussoukrom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "yamoussoukarski / jamusukarski",
+    "croatianDemonym": "Jamusukranin, Jamusukranka, Jamusukrani",
+    "hrWikipediaTitle": "Yamoussoukro",
+    "bosnian": "Yamoussoukro",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Yamoussoukro",
+    "serbianCyrillic": "Јамусукро",
+    "serbianCyrillicTitle": "Јамусукро",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Јамусукро",
+    "serbianLatin": "Jamusukro",
+    "serbianDeclension": {
+      "gen": "Јамусукра",
+      "dat": "Јамусукру",
+      "acc": "Јамусукро",
+      "ins": "Јамусукром"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm; same pattern as attested forms of other names in -о)",
+      "dat": "sr.wikipedia attested: «…Павла II 1990. године. У Јамусукру је рођен Феликс Уфуе-Боа…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -о)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Official capital since 1983; Abidjan remains the economic centre and seat of government in practice."
+  },
+  {
+    "country": "Ivory Coast",
+    "unMember": true,
+    "capitalEnglish": "Abidjan",
+    "role": "former capital until 1983; economic capital and largest city",
+    "wikidata": "Q1515",
+    "rowType": "former-capital/major-city",
+    "native": [
+      {
+        "name": "Abidjan",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Abidjan",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3057",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Abidjan (francuski)",
+    "croatianDeclension": {
+      "gen": "Abidjana",
+      "loc": "Abidjanu",
+      "ins": "Abidjanom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "abidjanski / abidžanski",
+    "croatianDemonym": "Abidžanin, Abidžanka, Abidžani",
+    "hrWikipediaTitle": "Abidjan",
+    "bosnian": "Abidjan",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Abidjan",
+    "serbianCyrillic": "Абиџан",
+    "serbianCyrillicTitle": "Абиџан",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Абиџан",
+    "serbianLatin": "Abidžan",
+    "serbianDeclension": {
+      "gen": "Абиџана",
+      "dat": "Абиџану",
+      "acc": "Абиџан",
+      "ins": "Абиџаном"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Croatian keeps the French spelling Abidjan; Serbian transcribes Абиџан."
+  },
+  {
+    "country": "Kenya",
+    "unMember": true,
+    "capitalEnglish": "Nairobi",
+    "role": "capital",
+    "wikidata": "Q3870",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Nairobi",
+        "language": "Swahili/English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Nairobi",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3170",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Nairobi, Nairobi (svahilski (svahili), engleski)",
+    "croatianDeclension": {
+      "gen": "Nairobija",
+      "loc": "Nairobiju",
+      "ins": "Nairobijem"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "nairobijski",
+    "croatianDemonym": "Nairobljanin, Nairobljanka, Nairobljani",
+    "hrWikipediaTitle": "Nairobi",
+    "bosnian": "Nairobi",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Nairobi",
+    "serbianCyrillic": "Најроби",
+    "serbianCyrillicTitle": "Најроби",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Најроби",
+    "serbianLatin": "Najrobi",
+    "serbianDeclension": {
+      "gen": "Најробија",
+      "dat": "Најробију",
+      "acc": "Најроби",
+      "ins": "Најробијем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…висине. Када је ведро из Најробија се могу видети и нешто у…»",
+      "dat": "sr.wikipedia attested: «…а Карура шуме у северном Најробију, за коју су постојали пл…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -и)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": ""
+  },
+  {
+    "country": "Lesotho",
+    "unMember": true,
+    "capitalEnglish": "Maseru",
+    "role": "capital",
+    "wikidata": "Q3909",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Maseru",
+        "language": "Sesotho/English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Maseru",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3159",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Maseru, Maseru (soto (sotho), engleski)",
+    "croatianDeclension": {
+      "gen": "Maserua",
+      "loc": "Maseruu",
+      "ins": "Maseruom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "maseruanski",
+    "croatianDemonym": "Maseruanac, Maseruanka, Maseruanci",
+    "hrWikipediaTitle": "Maseru",
+    "bosnian": "Maseru",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Maseru",
+    "serbianCyrillic": "Масеру",
+    "serbianCyrillicTitle": "Масеру",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Масеру",
+    "serbianLatin": "Maseru",
+    "serbianDeclension": {
+      "gen": "Масеру",
+      "dat": "Масеру",
+      "acc": "Масеру",
+      "ins": "Масеру"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (invariable)",
+      "dat": "derived (invariable)",
+      "acc": "derived (invariable)",
+      "ins": "derived (invariable)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": "LZMK country name is Lesoto."
+  },
+  {
+    "country": "Liberia",
+    "unMember": true,
+    "capitalEnglish": "Monrovia",
+    "role": "capital",
+    "wikidata": "Q3748",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Monrovia",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Monrovia",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3165",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Monrovia (engleski)",
+    "croatianDeclension": {
+      "gen": "Monrovije",
+      "loc": "Monroviji",
+      "ins": "Monrovijom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "monrovijski",
+    "croatianDemonym": "Monrovijac, Monrovijka, Monrovijci",
+    "hrWikipediaTitle": "Monrovia",
+    "bosnian": "Monrovia",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Monrovia",
+    "serbianCyrillic": "Монровија",
+    "serbianCyrillicTitle": "Монровија",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Монровија",
+    "serbianLatin": "Monrovija",
+    "serbianDeclension": {
+      "gen": "Монровије",
+      "dat": "Монровији",
+      "acc": "Монровију",
+      "ins": "Монровијом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…„Новог моста“ из центра Монровије. Монровија се налази у о…»",
+      "dat": "sr.wikipedia attested: «…је уставна конвенција у Монровији, на којој је сачињен док…»",
+      "acc": "sr.wikipedia attested: «…почеле су да мигрирају у Монровију у потрази за послом. До…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Monrovia, California (US) is a different city; the Liberian city is named after US President James Monroe"
+    ],
+    "notes": ""
+  },
+  {
+    "country": "Libya",
+    "unMember": true,
+    "capitalEnglish": "Tripoli",
+    "role": "capital",
+    "wikidata": "Q3579",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "طرابلس",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Ṭarābulus al-Ġarb",
+        "language": "Arabic (romanised)",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Tripoli",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=2742",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Ṭarābulus al-Ġarb (arapski)",
+    "croatianDeclension": {
+      "gen": "Tripolija",
+      "loc": "Tripoliju",
+      "ins": "Tripolijem"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "tripolijski",
+    "croatianDemonym": "Tripolitanac, Tripolitanka, Tripolitanci",
+    "hrWikipediaTitle": "Tripoli",
+    "bosnian": "Tripoli",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Tripoli",
+    "serbianCyrillic": "Триполи",
+    "serbianCyrillicTitle": "Триполи",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Триполи",
+    "serbianLatin": "Tripoli",
+    "serbianDeclension": {
+      "gen": "Триполија",
+      "dat": "Триполију",
+      "acc": "Триполи",
+      "ins": "Триполијем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm; same pattern as attested forms of other names in -и)",
+      "dat": "derived (regular paradigm; same pattern as attested forms of other names in -и)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -и)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Tripoli in Lebanon and Tripoli in Greece (Peloponnese) share the same spelling"
+    ],
+    "notes": "LZMK full original name Ṭarābulus al-Ġarb (\"Western Tripoli\") distinguishes it from Tripoli in Lebanon."
+  },
+  {
+    "country": "Madagascar",
+    "unMember": true,
+    "capitalEnglish": "Antananarivo",
+    "role": "capital",
+    "wikidata": "Q3915",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Antananarivo",
+        "language": "Malagasy/French",
+        "script": "Latin"
+      },
+      {
+        "name": "Tananarive",
+        "language": "French (historical)",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Antananarivo",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3066",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Antananarivo, Antananarivo (malgaški, francuski)",
+    "croatianDeclension": {
+      "gen": "Antananariva",
+      "loc": "Antananarivu",
+      "ins": "Antananarivom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "antananarivski",
+    "croatianDemonym": "Antananarivac, Antananarivka, Antananarivci",
+    "hrWikipediaTitle": "Antananarivo",
+    "bosnian": "Antananarivo",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Antananarivo",
+    "serbianCyrillic": "Антананариво",
+    "serbianCyrillicTitle": "Антананариво",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Антананариво",
+    "serbianLatin": "Antananarivo",
+    "serbianDeclension": {
+      "gen": "Антананарива",
+      "dat": "Антананариву",
+      "acc": "Антананариво",
+      "ins": "Антананаривом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…ектората.  Град побратим Антананарива је Јереван у Јерменији.…»",
+      "dat": "derived (regular paradigm with sibilarisation; the non-sibilarised dative Антананариво is also possible for foreign names)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -о)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": "Former French form Tananarive."
+  },
+  {
+    "country": "Malawi",
+    "unMember": true,
+    "capitalEnglish": "Lilongwe",
+    "role": "capital",
+    "wikidata": "Q3876",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Lilongwe",
+        "language": "English/Chichewa",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Lilongwe",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3141",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Lilongwe, Lilongwe (čičeva, engleski)",
+    "croatianDeclension": {
+      "gen": "Lilongwea",
+      "loc": "Lilongweu",
+      "ins": "Lilongweom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "lilongweanski / lilongveanski",
+    "croatianDemonym": "Lilongveanac, Lilongveanka, Lilongveanci",
+    "hrWikipediaTitle": "Lilongwe",
+    "bosnian": "Lilongwe",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Lilongwe",
+    "serbianCyrillic": "Лилонгве",
+    "serbianCyrillicTitle": "Лилонгве",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Лилонгве",
+    "serbianLatin": "Lilongve",
+    "serbianDeclension": {
+      "gen": "Лилонгвеа",
+      "dat": "Лилонгвеу",
+      "acc": "Лилонгве",
+      "ins": "Лилонгвеом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…а малавијских становника Лилонгвеа живе са само неколико до…»",
+      "dat": "derived (regular paradigm; same pattern as attested forms of other names in -е)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -е)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Capital since 1975; previously Zomba."
+  },
+  {
+    "country": "Mali",
+    "unMember": true,
+    "capitalEnglish": "Bamako",
+    "role": "capital",
+    "wikidata": "Q3703",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Bamako",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "ߓߡߊ߬ߞߐ߬",
+        "language": "Bambara",
+        "script": "N'Ko"
+      }
+    ],
+    "croatian": "Bamako",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3074",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Bamako (francuski)",
+    "croatianDeclension": {
+      "gen": "Bamaka",
+      "loc": "Bamaku",
+      "ins": "Bamakom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "bamački",
+    "croatianDemonym": "Bamačanin, Bamačanka, Bamačani",
+    "hrWikipediaTitle": "Bamako",
+    "bosnian": "Bamako",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Bamako",
+    "serbianCyrillic": "Бамако",
+    "serbianCyrillicTitle": "Бамако",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Бамако",
+    "serbianLatin": "Bamako",
+    "serbianDeclension": {
+      "gen": "Бамака",
+      "dat": "Бамаку",
+      "acc": "Бамако",
+      "ins": "Бамаком"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm; same pattern as attested forms of other names in -о)",
+      "dat": "sr.wikipedia attested: «…обука за наставнике су у Бамаку, који такође има и некол…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -о)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": ""
+  },
+  {
+    "country": "Mauritania",
+    "unMember": true,
+    "capitalEnglish": "Nouakchott",
+    "role": "capital",
+    "wikidata": "Q3688",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "نواكشوط",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Nouakchott",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Nouakchott",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3179",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Nawākšūṭ (arapski)",
+    "croatianDeclension": {
+      "gen": "Nouakchotta",
+      "loc": "Nouakchottu",
+      "ins": "Nouakchottom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "nouakchottski / nuakšotski",
+    "croatianDemonym": "Nuakšoćanin, Nuakšoćanka, Nuakšoćani",
+    "hrWikipediaTitle": "Nouakchott",
+    "bosnian": "Nouakchott",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Nouakchott",
+    "serbianCyrillic": "Нуакшот",
+    "serbianCyrillicTitle": "Нуакшот",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Нуакшот",
+    "serbianLatin": "Nuakšot",
+    "serbianDeclension": {
+      "gen": "Нуакшота",
+      "dat": "Нуакшоту",
+      "acc": "Нуакшот",
+      "ins": "Нуакшотом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…рад, а подручје данашњег Нуакшота изабрали су Моктар Улд Д…»",
+      "dat": "sr.wikipedia attested: «…е Лумумбе. Температура у Нуакшоту варира између 13°C и 33°…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": ""
+  },
+  {
+    "country": "Mauritius",
+    "unMember": true,
+    "capitalEnglish": "Port Louis",
+    "role": "capital",
+    "wikidata": "Q3929",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Port Louis",
+        "language": "English",
+        "script": "Latin"
+      },
+      {
+        "name": "Port-Louis",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Port Louis",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3191",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Port Louis (engleski)",
+    "croatianDeclension": {
+      "gen": "Port Louisa",
+      "loc": "Port Louisu",
+      "ins": "Port Louisom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "portlouiški / portluiški",
+    "croatianDemonym": "Portluišanin, Portluišanka, Portluišani",
+    "hrWikipediaTitle": "Port Louis",
+    "bosnian": "Port Louis",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Port_Louis",
+    "serbianCyrillic": "Порт Луј",
+    "serbianCyrillicTitle": "Порт Луј",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Порт_Луј",
+    "serbianLatin": "Port Luj",
+    "serbianDeclension": {
+      "gen": "Порт Луја",
+      "dat": "Порт Лују",
+      "acc": "Порт Луј",
+      "ins": "Порт Лујем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…м управља Градско вијеће Порт Луја (City Council of Port Lo…»",
+      "dat": "sr.wikipedia attested: «…олуције, 1790. године, у Порт Лују је основана прва општина…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Port-Louis is also a commune in Morbihan, France, a commune in Guadeloupe, and a settlement on East Falkland (Falkland Islands)"
+    ],
+    "notes": "sr.wikipedia is Порт Луј (silent final s as in French), whereas hr/bs keep Port Louis."
+  },
+  {
+    "country": "Morocco",
+    "unMember": true,
+    "capitalEnglish": "Rabat",
+    "role": "capital",
+    "wikidata": "Q3551",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "الرباط",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Rabat",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Rabat",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=2190",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Ar-Ribāṭ (arapski)",
+    "croatianDeclension": {
+      "gen": "Rabata",
+      "loc": "Rabatu",
+      "ins": "Rabatom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "rabatski",
+    "croatianDemonym": "Rabaćanin, Rabaćanka, Rabaćani",
+    "hrWikipediaTitle": "Rabat",
+    "bosnian": "Rabat",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Rabat",
+    "serbianCyrillic": "Рабат",
+    "serbianCyrillicTitle": "Рабат",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Рабат",
+    "serbianLatin": "Rabat",
+    "serbianDeclension": {
+      "gen": "Рабата",
+      "dat": "Рабату",
+      "acc": "Рабат",
+      "ins": "Рабатом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…а града Марока, а медина Рабата је наведена као локација…»",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "rabat is a common noun meaning \"discount/rebate\" in Croatian, Bosnian and Serbian; Rabat is also a town on Malta and the old name of Victoria on Gozo (Malta)"
+    ],
+    "notes": "Sentence-initial capital Rabat is ambiguous with the common noun."
+  },
+  {
+    "country": "Morocco",
+    "unMember": true,
+    "capitalEnglish": "Casablanca",
+    "role": "largest city of Morocco (not the capital)",
+    "wikidata": "Q7903",
+    "rowType": "major-city",
+    "native": [
+      {
+        "name": "الدار البيضاء",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Casablanca",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Casablanca",
+    "croatianAlternates": [],
+    "croatianSource": "https://hr.wikipedia.org/wiki/Casablanca",
+    "croatianSourceType": "hr.wikipedia (no LZMK entry found)",
+    "croatianDeclension": {
+      "gen": "Casablance",
+      "loc": "Casablanci",
+      "ins": "Casablancom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "derived (regular paradigm, c before -e/-i)",
+      "loc": "derived (regular paradigm, c before -e/-i)",
+      "ins": "derived (regular paradigm)"
+    },
+    "hrWikipediaTitle": "Casablanca",
+    "bosnian": "Casablanca",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Casablanca",
+    "serbianCyrillic": "Казабланка",
+    "serbianCyrillicTitle": "Казабланка",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Казабланка",
+    "serbianLatin": "Kazablanka",
+    "serbianDeclension": {
+      "gen": "Казабланке",
+      "dat": "Казабланци",
+      "acc": "Казабланку",
+      "ins": "Казабланком"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…а је на простору данашње Казабланке постојало насеље Анфа ко…»",
+      "dat": "sr.wikipedia attested: «…не индустријске погоне у Казабланци. Недавне индустријске ст…»",
+      "acc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Casablanca is a 1942 film and a city in Chile; Spanish \"casa blanca\" means \"white house\""
+    ],
+    "notes": "The capital of Morocco is Rabat. sr.wikipedia transcribes (Казабланка); hr/bs.wikipedia keep Casablanca."
+  },
+  {
+    "country": "Mozambique",
+    "unMember": true,
+    "capitalEnglish": "Maputo",
+    "role": "capital",
+    "wikidata": "Q3889",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Maputo",
+        "language": "Portuguese",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Maputo",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3158",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Maputo (portugalski)",
+    "croatianDeclension": {
+      "gen": "Maputa",
+      "loc": "Maputu",
+      "ins": "Maputom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "maputski",
+    "croatianDemonym": "Mapućanin, Mapućanka, Mapućani",
+    "hrWikipediaTitle": "Maputo",
+    "bosnian": "Maputo",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Maputo",
+    "serbianCyrillic": "Мапуто",
+    "serbianCyrillicTitle": "Мапуто",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Мапуто",
+    "serbianLatin": "Maputo",
+    "serbianDeclension": {
+      "gen": "Мапута",
+      "dat": "Мапуту",
+      "acc": "Мапуто",
+      "ins": "Мапутом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…м индустријом. Економија Мапута усредсређена је на његов…»",
+      "dat": "derived (regular paradigm with sibilarisation; the non-sibilarised dative Мапуто is also possible for foreign names)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -о)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Maputo is also the name of Maputo Province"
+    ],
+    "notes": "Former colonial name Lourenço Marques."
+  },
+  {
+    "country": "Namibia",
+    "unMember": true,
+    "capitalEnglish": "Windhoek",
+    "role": "capital",
+    "wikidata": "Q3935",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Windhoek",
+        "language": "English/Afrikaans",
+        "script": "Latin"
+      },
+      {
+        "name": "Windhuk",
+        "language": "German",
+        "script": "Latin"
+      },
+      {
+        "name": "Otjomuise",
+        "language": "Herero",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Windhoek",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3247",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Windhoek (engleski)",
+    "croatianDeclension": {
+      "gen": "Windhoeka",
+      "loc": "Windhoeku",
+      "ins": "Windhoekom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "windhoečki / vindhučki",
+    "croatianDemonym": "Vindhučanin, Vindhučanka, Vindhučani",
+    "hrWikipediaTitle": "Windhoek",
+    "bosnian": "Windhoek",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Windhoek",
+    "serbianCyrillic": "Виндхук",
+    "serbianCyrillicTitle": "Виндхук",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Виндхук",
+    "serbianLatin": "Vindhuk",
+    "serbianDeclension": {
+      "gen": "Виндхука",
+      "dat": "Виндхуку",
+      "acc": "Виндхук",
+      "ins": "Виндхуком"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Historical German spelling Windhuk; sr.wikipedia Виндхук."
+  },
+  {
+    "country": "Niger",
+    "unMember": true,
+    "capitalEnglish": "Niamey",
+    "role": "capital",
+    "wikidata": "Q3674",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Niamey",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "Ɲamay",
+        "language": "Zarma",
+        "script": "Latin"
+      },
+      {
+        "name": "Yamai",
+        "language": "Hausa",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Niamey",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3176",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Niamey (francuski)",
+    "croatianDeclension": {
+      "gen": "Niameya",
+      "loc": "Niameyu",
+      "ins": "Niameyom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "niameyski / nijamejski",
+    "croatianDemonym": "Nijamejac, Nijamejka, Nijamejci",
+    "hrWikipediaTitle": "Niamey",
+    "bosnian": "Niamey",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Niamey",
+    "serbianCyrillic": "Нијамеј",
+    "serbianCyrillicTitle": "Нијамеј",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Нијамеј",
+    "serbianLatin": "Nijamej",
+    "serbianDeclension": {
+      "gen": "Нијамеја",
+      "dat": "Нијамеју",
+      "acc": "Нијамеј",
+      "ins": "Нијамејем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…оје дели река Нигер. Код Нијамеја, река, која тече скоро п…»",
+      "dat": "sr.wikipedia attested: «…очварних острва почиње у Нијамеју и простире се јужно у ре…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "LZMK also lists the adapted adjective nijamejski; Serbian transcription Нијамеј."
+  },
+  {
+    "country": "Nigeria",
+    "unMember": true,
+    "capitalEnglish": "Abuja",
+    "role": "capital",
+    "wikidata": "Q3787",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Abuja",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Abuja",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3058",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Abuja (engleski)",
+    "croatianDeclension": {
+      "gen": "Abuje",
+      "loc": "Abuji",
+      "ins": "Abujom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "abujanski / abudžanski",
+    "croatianDemonym": "Abudžanin, Abudžanka, Abudžani",
+    "hrWikipediaTitle": "Abuja",
+    "bosnian": "Abuja",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Abuja",
+    "serbianCyrillic": "Абуџа",
+    "serbianCyrillicTitle": "Абуџа",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Абуџа",
+    "serbianLatin": "Abudža",
+    "serbianDeclension": {
+      "gen": "Абуџе",
+      "dat": "Абуџи",
+      "acc": "Абуџу",
+      "ins": "Абуџом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…рикт Маитама. Географију Абуџе дефинише Асо Рок, моноли…»",
+      "dat": "sr.wikipedia attested: «…као што је Лагос. Кише у Абуџи одражавају положај терит…»",
+      "acc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Capital since 1991, replacing Lagos."
+  },
+  {
+    "country": "Nigeria",
+    "unMember": true,
+    "capitalEnglish": "Lagos",
+    "role": "former capital until 1991; largest city of Nigeria",
+    "wikidata": "Q8673",
+    "rowType": "former-capital/major-city",
+    "native": [
+      {
+        "name": "Lagos",
+        "language": "English",
+        "script": "Latin"
+      },
+      {
+        "name": "Èkó",
+        "language": "Yoruba",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Lagos",
+    "croatianAlternates": [],
+    "croatianSource": "https://hr.wikipedia.org/wiki/Lagos",
+    "croatianSourceType": "hr.wikipedia (no LZMK entry found)",
+    "croatianDeclension": {
+      "gen": "Lagosa",
+      "loc": "Lagosu",
+      "ins": "Lagosom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "hr.wikipedia attested",
+      "loc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "hrWikipediaTitle": "Lagos",
+    "bosnian": "Lagos",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Lagos",
+    "serbianCyrillic": "Лагос",
+    "serbianCyrillicTitle": "Лагос",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Лагос",
+    "serbianLatin": "Lagos",
+    "serbianDeclension": {
+      "gen": "Лагоса",
+      "dat": "Лагосу",
+      "acc": "Лагос",
+      "ins": "Лагосом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…довело до класификације Лагоса у две главне класе - Ост…»",
+      "dat": "sr.wikipedia attested: «…Архитектонски стилови у Лагосу су различити и крећу се…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "sr.wikipedia attested: «…назива „метрополитанским Лагосом”, и званично је познат к…»"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Lagos is also a city in the Algarve, Portugal; \"lagos\" is the Spanish/Portuguese plural of \"lake\"; Lagos de Moreno in Jalisco, Mexico"
+    ],
+    "notes": "Not a capital since 1991. Croatian and Serbian share the spelling."
+  },
+  {
+    "country": "Rwanda",
+    "unMember": true,
+    "capitalEnglish": "Kigali",
+    "role": "capital",
+    "wikidata": "Q3859",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Kigali",
+        "language": "Kinyarwanda/French/English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Kigali",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3133",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Kigali, Kigali, Kigali (ruandski (kinjaruanda), francuski, engleski)",
+    "croatianDeclension": {
+      "gen": "Kigalija",
+      "loc": "Kigaliju",
+      "ins": "Kigalijem"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "kigalijski",
+    "croatianDemonym": "Kigalijac, Kigalijka, Kigalijci",
+    "hrWikipediaTitle": "Kigali",
+    "bosnian": "Kigali",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Kigali",
+    "serbianCyrillic": "Кигали",
+    "serbianCyrillicTitle": "Кигали",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Кигали",
+    "serbianLatin": "Kigali",
+    "serbianDeclension": {
+      "gen": "Кигалија",
+      "dat": "Кигалију",
+      "acc": "Кигали",
+      "ins": "Кигалијем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…његов авион оборен близу Кигалија. Након његове смрти усле…»",
+      "dat": "derived (regular paradigm; same pattern as attested forms of other names in -и)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -и)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": ""
+  },
+  {
+    "country": "São Tomé and Príncipe",
+    "unMember": true,
+    "capitalEnglish": "São Tomé",
+    "role": "capital",
+    "wikidata": "Q3932",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "São Tomé",
+        "language": "Portuguese",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "São Tomé",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3212",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "São Tomé (portugalski)",
+    "croatianDeclension": {
+      "gen": "São Toméa",
+      "loc": "São Toméu",
+      "ins": "São Toméom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "hrWikipediaTitle": "São Tomé",
+    "bosnian": "São Tomé",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/São_Tomé",
+    "serbianCyrillic": "Сао Томе",
+    "serbianCyrillicTitle": "Сао Томе",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Сао_Томе",
+    "serbianLatin": "Sao Tome",
+    "serbianDeclension": {
+      "gen": "Сао Томеа",
+      "dat": "Сао Томеу",
+      "acc": "Сао Томе",
+      "ins": "Сао Томеом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…нсипе, а од независности Сао Томеа и Принсипа 1975. године,…»",
+      "dat": "derived (regular paradigm; same pattern as attested forms of other names in -е)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -е)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "São Tomé is also the name of the island São Tomé; the country is Sveti Toma i Princ in Croatian"
+    ],
+    "notes": "LZMK keeps the Portuguese spelling; Serbian is Сао Томе."
+  },
+  {
+    "country": "Senegal",
+    "unMember": true,
+    "capitalEnglish": "Dakar",
+    "role": "capital",
+    "wikidata": "Q3718",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Dakar",
+        "language": "French",
+        "script": "Latin"
+      },
+      {
+        "name": "Ndakaaru",
+        "language": "Wolof",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Dakar",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3107",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Dakar (francuski)",
+    "croatianDeclension": {
+      "gen": "Dakra",
+      "loc": "Dakru",
+      "ins": "Dakrom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "dakarski",
+    "croatianDemonym": "Dakaranin, Dakaranka, Dakarani",
+    "hrWikipediaTitle": "Dakar",
+    "bosnian": "Dakar",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Dakar",
+    "serbianCyrillic": "Дакар",
+    "serbianCyrillicTitle": "Дакар",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Дакар",
+    "serbianLatin": "Dakar",
+    "serbianDeclension": {
+      "gen": "Дакара",
+      "dat": "Дакару",
+      "acc": "Дакар",
+      "ins": "Дакаром"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Dakar is also the Dakar Rally (Rally Dakar), now held in Saudi Arabia"
+    ],
+    "notes": "LZMK genitive Dakra drops the fleeting a; the regular Serbian paradigm (Дакара) keeps it, so hr and sr declined forms differ even though the nominative is identical."
+  },
+  {
+    "country": "Seychelles",
+    "unMember": true,
+    "capitalEnglish": "Victoria",
+    "role": "capital",
+    "wikidata": "Q3940",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Victoria",
+        "language": "English/French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Victoria",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3242",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Victoria, Victoria, Victoria (sejšelski kreolski, engleski, francuski)",
+    "croatianDeclension": {
+      "gen": "Victorije",
+      "loc": "Victoriji",
+      "ins": "Victorijom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "victorijski / viktorijski",
+    "croatianDemonym": "Viktorijac, Viktorijka, Viktorijci",
+    "hrWikipediaTitle": "Victoria (Sejšeli)",
+    "bosnian": "Victoria",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Victoria_(Sejšeli)",
+    "serbianCyrillic": "Викторија",
+    "serbianCyrillicTitle": "Викторија (Сејшели)",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Викторија_(Сејшели)",
+    "serbianLatin": "Viktorija",
+    "serbianDeclension": {
+      "gen": "Викторије",
+      "dat": "Викторији",
+      "acc": "Викторију",
+      "ins": "Викторијом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…Главни извозни производи Викторије су ванилија, кокос, коко…»",
+      "dat": "sr.wikipedia attested: «…испод 60 mm or 2,4 in у Викторији, град нема прави месец с…»",
+      "acc": "sr.wikipedia attested: «…Британци преименовали у Викторију, по краљици Викторији.…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Victoria is a very common toponym and name: Victoria (British Columbia, Canada), Victoria (Australian state), Victoria (Hong Kong, colonial name), Victoria (Gozo, Malta), Victoria (Cameroon, today Limbe)",
+      "Related LZMK entries: Viktorijino jezero, Viktorijini slapovi, Viktorijin Nil (adapted spelling Viktorija); also the given name Victoria/Viktorija and Queen Victoria"
+    ],
+    "notes": "The Croatian city form (LZMK) keeps the English spelling Victoria; Wikipedia titles carry the disambiguator \"(Sejšeli)\" / \"(Сејшели)\"."
+  },
+  {
+    "country": "Sierra Leone",
+    "unMember": true,
+    "capitalEnglish": "Freetown",
+    "role": "capital",
+    "wikidata": "Q3780",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Freetown",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Freetown",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3116",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Freetown (engleski)",
+    "croatianDeclension": {
+      "gen": "Freetowna",
+      "loc": "Freetownu",
+      "ins": "Freetownom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "freetownski / fritaunski",
+    "croatianDemonym": "Fritaunac, Fritaunka, Fritaunci",
+    "hrWikipediaTitle": "Freetown",
+    "bosnian": "Freetown",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Freetown",
+    "serbianCyrillic": "Фритаун",
+    "serbianCyrillicTitle": "Фритаун",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Фритаун",
+    "serbianLatin": "Fritaun",
+    "serbianDeclension": {
+      "gen": "Фритауна",
+      "dat": "Фритауну",
+      "acc": "Фритаун",
+      "ins": "Фритауном"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…то се за годину оснивања Фритауна узима 1792, када је стиг…»",
+      "dat": "sr.wikipedia attested: «…ијера Леонеу, нарочито у Фритауну. Према предању, досељени…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Freetown, Massachusetts (US) shares the spelling"
+    ],
+    "notes": ""
+  },
+  {
+    "country": "Somalia",
+    "unMember": true,
+    "capitalEnglish": "Mogadishu",
+    "role": "capital",
+    "wikidata": "Q2449",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Muqdisho",
+        "language": "Somali",
+        "script": "Latin"
+      },
+      {
+        "name": "مقديشو",
+        "language": "Arabic",
+        "script": "Arabic"
+      }
+    ],
+    "croatian": "Mogadiš",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=1808",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Muqdisho (Muqdišo), Maqadīšū (somalski, arapski)",
+    "croatianDeclension": {
+      "gen": "Mogadiša",
+      "loc": "Mogadišu",
+      "ins": "Mogadišem"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "mogadiški",
+    "croatianDemonym": "Mogadišanin, Mogadišanka, Mogadišani",
+    "hrWikipediaTitle": "Mogadiš",
+    "bosnian": "Mogadiš",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Mogadiš",
+    "serbianCyrillic": "Могадиш",
+    "serbianCyrillicTitle": "Могадиш",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Могадиш",
+    "serbianLatin": "Mogadiš",
+    "serbianDeclension": {
+      "gen": "Могадиша",
+      "dat": "Могадишу",
+      "acc": "Могадиш",
+      "ins": "Могадишем"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…диш на Гугл мапама Слике Могадиша сликане између 1993. и 1…»",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": "Croatian, Bosnian and Serbian sources all use Mogadiš; English Mogadishu and Italian Mogadiscio differ."
+  },
+  {
+    "country": "South Africa",
+    "unMember": true,
+    "capitalEnglish": "Pretoria",
+    "role": "executive capital of South Africa",
+    "wikidata": "Q3926",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Pretoria",
+        "language": "English/Afrikaans",
+        "script": "Latin"
+      },
+      {
+        "name": "IPitoli",
+        "language": "Zulu",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Pretoria",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3199",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Pretoria, Pretoria (afrikaans, engleski)",
+    "croatianDeclension": {
+      "gen": "Pretorije",
+      "loc": "Pretoriji",
+      "ins": "Pretorijom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "pretorijski",
+    "croatianDemonym": "Pretorijac, Pretorijka, Pretorijci",
+    "hrWikipediaTitle": "Pretoria",
+    "bosnian": "Pretoria",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Pretoria",
+    "serbianCyrillic": "Преторија",
+    "serbianCyrillicTitle": "Преторија",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Преторија",
+    "serbianLatin": "Pretorija",
+    "serbianDeclension": {
+      "gen": "Преторије",
+      "dat": "Преторији",
+      "acc": "Преторију",
+      "ins": "Преторијом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…. године урбано подручје Преторије има 2,125 милиона станов…»",
+      "dat": "sr.wikipedia attested: «…, белци постају мањина у Преторији, иако град још увијек им…»",
+      "acc": "sr.wikipedia attested: «…еториа братске љубави”). Преторију у Јужној Африци зову Гра…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Administered by the City of Tshwane metropolitan municipality; named after Andries Pretorius."
+  },
+  {
+    "country": "South Africa",
+    "unMember": true,
+    "capitalEnglish": "Cape Town",
+    "role": "legislative capital of South Africa",
+    "wikidata": "Q5465",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Cape Town",
+        "language": "English",
+        "script": "Latin"
+      },
+      {
+        "name": "Kaapstad",
+        "language": "Afrikaans",
+        "script": "Latin"
+      },
+      {
+        "name": "iKapa",
+        "language": "Xhosa",
+        "script": "Latin"
+      },
+      {
+        "name": "Motse Kapa",
+        "language": "Sesotho",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Cape Town",
+    "croatianAlternates": [
+      "Kap",
+      "Kaapstad (hr.wikipedia title)"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3100",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Kaapstad, Cape Town (afrikaans, engleski)",
+    "croatianDeclension": {
+      "gen": "Cape Towna",
+      "loc": "Cape Townu",
+      "ins": "Cape Townom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "capetownski / kejptaunski",
+    "croatianDemonym": "Kejptaunac, Kejptaunka, Kejptaunci",
+    "hrWikipediaTitle": "Kaapstad",
+    "bosnian": "Cape Town",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Cape_Town",
+    "serbianCyrillic": "Кејптаун",
+    "serbianCyrillicTitle": "Кејптаун",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Кејптаун",
+    "serbianLatin": "Kejptaun",
+    "serbianDeclension": {
+      "gen": "Кејптауна",
+      "dat": "Кејптауну",
+      "acc": "Кејптаун",
+      "ins": "Кејптауном"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…име је природно окружење Кејптауна промењено заувек. Неке о…»",
+      "dat": "sr.wikipedia attested: «…натијим примерима овог у Кејптауну био је Дистрикт шест. На…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Kap is a shorter LZMK entry for the same city"
+    ],
+    "notes": "South Africa has three capitals: Pretoria (executive), Cape Town (legislative), Bloemfontein (judicial). LZMK lists Cape Town (capital subtype) and Kap; hr.wikipedia title is Kaapstad."
+  },
+  {
+    "country": "South Africa",
+    "unMember": true,
+    "capitalEnglish": "Bloemfontein",
+    "role": "judicial capital of South Africa",
+    "wikidata": "Q37701",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Bloemfontein",
+        "language": "English/Afrikaans",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Bloemfontein",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3087",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Bloemfontein, Bloemfontein (afrikaans, engleski)",
+    "croatianDeclension": {
+      "gen": "Bloemfonteina",
+      "loc": "Bloemfonteinu",
+      "ins": "Bloemfonteinom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "bloemfonteinski / blumfontejnski",
+    "croatianDemonym": "Blumfontejnac, Blumfontejnka, Blumfontejnci",
+    "hrWikipediaTitle": "Bloemfontein",
+    "bosnian": "Bloemfontein",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Bloemfontein",
+    "serbianCyrillic": "Блумфонтејн",
+    "serbianCyrillicTitle": "Блумфонтејн",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Блумфонтејн",
+    "serbianLatin": "Blumfontejn",
+    "serbianDeclension": {
+      "gen": "Блумфонтејна",
+      "dat": "Блумфонтејну",
+      "acc": "Блумфонтејн",
+      "ins": "Блумфонтејном"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "The metropolitan municipality is Mangaung."
+  },
+  {
+    "country": "South Africa",
+    "unMember": true,
+    "capitalEnglish": "Johannesburg",
+    "role": "largest city of South Africa (not a national capital)",
+    "wikidata": "Q34647",
+    "rowType": "major-city",
+    "native": [
+      {
+        "name": "Johannesburg",
+        "language": "English/Afrikaans",
+        "script": "Latin"
+      },
+      {
+        "name": "eGoli",
+        "language": "Zulu/Xhosa",
+        "script": "Latin"
+      },
+      {
+        "name": "Joni",
+        "language": "Tsonga",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Johannesburg",
+    "croatianAlternates": [],
+    "croatianSource": "https://hr.wikipedia.org/wiki/Johannesburg",
+    "croatianSourceType": "hr.wikipedia (no LZMK entry found)",
+    "croatianDeclension": {
+      "gen": "Johannesburga",
+      "loc": "Johannesburgu",
+      "ins": "Johannesburgom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "hr.wikipedia attested",
+      "loc": "hr.wikipedia attested",
+      "ins": "derived (regular paradigm)"
+    },
+    "hrWikipediaTitle": "Johannesburg",
+    "bosnian": "Johannesburg",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Johannesburg",
+    "serbianCyrillic": "Јоханезбург",
+    "serbianCyrillicTitle": "Јоханезбург",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Јоханезбург",
+    "serbianLatin": "Johanezburg",
+    "serbianDeclension": {
+      "gen": "Јоханезбурга",
+      "dat": "Јоханезбургу",
+      "acc": "Јоханезбург",
+      "ins": "Јоханезбургом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…музеј културе и историје Јоханезбурга, где можете упознати ист…»",
+      "dat": "sr.wikipedia attested: «…људи српске емиграције у Јоханезбургу. Како из оправданих разл…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Johannesburg is also a small community in California, US"
+    ],
+    "notes": "hr/bs.wikipedia keep the Afrikaans spelling Johannesburg; sr.wikipedia transcribes phonetically (Јоханезбург)."
+  },
+  {
+    "country": "South Sudan",
+    "unMember": true,
+    "capitalEnglish": "Juba",
+    "role": "capital",
+    "wikidata": "Q1947",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Juba",
+        "language": "English",
+        "script": "Latin"
+      },
+      {
+        "name": "جوبا",
+        "language": "Arabic",
+        "script": "Arabic"
+      }
+    ],
+    "croatian": "Džuba",
+    "croatianAlternates": [
+      "Juba (hr.wikipedia title)"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=660",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Juba (engleski)",
+    "croatianDeclension": {
+      "gen": "Džube",
+      "loc": "Džubi",
+      "ins": "Džubom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "džupski",
+    "croatianDemonym": "Džubljanin, Džubljanka, Džubljani",
+    "hrWikipediaTitle": "Juba (grad)",
+    "bosnian": "Juba",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Juba",
+    "serbianCyrillic": "Џуба",
+    "serbianCyrillicTitle": "Џуба",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Џуба",
+    "serbianLatin": "Džuba",
+    "serbianDeclension": {
+      "gen": "Џубе",
+      "dat": "Џуби",
+      "acc": "Џубу",
+      "ins": "Џубом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…m.   === Клима === Клима Џубе је субекваторијална са г…»",
+      "dat": "sr.wikipedia attested: «…во == Банкарски сектор у Џуби је веома развијен, па се…»",
+      "acc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Juba/Jubba is also a river in Somalia; Juba is the name of two Numidian kings"
+    ],
+    "notes": "LZMK prefers the adapted form Džuba; hr.wikipedia is \"Juba (grad)\", bs.wikipedia Juba, sr.wikipedia Џуба."
+  },
+  {
+    "country": "Sudan",
+    "unMember": true,
+    "capitalEnglish": "Khartoum",
+    "role": "capital",
+    "wikidata": "Q1963",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "الخرطوم",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Khartoum",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Kartum",
+    "croatianAlternates": [
+      "Khartoum (hr.wikipedia title)"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=1354",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Al-Ḫarṭūm (arapski)",
+    "croatianDeclension": {
+      "gen": "Kartuma",
+      "loc": "Kartumu",
+      "ins": "Kartumom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "kartumski",
+    "croatianDemonym": "Kartumljanin, Kartumljanka, Kartumljani",
+    "hrWikipediaTitle": "Khartoum",
+    "bosnian": "Kartum",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Kartum",
+    "serbianCyrillic": "Картум",
+    "serbianCyrillicTitle": "Картум",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Картум",
+    "serbianLatin": "Kartum",
+    "serbianDeclension": {
+      "gen": "Картума",
+      "dat": "Картуму",
+      "acc": "Картум",
+      "ins": "Картумом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…Махдију почеле су опсаду Картума 13. марта 1884. и до јан…»",
+      "dat": "sr.wikipedia attested: «…=== Клима === Клима у Картуму је врела сушна клима, гд…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "sr.wikipedia attested: «…Плавог Нила повезаног с Картумом, који има статус посебно…»"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Khartoum is also the name of Khartoum State"
+    ],
+    "notes": "hr.wikipedia title Khartoum (English spelling) differs from the LZMK form Kartum; bs.wikipedia is Kartum. Sudan's government has been temporarily seated in Port Sudan since 2023."
+  },
+  {
+    "country": "Tanzania",
+    "unMember": true,
+    "capitalEnglish": "Dodoma",
+    "role": "official capital",
+    "wikidata": "Q3866",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Dodoma",
+        "language": "Swahili/English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Dodoma",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3112",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Dodoma, Dodoma (svahilski (svahili), engleski)",
+    "croatianDeclension": {
+      "gen": "Dodome",
+      "loc": "Dodomi",
+      "ins": "Dodomom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "dodomski",
+    "croatianDemonym": "Dodomac, Dodomka, Dodomci",
+    "hrWikipediaTitle": "Dodoma",
+    "bosnian": "Dodoma",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Dodoma",
+    "serbianCyrillic": "Додома",
+    "serbianCyrillicTitle": "Додома",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Додома",
+    "serbianLatin": "Dodoma",
+    "serbianDeclension": {
+      "gen": "Додоме",
+      "dat": "Додоми",
+      "acc": "Додому",
+      "ins": "Додомом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm)",
+      "acc": "sr.wikipedia attested: «…анзаније се преместила у Додому тек 1996, а многи уреди…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": "Dodoma is the official capital; Dar es Salaam remains the commercial capital."
+  },
+  {
+    "country": "Tanzania",
+    "unMember": true,
+    "capitalEnglish": "Dar es Salaam",
+    "role": "former capital until 1996; largest city and commercial capital",
+    "wikidata": "Q1960",
+    "rowType": "former-capital/major-city",
+    "native": [
+      {
+        "name": "Dar es Salaam",
+        "language": "Swahili/English",
+        "script": "Latin"
+      },
+      {
+        "name": "دار السلام",
+        "language": "Arabic",
+        "script": "Arabic"
+      }
+    ],
+    "croatian": "Dar es Salaam",
+    "croatianAlternates": [
+      "Dar-es-Salaam (hr.wikipedia title)"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3109",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Dar es Salaam, Dar es Salaam (svahilski (svahili), engleski)",
+    "croatianDeclension": {
+      "gen": "Dar es Salaama",
+      "loc": "Dar es Salaamu",
+      "ins": "Dar es Salaamom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "daressalaamski / daresalamski",
+    "croatianDemonym": "Daresalamac, Daresalamka, Daresalamci",
+    "hrWikipediaTitle": "Dar-es-Salaam",
+    "bosnian": "Dar es Salaam",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Dar_es_Salaam",
+    "serbianCyrillic": "Дар ес Салам",
+    "serbianCyrillicTitle": "Дар ес Салам",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Дар_ес_Салам",
+    "serbianLatin": "Dar es Salam",
+    "serbianDeclension": {
+      "gen": "Дар ес Салама",
+      "dat": "Дар ес Саламу",
+      "acc": "Дар ес Салам",
+      "ins": "Дар ес Саламом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "sr.wikipedia attested: «…мбасаду се десио 1998. у Дар ес Саламу и Најробију. Крајем 2004…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [
+      "Dar es Salaam is also the name of Dar es Salaam Region"
+    ],
+    "notes": "hr.wikipedia hyphenates (Dar-es-Salaam); LZMK, bs/en use Dar es Salaam."
+  },
+  {
+    "country": "Togo",
+    "unMember": true,
+    "capitalEnglish": "Lomé",
+    "role": "capital",
+    "wikidata": "Q3792",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Lomé",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Lomé",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3144",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Lomé (francuski)",
+    "croatianDeclension": {
+      "gen": "Loméa",
+      "loc": "Loméu",
+      "ins": "Loméom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "lomeanski",
+    "croatianDemonym": "Lomeanac, Lomeanka, Lomeanci",
+    "hrWikipediaTitle": "Lomé",
+    "bosnian": "Lomé",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Lomé",
+    "serbianCyrillic": "Ломе",
+    "serbianCyrillicTitle": "Ломе",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Ломе",
+    "serbianLatin": "Lome",
+    "serbianDeclension": {
+      "gen": "Ломеа",
+      "dat": "Ломеу",
+      "acc": "Ломе",
+      "ins": "Ломеом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…развој је ојачао положај Ломеа као трговачког и транзит…»",
+      "dat": "sr.wikipedia attested: «…аћајно средиште земље. У Ломеу се налазе најзначајнија…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -е)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "The acute is dropped in Serbian Ломе, so Croatian Lomé and ASCII Lome both differ from Serbian Latin Lome only by the diacritic."
+  },
+  {
+    "country": "Tunisia",
+    "unMember": true,
+    "capitalEnglish": "Tunis",
+    "role": "capital",
+    "wikidata": "Q3572",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "تونس",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "Tunis",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Tunis",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=2752",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Tūnis (arapski)",
+    "croatianDeclension": {
+      "gen": "Tunisa",
+      "loc": "Tunisu",
+      "ins": "Tunisom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "tuniški",
+    "croatianDemonym": "Tunišanin, Tunišanka, Tunišani",
+    "hrWikipediaTitle": "Tunis (grad)",
+    "bosnian": "Tunis",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Tunis_(grad)",
+    "serbianCyrillic": "Тунис",
+    "serbianCyrillicTitle": "Тунис (град)",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Тунис_(град)",
+    "serbianLatin": "Tunis",
+    "serbianDeclension": {
+      "gen": "Туниса",
+      "dat": "Тунису",
+      "acc": "Тунис",
+      "ins": "Тунисом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…и у њему до независности Туниса 1956. Током Другог светс…»",
+      "dat": "sr.wikipedia attested: «…чишћења доступног граду Тунису, стопа прикључења станов…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Tunis is also the Croatian name of the country (LZMK has separate entries for the state and the city); Croatian does not use Tunisija for the country"
+    ],
+    "notes": "Wikipedia titles carry a disambiguator: \"Tunis (grad)\", \"Тунис (град)\"."
+  },
+  {
+    "country": "Uganda",
+    "unMember": true,
+    "capitalEnglish": "Kampala",
+    "role": "capital",
+    "wikidata": "Q3894",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Kampala",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Kampala",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3132",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Kampala, Kampala (engleski, svahilski (svahili))",
+    "croatianDeclension": {
+      "gen": "Kampale",
+      "loc": "Kampali",
+      "ins": "Kampalom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "kampalski",
+    "croatianDemonym": "Kampalac, Kampalka, Kampalci",
+    "hrWikipediaTitle": "Kampala",
+    "bosnian": "Kampala",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Kampala",
+    "serbianCyrillic": "Кампала",
+    "serbianCyrillicTitle": "Кампала",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Кампала",
+    "serbianLatin": "Kampala",
+    "serbianDeclension": {
+      "gen": "Кампале",
+      "dat": "Кампали",
+      "acc": "Кампалу",
+      "ins": "Кампалом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…у, што указује на значај Кампале за Угандску привреду. Ка…»",
+      "dat": "sr.wikipedia attested: «…ект климатских прилика у Кампали су две кишне сезоне. Дуж…»",
+      "acc": "sr.wikipedia attested: «…Њујорку) редовно рангира Кампалу као најбољи град источне…»",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": ""
+  },
+  {
+    "country": "Zambia",
+    "unMember": true,
+    "capitalEnglish": "Lusaka",
+    "role": "capital",
+    "wikidata": "Q3881",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Lusaka",
+        "language": "English",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Lusaka",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3147",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Lusaka (engleski)",
+    "croatianDeclension": {
+      "gen": "Lusake",
+      "loc": "Lusaki",
+      "ins": "Lusakom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "lusački",
+    "croatianDemonym": "Lusačanin, Lusačanka, Lusačani",
+    "hrWikipediaTitle": "Lusaka",
+    "bosnian": "Lusaka",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Lusaka",
+    "serbianCyrillic": "Лусака",
+    "serbianCyrillicTitle": "Лусака",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Лусака",
+    "serbianLatin": "Lusaka",
+    "serbianDeclension": {
+      "gen": "Лусаке",
+      "dat": "Лусаци",
+      "acc": "Лусаку",
+      "ins": "Лусаком"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm with sibilarisation; the non-sibilarised dative Лусаки is also possible for foreign names)",
+      "acc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [],
+    "notes": ""
+  },
+  {
+    "country": "Zimbabwe",
+    "unMember": true,
+    "capitalEnglish": "Harare",
+    "role": "capital",
+    "wikidata": "Q3921",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Harare",
+        "language": "English/Shona",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Harare",
+    "croatianAlternates": [],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3126",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Harare (engleski)",
+    "croatianDeclension": {
+      "gen": "Hararea",
+      "loc": "Harareu",
+      "ins": "Harareom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm from LZMK genitive; LZMK gives no instrumental)"
+    },
+    "croatianAdjective": "harareanski",
+    "croatianDemonym": "Harareanac, Harareanka, Harareanci",
+    "hrWikipediaTitle": "Harare",
+    "bosnian": "Harare",
+    "bosnianSource": "https://bs.wikipedia.org/wiki/Harare",
+    "serbianCyrillic": "Хараре",
+    "serbianCyrillicTitle": "Хараре",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Хараре",
+    "serbianLatin": "Harare",
+    "serbianDeclension": {
+      "gen": "Харареа",
+      "dat": "Харареу",
+      "acc": "Хараре",
+      "ins": "Харареом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…говори - пословни центар Харареа и Зимбабвеа. У њој се на…»",
+      "dat": "derived (regular paradigm; same pattern as attested forms of other names in -е)",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm; same pattern as attested forms of other names in -е)"
+    },
+    "croatianEqualsSerbianLatin": true,
+    "ambiguity": [
+      "Harare is also the name of Harare Province"
+    ],
+    "notes": "Former colonial name Salisbury."
+  },
+  {
+    "country": "Western Sahara / Sahrawi Arab Democratic Republic",
+    "unMember": false,
+    "capitalEnglish": "Laayoune",
+    "role": "capital claimed by the Sahrawi Arab Democratic Republic; administered by Morocco",
+    "wikidata": "Q47837",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "العيون",
+        "language": "Arabic",
+        "script": "Arabic"
+      },
+      {
+        "name": "El Aaiún",
+        "language": "Spanish",
+        "script": "Latin"
+      },
+      {
+        "name": "Laâyoune",
+        "language": "French",
+        "script": "Latin"
+      }
+    ],
+    "croatian": "Aaiún",
+    "croatianAlternates": [
+      "El Aaiún (hr.wikipedia title)"
+    ],
+    "croatianSource": "https://egzonimi.lzmk.hr/?p=3056",
+    "croatianSourceType": "LZMK egzonimi.lzmk.hr",
+    "croatianOriginalName": "Al-‘Uyūn (Laʻyūn), El Aaiún (arapski, španjolski)",
+    "croatianDeclension": {
+      "gen": "Aaiúna",
+      "loc": "Aaiúnu",
+      "ins": "Aaiúnom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "LZMK",
+      "loc": "LZMK",
+      "ins": "derived (regular paradigm; hr.wikipedia attests \"El Aaiúnom\")"
+    },
+    "croatianAdjective": "aaiunski / ajunski",
+    "croatianDemonym": "Ajunac, Ajunka, Ajunci",
+    "hrWikipediaTitle": "El Aaiún",
+    "bosnian": null,
+    "bosnianSource": null,
+    "serbianCyrillic": "Ел Ајун",
+    "serbianCyrillicTitle": "Ел Ајун",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Ел_Ајун",
+    "serbianLatin": "El Ajun",
+    "serbianDeclension": {
+      "gen": "Ел Ајуна",
+      "dat": "Ел Ајуну",
+      "acc": "Ел Ајун",
+      "ins": "Ел Ајуном"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "sr.wikipedia attested: «…лава је погодила околину Ел Ајуна, оштетила насип бране и…»",
+      "dat": "sr.wikipedia attested: «…десалинизацију намењеног Ел Ајуну и околним насељима.   ==…»",
+      "acc": "derived (nominative form; masc. inanimate accusative)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Western Sahara is a UN non-self-governing territory; the Sahrawi Republic is partially recognised and not a UN member. LZMK entry Aaiún (capital subtype) with original El Aaiún; hr.wikipedia and Wikidata hr label are El Aaiún. The SADR proclaims Tifariti as interim capital (Wikidata, since 2008) and its government is largely based at Rabouni near Tindouf, Algeria; neither has hr/bs/sr Wikipedia articles."
+  },
+  {
+    "country": "Somaliland",
+    "unMember": false,
+    "capitalEnglish": "Hargeisa",
+    "role": "capital of Somaliland (unrecognised; internationally part of Somalia)",
+    "wikidata": "Q168652",
+    "rowType": "capital",
+    "native": [
+      {
+        "name": "Hargeysa",
+        "language": "Somali",
+        "script": "Latin"
+      },
+      {
+        "name": "هرجيسا",
+        "language": "Arabic",
+        "script": "Arabic"
+      }
+    ],
+    "croatian": "Hargeisa",
+    "croatianAlternates": [],
+    "croatianSource": "https://hr.wikipedia.org/wiki/Hargeisa",
+    "croatianSourceType": "hr.wikipedia (no LZMK entry found)",
+    "croatianDeclension": {
+      "gen": "Hargeise",
+      "loc": "Hargeisi",
+      "ins": "Hargeisom"
+    },
+    "croatianDeclensionBasis": {
+      "gen": "hr.wikipedia attested",
+      "loc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "hrWikipediaTitle": "Hargeisa",
+    "bosnian": null,
+    "bosnianSource": null,
+    "serbianCyrillic": "Харгејса",
+    "serbianCyrillicTitle": "Харгејса",
+    "serbianSource": "https://sr.wikipedia.org/wiki/Харгејса",
+    "serbianLatin": "Hargejsa",
+    "serbianDeclension": {
+      "gen": "Харгејсе",
+      "dat": "Харгејси",
+      "acc": "Харгејсу",
+      "ins": "Харгејсом"
+    },
+    "serbianDeclensionBasis": {
+      "gen": "derived (regular paradigm)",
+      "dat": "derived (regular paradigm)",
+      "acc": "derived (regular paradigm)",
+      "ins": "derived (regular paradigm)"
+    },
+    "croatianEqualsSerbianLatin": false,
+    "ambiguity": [],
+    "notes": "Somaliland is not a UN member. hr.wikipedia has Hargeisa; no bs.wikipedia sitelink was found in Wikidata; LZMK has no entry. Somali spelling Hargeysa."
+  }
+]

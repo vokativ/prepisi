@@ -214,3 +214,24 @@ test("automatic content script applies only a stored rule for the current hostna
     highlightDialectChanges: true
   }]);
 });
+
+test("automatic content script passes localizeCapitals, defaulting to true when unset", async () => {
+  async function run(stored) {
+    const calls = [];
+    const context = vm.createContext({
+      location: { href: "https://www.nspm.rs/new-page" },
+      PrepisiSitePersistence: persistence,
+      PrepisiWebExt: {
+        storage: { local: { get: async (defaults) => ({ ...defaults, ...stored }) } }
+      },
+      __PREPISI__: { apply: async (settings) => { calls.push(settings); return {}; } }
+    });
+    context.globalThis = context;
+    const source = fs.readFileSync(path.join(root, "src", "auto-apply.js"), "utf8");
+    await vm.runInContext(source, context);
+    return calls[0].localizeCapitals;
+  }
+  const siteRules = { "www.nspm.rs": { targetScript: "cyrillic", targetDialect: "ijekavian" } };
+  assert.equal(await run({ siteRules }), true);
+  assert.equal(await run({ siteRules, localizeCapitals: false }), false);
+});

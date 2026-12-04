@@ -5,6 +5,7 @@
 
   const terms = document.querySelector("#terms");
   const respectLanguage = document.querySelector("#respect-language");
+  const localizeCapitals = document.querySelector("#localize-capitals");
   const status = document.querySelector("#status");
   const uiScriptToggle = document.querySelector("#ui-script-toggle");
   const diagnostics = globalThis.PrepisiFirefoxDiagnostics;
@@ -80,12 +81,14 @@
     const stored = await webext.storage.local.get({
       customProtectedTerms: [],
       respectForeignLanguageSpans: true,
+      localizeCapitals: true,
       uiScript: globalThis.PrepisiUI.DEFAULT_SCRIPT
     });
     uiScript = globalThis.PrepisiUI.normaliseScript(stored.uiScript);
     renderInterface();
     terms.value = stored.customProtectedTerms.join("\n");
     respectLanguage.checked = stored.respectForeignLanguageSpans;
+    localizeCapitals.checked = stored.localizeCapitals !== false;
     document.querySelector("#builtins").textContent = [
       ...globalThis.PrepisiConverter.DEFAULT_PROTECTED_TERMS,
       "Meta", "X"
@@ -99,7 +102,8 @@
     ));
     await webext.storage.local.set({
       customProtectedTerms,
-      respectForeignLanguageSpans: respectLanguage.checked
+      respectForeignLanguageSpans: respectLanguage.checked,
+      localizeCapitals: localizeCapitals.checked
     });
     terms.value = customProtectedTerms.join("\n");
     setStatus("savedLocally");

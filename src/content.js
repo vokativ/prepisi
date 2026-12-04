@@ -28,7 +28,8 @@
     targetDialect: "original",
     highlightDialectChanges: false,
     customProtectedTerms: [],
-    respectForeignLanguageSpans: true
+    respectForeignLanguageSpans: true,
+    localizeCapitals: true
   };
 
   function isSupportedLanguage(language) {

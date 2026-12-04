@@ -64,7 +64,7 @@ test("package and manifest versions stay aligned", () => {
 test("extension source makes no network requests", () => {
   const sources = [
     "src/generated/company-names.js", "src/generated/comtext-pairs.js", "src/generated/lexicon-pairs.js",
-    "src/dialect-data.js", "src/platform/webext.js", "src/firefox-diagnostics.js", "src/ui-strings.js",
+    "src/dialect-data.js", "src/capital-exonyms.js", "src/loanword-spellings.js", "src/platform/webext.js", "src/firefox-diagnostics.js", "src/ui-strings.js",
     "src/converter.js", "src/content.js", "src/curated-portals.js", "src/firefox-background.js",
     "src/site-persistence.js", "src/auto-apply.js",
     "src/popup/popup.js", "src/options/options.js"
@@ -83,9 +83,9 @@ test("extension pages use the shared promise-based WebExtension namespace", () =
 
 test("company vocabulary is an offline multi-country snapshot", () => {
   const companies = require("../src/generated/company-names.js");
-  assert.equal(companies.COUNTS.positions, 715);
-  assert.equal(companies.COUNTS.uniqueNames, 711);
-  assert.deepEqual(Object.values(companies.LISTS).map((names) => names.length), [500, 100, 40, 40, 35]);
+  assert.equal(companies.COUNTS.positions, 809);
+  assert.equal(companies.COUNTS.uniqueNames, 805);
+  assert.deepEqual(Object.values(companies.LISTS).map((names) => names.length), [500, 100, 40, 40, 35, 94]);
 });
 
 test("popup applies selections instantly and has no confirmation button", () => {

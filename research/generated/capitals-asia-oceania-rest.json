@@ -1,0 +1,3084 @@
+[
+  {
+    "country": "Afghanistan",
+    "iso2": "AF",
+    "capitalEnglish": "Kabul",
+    "capitalStatus": "official capital",
+    "wikidata": "Q5838",
+    "native": [
+      {
+        "name": "کابل",
+        "language": "prs",
+        "script": "Arab",
+        "romanization": "Kābul"
+      },
+      {
+        "name": "کابل",
+        "language": "ps",
+        "script": "Arab",
+        "romanization": "Kābəl"
+      }
+    ],
+    "croatian": {
+      "form": "Kabul",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=1252",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Kabul",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Kabul"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Kabula"
+      ],
+      "loc": [
+        "Kabulu"
+      ],
+      "ins": [
+        "Kabulom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Кабул",
+      "wikipediaTitle": "Кабул",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9A%D0%B0%D0%B1%D1%83%D0%BB",
+      "latinTransliteration": "Kabul"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Кабула"
+      ],
+      "dat": [
+        "Кабулу"
+      ],
+      "acc": [
+        "Кабул"
+      ],
+      "ins": [
+        "Кабулом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "attested in sr.wikipedia article text"
+    },
+    "ambiguity": "Kabul is also the name of a river (LZMK entry 1251, Afghanistan/Pakistan) and province; no clash with a common word.",
+    "notes": "LZMK romanizes the native name `Kābol, Kābul` (Dari/Pashto). Same spelling in Croatian, Bosnian and Serbian.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Bahrain",
+    "iso2": "BH",
+    "capitalEnglish": "Manama",
+    "capitalStatus": "official capital",
+    "wikidata": "Q3882",
+    "native": [
+      {
+        "name": "المنامة",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Al-Manāma"
+      }
+    ],
+    "croatian": {
+      "form": "Manama",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=1704",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Manama",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Manama"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Maname"
+      ],
+      "loc": [
+        "Manami"
+      ],
+      "ins": [
+        "Manamom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Манама",
+      "wikipediaTitle": "Манама",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BD%D0%B0%D0%BC%D0%B0",
+      "latinTransliteration": "Manama"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Манаме"
+      ],
+      "dat": [
+        "Манами"
+      ],
+      "acc": [
+        "Манаму"
+      ],
+      "ins": [
+        "Манамом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "attested in sr.wikipedia article text",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Bahrein`; the sr.wikipedia article itself attests Манаме / Манами / Манаму.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Bhutan",
+    "iso2": "BT",
+    "capitalEnglish": "Thimphu",
+    "capitalStatus": "official capital",
+    "wikidata": "Q9270",
+    "native": [
+      {
+        "name": "ཐིམ་ཕུ",
+        "language": "dz",
+        "script": "Tibt",
+        "romanization": "Thimphu"
+      }
+    ],
+    "croatian": {
+      "form": "Thimphu",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3229",
+      "alternates": [
+        "Timpu (appears only inside LZMK adjective `timpuanski` and ethnonym `Timpuanac`)"
+      ]
+    },
+    "bosnian": {
+      "form": "Thimphu",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Thimphu"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Thimphua"
+      ],
+      "loc": [
+        "Thimphuu"
+      ],
+      "ins": [
+        "Thimphuom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Тимбу",
+      "wikipediaTitle": "Тимбу",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BC%D0%B1%D1%83",
+      "latinTransliteration": "Timbu"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Тимбуа"
+      ],
+      "dat": [
+        "Тимбуу"
+      ],
+      "acc": [
+        "Тимбу"
+      ],
+      "ins": [
+        "Тимбуом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "Serbian `Тимбу` (`Timbu`) is a different spelling from Croatian/Bosnian `Thimphu`; the Croatian form cannot be mapped to the Serbian one by transliteration rules.",
+    "notes": "Wikidata `ru` label is Тхимпху. The Dzongkha label in Wikidata carries repeated vowel signs; the standard spelling ཐིམ་ཕུ is used. The sr.wikipedia article declines the name with a hiatus: Тимбуа / Тимбуу.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Brunei",
+    "iso2": "BN",
+    "capitalEnglish": "Bandar Seri Begawan",
+    "capitalStatus": "official capital",
+    "wikidata": "Q9279",
+    "native": [
+      {
+        "name": "Bandar Seri Begawan",
+        "language": "ms",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Bandar Seri Begawan",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3075",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Bandar Seri Begawan",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Bandar_Seri_Begawan"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Bandar Seri Begawana"
+      ],
+      "loc": [
+        "Bandar Seri Begawanu"
+      ],
+      "ins": [
+        "Bandar Seri Begawanom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Бандар Сери Бегаван",
+      "wikipediaTitle": "Бандар Сери Бегаван",
+      "url": "https://sr.wikipedia.org/wiki/%D0%91%D0%B0%D0%BD%D0%B4%D0%B0%D1%80_%D0%A1%D0%B5%D1%80%D0%B8_%D0%91%D0%B5%D0%B3%D0%B0%D0%B2%D0%B0%D0%BD",
+      "latinTransliteration": "Bandar Seri Begavan"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Бандар Сери Бегавана"
+      ],
+      "dat": [
+        "Бандар Сери Бегавану"
+      ],
+      "acc": [
+        "Бандар Сери Бегаван"
+      ],
+      "ins": [
+        "Бандар Сери Бегаваном"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Brunej`. Malay is also written in Jawi (Arabic script); no Jawi spelling was read in a source, so none is recorded. Serbian Cyrillic `Бегаван` (`в`) transliterates to `Begavan`, whereas Croatian/Bosnian keep the Latin `w` (`Begawan`): the only difference.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Cambodia",
+    "iso2": "KH",
+    "capitalEnglish": "Phnom Penh",
+    "capitalStatus": "official capital",
+    "wikidata": "Q1850",
+    "native": [
+      {
+        "name": "ភ្នំពេញ",
+        "language": "km",
+        "script": "Khmr",
+        "romanization": "Phnom Penh"
+      }
+    ],
+    "croatian": {
+      "form": "Phnom Penh",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3188",
+      "alternates": [
+        "Pnom Pen (LZMK adjective `pnompenski`, ethnonym `Pnompenjanin`)"
+      ]
+    },
+    "bosnian": {
+      "form": "Phnom Penh",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Phnom_Penh"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Phnom Penha"
+      ],
+      "loc": [
+        "Phnom Penhu"
+      ],
+      "ins": [
+        "Phnom Penhom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Пном Пен",
+      "wikipediaTitle": "Пном Пен",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9F%D0%BD%D0%BE%D0%BC_%D0%9F%D0%B5%D0%BD",
+      "latinTransliteration": "Pnom Pen"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Пном Пена"
+      ],
+      "dat": [
+        "Пном Пену"
+      ],
+      "acc": [
+        "Пном Пен"
+      ],
+      "ins": [
+        "Пном Пеном"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Kambodža`. Serbian `Пном Пен` is phonetic; Croatian/Bosnian keep the Latin transcription `Phnom Penh` (LZMK adjective is `phnompenhski / pnompenski`).",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "East Timor",
+    "iso2": "TL",
+    "capitalEnglish": "Dili",
+    "capitalStatus": "official capital",
+    "wikidata": "Q9310",
+    "native": [
+      {
+        "name": "Dili",
+        "language": "tet",
+        "script": "Latn"
+      },
+      {
+        "name": "Díli",
+        "language": "pt",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Dili",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3111",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Dili",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Dili"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Dilija"
+      ],
+      "loc": [
+        "Diliju"
+      ],
+      "ins": [
+        "Dilijem"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Дили",
+      "wikipediaTitle": "Дили",
+      "url": "https://sr.wikipedia.org/wiki/%D0%94%D0%B8%D0%BB%D0%B8",
+      "latinTransliteration": "Dili"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Дилија"
+      ],
+      "dat": [
+        "Дилију"
+      ],
+      "acc": [
+        "Дили"
+      ],
+      "ins": [
+        "Дилијем"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Istočni Timor` (also Timor-Leste). LZMK native names: `Dili, Díli`.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Iraq",
+    "iso2": "IQ",
+    "capitalEnglish": "Baghdad",
+    "capitalStatus": "official capital",
+    "wikidata": "Q1530",
+    "native": [
+      {
+        "name": "بغداد",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Baġdād"
+      },
+      {
+        "name": "بەغدا",
+        "language": "ckb",
+        "script": "Arab",
+        "romanization": "Bexda"
+      }
+    ],
+    "croatian": {
+      "form": "Bagdad",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=238",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Bagdad",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Bagdad"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Bagdada"
+      ],
+      "loc": [
+        "Bagdadu"
+      ],
+      "ins": [
+        "Bagdadom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Багдад",
+      "wikipediaTitle": "Багдад",
+      "url": "https://sr.wikipedia.org/wiki/%D0%91%D0%B0%D0%B3%D0%B4%D0%B0%D0%B4",
+      "latinTransliteration": "Bagdad"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Багдада"
+      ],
+      "dat": [
+        "Багдаду"
+      ],
+      "acc": [
+        "Багдад"
+      ],
+      "ins": [
+        "Багдадом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "attested in sr.wikipedia article text"
+    },
+    "ambiguity": null,
+    "notes": "English `Baghdad` is not the Croatian form. Kurdish name from Wikidata label `ckb` and the LZMK native-name field (`Bexda`).",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Jordan",
+    "iso2": "JO",
+    "capitalEnglish": "Amman",
+    "capitalStatus": "official capital",
+    "wikidata": "Q3805",
+    "native": [
+      {
+        "name": "عمّان",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "ʻAmmān"
+      }
+    ],
+    "croatian": {
+      "form": "Aman",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=86",
+      "alternates": [
+        "Amman (LZMK co-headword `Aman / Amman`; hr.wikipedia title `Amman`)"
+      ],
+      "hrWikipediaTitle": "Amman",
+      "hrWikipediaUrl": "https://hr.wikipedia.org/wiki/Amman"
+    },
+    "bosnian": {
+      "form": "Amman",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Amman",
+      "wikidataLabel": "Aman"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Amana",
+        "Ammana"
+      ],
+      "loc": [
+        "Amanu",
+        "Ammanu"
+      ],
+      "ins": [
+        "Amanom",
+        "Ammanom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Аман",
+      "wikipediaTitle": "Аман",
+      "url": "https://sr.wikipedia.org/wiki/%D0%90%D0%BC%D0%B0%D0%BD",
+      "latinTransliteration": "Aman"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Амана"
+      ],
+      "dat": [
+        "Аману"
+      ],
+      "acc": [
+        "Аман"
+      ],
+      "ins": [
+        "Аманом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "attested in sr.wikipedia article text"
+    },
+    "ambiguity": "LZMK headword is `Aman / Amman` (two accepted forms); Serbian is `Аман` (sr.wikipedia title), so Croatian `Aman` matches the Serbian form and `Amman` does not. bs.wikipedia title is `Amman`, bs Wikidata label `Aman`.",
+    "notes": "Serbian article text attests Амана, Аману, Аманом.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Kuwait",
+    "iso2": "KW",
+    "capitalEnglish": "Kuwait City",
+    "capitalStatus": "official capital",
+    "wikidata": "Q35178",
+    "native": [
+      {
+        "name": "مدينة الكويت",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Madīnat al-Kuwayt"
+      },
+      {
+        "name": "الكويت",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Al-Kuwayt"
+      }
+    ],
+    "croatian": {
+      "form": "Kuvajt",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=1535",
+      "alternates": [
+        "Kuwait (hr.wikipedia title)"
+      ],
+      "hrWikipediaTitle": "Kuwait",
+      "hrWikipediaUrl": "https://hr.wikipedia.org/wiki/Kuwait"
+    },
+    "bosnian": {
+      "form": "Kuvajt",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Kuvajt_(grad)"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Kuvajta"
+      ],
+      "loc": [
+        "Kuvajtu"
+      ],
+      "ins": [
+        "Kuvajtom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Кувајт",
+      "wikipediaTitle": "Кувајт (град)",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9A%D1%83%D0%B2%D0%B0%D1%98%D1%82_(%D0%B3%D1%80%D0%B0%D0%B4)",
+      "latinTransliteration": "Kuvajt"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Кувајта"
+      ],
+      "dat": [
+        "Кувајту"
+      ],
+      "acc": [
+        "Кувајт"
+      ],
+      "ins": [
+        "Кувајтом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "The state and its capital share the name: LZMK has `Kuvajt` twice (1534 state, 1535 capital); sr.wikipedia disambiguates the city as `Кувајт (град)`, bs.wikipedia as `Kuvajt (grad)`; hr.wikipedia titles the city `Kuwait` (English spelling).",
+    "notes": "Declined forms are attested in the sr.wikipedia city article (Кувајта, Кувајту).",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Kyrgyzstan",
+    "iso2": "KG",
+    "capitalEnglish": "Bishkek",
+    "capitalStatus": "official capital",
+    "wikidata": "Q9361",
+    "native": [
+      {
+        "name": "Бишкек",
+        "language": "ky",
+        "script": "Cyrl"
+      },
+      {
+        "name": "Бишкек",
+        "language": "ru",
+        "script": "Cyrl"
+      }
+    ],
+    "croatian": {
+      "form": "Biškek",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3086",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Biškek",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Bi%C5%A1kek",
+      "wikidataLabel": "Bishkek"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Biškeka"
+      ],
+      "loc": [
+        "Biškeku"
+      ],
+      "ins": [
+        "Biškekom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Бишкек",
+      "wikipediaTitle": "Бишкек",
+      "url": "https://sr.wikipedia.org/wiki/%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA",
+      "latinTransliteration": "Biškek"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Бишкека"
+      ],
+      "dat": [
+        "Бишкеку"
+      ],
+      "acc": [
+        "Бишкек"
+      ],
+      "ins": [
+        "Бишкеком"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Kirgistan`. bs.wikipedia article is `Biškek`, but the bs Wikidata label is `Bishkek`.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Laos",
+    "iso2": "LA",
+    "capitalEnglish": "Vientiane",
+    "capitalStatus": "official capital",
+    "wikidata": "Q9326",
+    "native": [
+      {
+        "name": "ວຽງຈັນ",
+        "language": "lo",
+        "script": "Laoo",
+        "romanization": "Viangchan"
+      }
+    ],
+    "croatian": {
+      "form": "Vientiane",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3243",
+      "alternates": [
+        "Vjentjan (appears only inside LZMK adjective `vjentjanski` and ethnonym `Vjentjanac`)"
+      ]
+    },
+    "bosnian": {
+      "form": "Vientiane",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Vientiane"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Vientiana"
+      ],
+      "loc": [
+        "Vientianu"
+      ],
+      "ins": [
+        "Vientianom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Вијентијан",
+      "wikipediaTitle": "Вијентијан",
+      "url": "https://sr.wikipedia.org/wiki/%D0%92%D0%B8%D1%98%D0%B5%D0%BD%D1%82%D0%B8%D1%98%D0%B0%D0%BD",
+      "latinTransliteration": "Vijentijan"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Вијентијана"
+      ],
+      "dat": [
+        "Вијентијану"
+      ],
+      "acc": [
+        "Вијентијан"
+      ],
+      "ins": [
+        "Вијентијаном"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "Serbian `Вијентијан` is a phonetic respelling (`Vijentijan`); Croatian/Bosnian keep the French-based `Vientiane`. LZMK native-name field: `Vientiane (Viangchan)`.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Lebanon",
+    "iso2": "LB",
+    "capitalEnglish": "Beirut",
+    "capitalStatus": "official capital",
+    "wikidata": "Q3820",
+    "native": [
+      {
+        "name": "بيروت",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Bayrūt"
+      }
+    ],
+    "croatian": {
+      "form": "Bejrut",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=292",
+      "alternates": [],
+      "hrWikipediaTitle": "Beirut",
+      "hrWikipediaUrl": "https://hr.wikipedia.org/wiki/Beirut"
+    },
+    "bosnian": {
+      "form": "Bejrut",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Bejrut"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Bejruta"
+      ],
+      "loc": [
+        "Bejrutu"
+      ],
+      "ins": [
+        "Bejrutom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Бејрут",
+      "wikipediaTitle": "Бејрут",
+      "url": "https://sr.wikipedia.org/wiki/%D0%91%D0%B5%D1%98%D1%80%D1%83%D1%82",
+      "latinTransliteration": "Bejrut"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Бејрута"
+      ],
+      "dat": [
+        "Бејруту"
+      ],
+      "acc": [
+        "Бејрут"
+      ],
+      "ins": [
+        "Бејрутом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "attested in sr.wikipedia article text"
+    },
+    "ambiguity": "hr.wikipedia title is `Beirut` (English form); bs.wikipedia title is `Bejrut` like LZMK and Serbian.",
+    "notes": "LZMK country name is `Libanon`. English `Beirut` is not the Croatian standard form; Serbian article text attests Бејрута, Бејруту, Бејрутом.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Maldives",
+    "iso2": "MV",
+    "capitalEnglish": "Malé",
+    "capitalStatus": "official capital",
+    "wikidata": "Q9347",
+    "native": [
+      {
+        "name": "މާލެ",
+        "language": "dv",
+        "script": "Thaa",
+        "romanization": "Māle"
+      }
+    ],
+    "croatian": {
+      "form": "Malé",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3153",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Malé",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Mal%C3%A9"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Maléa"
+      ],
+      "loc": [
+        "Maléu"
+      ],
+      "ins": [
+        "Maléom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Мале",
+      "wikipediaTitle": "Мале",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9C%D0%B0%D0%BB%D0%B5",
+      "latinTransliteration": "Male"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Малеа"
+      ],
+      "dat": [
+        "Малеу"
+      ],
+      "acc": [
+        "Мале"
+      ],
+      "ins": [
+        "Малеом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "Croatian/Bosnian `Male` (accent dropped in ASCII-folded text) collides with the Croatian/Serbian word `male` (pl. of `mali`, also genitive of `mala`). Serbian form is `Мале` (no accent in Cyrillic); the sr.wikipedia article declines it with -а/-у: Малеа, Малеу.",
+    "notes": "LZMK headword carries the acute accent (`Malé`), gen. `Maléa`, loc. `u Maléu`, adjective `maleanski`. hr.wikipedia and bs.wikipedia titles are also `Malé`. LZMK country name is `Maldivi`. The Croatian form and the Serbian Latin transliteration differ only by the acute accent on `é`.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Mongolia",
+    "iso2": "MN",
+    "capitalEnglish": "Ulaanbaatar",
+    "capitalStatus": "official capital",
+    "wikidata": "Q23430",
+    "native": [
+      {
+        "name": "Улаанбаатар",
+        "language": "mn",
+        "script": "Cyrl",
+        "romanization": "Ulaanbaatar"
+      }
+    ],
+    "croatian": {
+      "form": "Ulan Bator",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=2776",
+      "alternates": [
+        "Ulaanbaatar (hr.wikipedia title; also LZMK native-name romanization)"
+      ],
+      "hrWikipediaTitle": "Ulaanbaatar",
+      "hrWikipediaUrl": "https://hr.wikipedia.org/wiki/Ulaanbaatar"
+    },
+    "bosnian": {
+      "form": "Ulan Bator",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Ulan_Bator"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Ulan Batora"
+      ],
+      "loc": [
+        "Ulan Batoru"
+      ],
+      "ins": [
+        "Ulan Batorom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Улан Батор",
+      "wikipediaTitle": "Улан Батор",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A3%D0%BB%D0%B0%D0%BD_%D0%91%D0%B0%D1%82%D0%BE%D1%80",
+      "latinTransliteration": "Ulan Bator"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Улан Батора"
+      ],
+      "dat": [
+        "Улан Батору"
+      ],
+      "acc": [
+        "Улан Батор"
+      ],
+      "ins": [
+        "Улан Батором"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Mongolija`. Traditional Mongolian script is also official but no verified spelling was read; none recorded. English/Mongolian romanization `Ulaanbaatar` is the hr.wikipedia title but is not LZMK's form.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Myanmar",
+    "iso2": "MM",
+    "capitalEnglish": "Naypyidaw",
+    "capitalStatus": "official capital",
+    "wikidata": "Q37400",
+    "native": [
+      {
+        "name": "နေပြည်တော်",
+        "language": "my",
+        "script": "Mymr",
+        "romanization": "Nay Pyi Taw"
+      }
+    ],
+    "croatian": {
+      "form": "Naypyidaw",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3172",
+      "alternates": [
+        "Nejpjido (appears only inside LZMK adjective `nejpjidoski`)"
+      ]
+    },
+    "bosnian": {
+      "form": "Naypyidaw",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Naypyidaw"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Naypyidawa"
+      ],
+      "loc": [
+        "Naypyidawu"
+      ],
+      "ins": [
+        "Naypyidawom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Нејпјидо",
+      "wikipediaTitle": "Нејпјидо",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9D%D0%B5%D1%98%D0%BF%D1%98%D0%B8%D0%B4%D0%BE",
+      "latinTransliteration": "Nejpjido"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Нејпјида"
+      ],
+      "dat": [
+        "Нејпјиду",
+        "Нејпјидоу"
+      ],
+      "acc": [
+        "Нејпјидо"
+      ],
+      "ins": [
+        "Нејпјидом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "Serbian `Нејпјидо` (phonetic, `Nejpjido`) is a different name form from Croatian `Naypyidaw`; the sr.wikipedia text declines it inconsistently (Нејпјида; dative Нејпјиду and Нејпјидоу). Spelling variants: Naypyidaw / Naypyitaw / Nay Pyi Taw.",
+    "notes": "LZMK country name is `Mjanmar`. The Serbian instrumental `Нејпјидом` is derived [INFERENCE] from the attested -а stem.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Nepal",
+    "iso2": "NP",
+    "capitalEnglish": "Kathmandu",
+    "capitalStatus": "official capital",
+    "wikidata": "Q3037",
+    "native": [
+      {
+        "name": "काठमाडौँ",
+        "language": "ne",
+        "script": "Deva",
+        "romanization": "Kāṭhmāḍauṃ"
+      }
+    ],
+    "croatian": {
+      "form": "Katmandu",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=1367",
+      "alternates": [
+        "Kathmandu (LZMK native-name romanization; English)"
+      ]
+    },
+    "bosnian": {
+      "form": "Katmandu",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Katmandu"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Katmandua"
+      ],
+      "loc": [
+        "Katmanduu"
+      ],
+      "ins": [
+        "Katmanduom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Катманду",
+      "wikipediaTitle": "Катманду",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%BC%D0%B0%D0%BD%D0%B4%D1%83",
+      "latinTransliteration": "Katmandu"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Катмандуа"
+      ],
+      "dat": [
+        "Катмандуу"
+      ],
+      "acc": [
+        "Катманду"
+      ],
+      "ins": [
+        "Катмандуом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "Croatian, Bosnian and Serbian all use `Katmandu` / `Катманду`; English `Kathmandu` is not the standard form. The sr.wikipedia article text attests Катмандуа and Катмандуу.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Oman",
+    "iso2": "OM",
+    "capitalEnglish": "Muscat",
+    "capitalStatus": "official capital",
+    "wikidata": "Q3826",
+    "native": [
+      {
+        "name": "مسقط",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Masqaṭ"
+      }
+    ],
+    "croatian": {
+      "form": "Maskat",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=1737",
+      "alternates": [
+        "Muskat (hr.wikipedia title)"
+      ],
+      "hrWikipediaTitle": "Muskat",
+      "hrWikipediaUrl": "https://hr.wikipedia.org/wiki/Muskat"
+    },
+    "bosnian": {
+      "form": "Maskat",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Maskat"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Maskata"
+      ],
+      "loc": [
+        "Maskatu"
+      ],
+      "ins": [
+        "Maskatom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Маскат",
+      "wikipediaTitle": "Маскат",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D0%BA%D0%B0%D1%82",
+      "latinTransliteration": "Maskat"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Маската"
+      ],
+      "dat": [
+        "Маскату"
+      ],
+      "acc": [
+        "Маскат"
+      ],
+      "ins": [
+        "Маскатом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "attested in sr.wikipedia article text"
+    },
+    "ambiguity": "hr.wikipedia titles the city `Muskat`; LZMK has `Maskat` and notes `Muscat` appears in some newer sources (after English). Serbian is `Маскат`, so LZMK `Maskat` equals the Serbian form and hr.wikipedia `Muskat` does not. Not to be confused with the common noun `muškat` (nutmeg), which has `š`.",
+    "notes": "Serbian article text attests Маската, Маскату, Маскатом.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "capitalEnglish": "Sri Jayawardenepura Kotte",
+    "capitalStatus": "legislative capital (official capital)",
+    "wikidata": "Q41963",
+    "native": [
+      {
+        "name": "ශ්‍රී ජයවර්ධනපුර කෝට්ටේ",
+        "language": "si",
+        "script": "Sinh"
+      },
+      {
+        "name": "கோட்டே",
+        "language": "ta",
+        "script": "Taml",
+        "romanization": "Kōṭṭē (Wikidata ta label; the long official Tamil name is not asserted here)"
+      }
+    ],
+    "croatian": {
+      "form": "Sri Jayawardenepura Kotte",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3218",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Sri Jayawardenepura Kotte",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Sri_Jayawardenepura_Kotte"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Sri Jayawardenepura Kottea"
+      ],
+      "loc": [
+        "Sri Jayawardenepura Kotteu"
+      ],
+      "ins": [
+        "Sri Jayawardenepura Kotteom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Шри Џајаварденепура Коте",
+      "wikipediaTitle": "Шри Џајаварденепура Коте",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A8%D1%80%D0%B8_%D0%8F%D0%B0%D1%98%D0%B0%D0%B2%D0%B0%D1%80%D0%B4%D0%B5%D0%BD%D0%B5%D0%BF%D1%83%D1%80%D0%B0_%D0%9A%D0%BE%D1%82%D0%B5",
+      "latinTransliteration": "Šri Džajavardenepura Kote"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Шри Џајаварденепура Котеа"
+      ],
+      "dat": [
+        "Шри Џајаварденепура Котеу"
+      ],
+      "acc": [
+        "Шри Џајаварденепура Коте"
+      ],
+      "ins": [
+        "Шри Џајаварденепура Котеом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "derived",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "Two capitals: LZMK flags both Sri Jayawardenepura Kotte and Colombo as `glavni grad (sjedište dijela državnih institucija)`. Serbian declension: the sr.wikipedia article does not decline the name; -е masculine paradigm (like `Душанбе`) is assumed and the name may equally be left indeclinable.",
+    "notes": "LZMK country name is `Šri Lanka`. LZMK lists only the full long name (adjective: `koji se odnosi na Sri Jayawardenepura Kotte`); short `Kotte` is not an LZMK headword. Serbian `Шри Џајаварденепура Коте` transliterates the English long form, so its Latin transliteration is `Šri Džajavardenepura Kote`, which differs from Croatian `Sri Jayawardenepura Kotte`.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Sri Lanka",
+    "iso2": "LK",
+    "capitalEnglish": "Colombo",
+    "capitalStatus": "executive and judicial capital / commercial capital (LZMK: seat of part of the state institutions)",
+    "wikidata": "Q35381",
+    "native": [
+      {
+        "name": "කොළඹ",
+        "language": "si",
+        "script": "Sinh",
+        "romanization": "Koḷamba"
+      },
+      {
+        "name": "கொழும்பு",
+        "language": "ta",
+        "script": "Taml",
+        "romanization": "Koḻumpu"
+      }
+    ],
+    "croatian": {
+      "form": "Kolamba",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=1429",
+      "alternates": [
+        "Kolombo (LZMK historical form: Minervin atlas 1938, Leksikon Minerva 1936, Kocenov atlas 1919)",
+        "Colombo (hr.wikipedia title; LZMK: `U novijim izvorima: Kolamba, Colombo`)"
+      ],
+      "hrWikipediaTitle": "Colombo",
+      "hrWikipediaUrl": "https://hr.wikipedia.org/wiki/Colombo"
+    },
+    "bosnian": {
+      "form": "Colombo",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Colombo"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Kolambe"
+      ],
+      "loc": [
+        "Kolambi"
+      ],
+      "ins": [
+        "Kolambom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Коломбо",
+      "wikipediaTitle": "Коломбо",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BB%D0%BE%D0%BC%D0%B1%D0%BE",
+      "latinTransliteration": "Kolombo"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Коломба"
+      ],
+      "dat": [
+        "Коломбу"
+      ],
+      "acc": [
+        "Коломбо"
+      ],
+      "ins": [
+        "Коломбом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "Croatian standard (LZMK) `Kolamba` is a different name from Serbian `Коломбо`; hr.wikipedia and bs.wikipedia use `Colombo`. `Colombo`/`Kolombo` also coincides with the Italian surname Colombo (as in Cristoforo Colombo, Croatian Kristofor Kolumbo).",
+    "notes": "Serbian article text attests Коломба and Коломбу; `Коломбо` accusative equals the nominative; instrumental derived. The LZMK headword is `Kolamba`, the Croatian standard, not `Colombo`.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Syria",
+    "iso2": "SY",
+    "capitalEnglish": "Damascus",
+    "capitalStatus": "official capital",
+    "wikidata": "Q3766",
+    "native": [
+      {
+        "name": "دمشق",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Dimašq"
+      }
+    ],
+    "croatian": {
+      "form": "Damask",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=555",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Damask",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Damask"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Damaska"
+      ],
+      "loc": [
+        "Damasku"
+      ],
+      "ins": [
+        "Damaskom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Дамаск",
+      "wikipediaTitle": "Дамаск",
+      "url": "https://sr.wikipedia.org/wiki/%D0%94%D0%B0%D0%BC%D0%B0%D1%81%D0%BA",
+      "latinTransliteration": "Damask"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Дамаска"
+      ],
+      "dat": [
+        "Дамаску"
+      ],
+      "acc": [
+        "Дамаск"
+      ],
+      "ins": [
+        "Дамаском"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK native-name field: `Dimašq (Aš-Šām)`. Croatian, Bosnian and Serbian agree on `Damask`; the English `Damascus` is not a Croatian form.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Tajikistan",
+    "iso2": "TJ",
+    "capitalEnglish": "Dushanbe",
+    "capitalStatus": "official capital",
+    "wikidata": "Q9365",
+    "native": [
+      {
+        "name": "Душанбе",
+        "language": "tg",
+        "script": "Cyrl"
+      },
+      {
+        "name": "Душанбе",
+        "language": "ru",
+        "script": "Cyrl"
+      }
+    ],
+    "croatian": {
+      "form": "Dušanbe",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3114",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Dušanbe",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Du%C5%A1anbe"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Dušanbea"
+      ],
+      "loc": [
+        "Dušanbeu"
+      ],
+      "ins": [
+        "Dušanbeom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Душанбе",
+      "wikipediaTitle": "Душанбе",
+      "url": "https://sr.wikipedia.org/wiki/%D0%94%D1%83%D1%88%D0%B0%D0%BD%D0%B1%D0%B5",
+      "latinTransliteration": "Dušanbe"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Душанбеа"
+      ],
+      "dat": [
+        "Душанбеу"
+      ],
+      "acc": [
+        "Душанбе"
+      ],
+      "ins": [
+        "Душанбеом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Tadžikistan`. The sr.wikipedia article text attests Душанбеа and Душанбеу.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Turkmenistan",
+    "iso2": "TM",
+    "capitalEnglish": "Ashgabat",
+    "capitalStatus": "official capital",
+    "wikidata": "Q23438",
+    "native": [
+      {
+        "name": "Aşgabat",
+        "language": "tk",
+        "script": "Latn"
+      },
+      {
+        "name": "Ашхабад",
+        "language": "ru",
+        "script": "Cyrl"
+      }
+    ],
+    "croatian": {
+      "form": "Ašgabat",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=195",
+      "alternates": [
+        "Ašhabad (LZMK: `Naziva se i Ašhabad (prema ruskom Ašhabad)`)"
+      ]
+    },
+    "bosnian": {
+      "form": "Aşgabat",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/A%C5%9Fgabat",
+      "wikidataLabel": "Ashgabat"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Ašgabata"
+      ],
+      "loc": [
+        "Ašgabatu"
+      ],
+      "ins": [
+        "Ašgabatom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Ашхабад",
+      "wikipediaTitle": "Ашхабад",
+      "url": "https://sr.wikipedia.org/wiki/%D0%90%D1%88%D1%85%D0%B0%D0%B1%D0%B0%D0%B4",
+      "latinTransliteration": "Ašhabad"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Ашхабада"
+      ],
+      "dat": [
+        "Ашхабаду"
+      ],
+      "acc": [
+        "Ашхабад"
+      ],
+      "ins": [
+        "Ашхабадом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "LZMK headword `Ašgabat` (from Turkmen), also `Ašhabad` (from Russian). Serbian is the Russian-based `Ашхабад` (= `Ašhabad`); Croatian `Ašgabat` is a different form. bs.wikipedia title is `Aşgabat` (Turkmen cedilla), bs Wikidata label `Ashgabat`. Spelling `Ashgabat` is English.",
+    "notes": "LZMK country name is `Turkmenistan`. Serbian article attests Ашхабаду (dat.) and the adjectival form Ашхабадском.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Uzbekistan",
+    "iso2": "UZ",
+    "capitalEnglish": "Tashkent",
+    "capitalStatus": "official capital",
+    "wikidata": "Q269",
+    "native": [
+      {
+        "name": "Toshkent",
+        "language": "uz",
+        "script": "Latn"
+      },
+      {
+        "name": "Ташкент",
+        "language": "ru",
+        "script": "Cyrl"
+      }
+    ],
+    "croatian": {
+      "form": "Taškent",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=2654",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Taškent",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Ta%C5%A1kent"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Taškenta"
+      ],
+      "loc": [
+        "Taškentu"
+      ],
+      "ins": [
+        "Taškentom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Ташкент",
+      "wikipediaTitle": "Ташкент",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82",
+      "latinTransliteration": "Taškent"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Ташкента"
+      ],
+      "dat": [
+        "Ташкенту"
+      ],
+      "acc": [
+        "Ташкент"
+      ],
+      "ins": [
+        "Ташкентом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK: `Prema ruskom Taškent`. Native Uzbek is `Toshkent` (Latin, official since 1993 reform). Serbian article attests Ташкента and Ташкенту.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Yemen",
+    "iso2": "YE",
+    "capitalEnglish": "Sanaa",
+    "capitalStatus": "constitutional capital; see Aden row",
+    "wikidata": "Q2471",
+    "native": [
+      {
+        "name": "صنعاء",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Ṣanʻāʼ"
+      }
+    ],
+    "croatian": {
+      "form": "Sana",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=2295",
+      "alternates": [
+        "Sana'a (bs.wikipedia title)"
+      ]
+    },
+    "bosnian": {
+      "form": "Sana'a",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Sana'a"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Sane"
+      ],
+      "loc": [
+        "Sani"
+      ],
+      "ins": [
+        "Sanom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Сана",
+      "wikipediaTitle": "Сана (Јемен)",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A1%D0%B0%D0%BD%D0%B0_(%D0%88%D0%B5%D0%BC%D0%B5%D0%BD)",
+      "latinTransliteration": "Sana"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Сане"
+      ],
+      "dat": [
+        "Сани"
+      ],
+      "acc": [
+        "Сану"
+      ],
+      "ins": [
+        "Саном"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "derived",
+      "ins": "attested in sr.wikipedia article text"
+    },
+    "ambiguity": "`Sana` coincides with the river Sana in Bosnia and Herzegovina and with the feminine given name; sr.wikipedia title is `Сана (Јемен)`, hr.wikipedia `Sana (grad)`, bs.wikipedia `Sana'a`. Serbian form `Сана` equals the LZMK form.",
+    "notes": "LZMK country name is `Jemen`. Serbian article text attests Сане, Сани, Саном (and Сану as accusative is derived).",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Yemen",
+    "iso2": "YE",
+    "capitalEnglish": "Aden",
+    "capitalStatus": "temporary capital designated by the internationally recognised government [INFERENCE: not an LZMK capital flag]",
+    "wikidata": "Q131694",
+    "native": [
+      {
+        "name": "عدن",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "ʻAdan"
+      }
+    ],
+    "croatian": {
+      "form": "Aden",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=11",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": null,
+      "source": "bs.wikipedia (no article)",
+      "url": null,
+      "wikidataLabelBs": null
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Adena"
+      ],
+      "loc": [
+        "Adenu"
+      ],
+      "ins": [
+        "Adenom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "derived",
+      "loc": "derived",
+      "ins": "derived",
+      "basis": "LZMK entry 11 has no paradigm fields; derived from the regular masculine declension"
+    },
+    "serbianCyrillic": {
+      "form": "Аден",
+      "wikipediaTitle": "Аден",
+      "url": "https://sr.wikipedia.org/wiki/%D0%90%D0%B4%D0%B5%D0%BD",
+      "latinTransliteration": "Aden"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Адена"
+      ],
+      "dat": [
+        "Адену"
+      ],
+      "acc": [
+        "Аден"
+      ],
+      "ins": [
+        "Аденом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK lists `Aden` as a settlement without capital subtype, native name `ʻAdan`, no genitive/locative recorded. bs.wikipedia has no article named `Aden`, `Ramala`, or `Ramallah`; the bs Wikidata label for Aden is empty. Serbian article text attests Адена (gen.) and Адену (dat.).",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Palestine",
+    "iso2": "PS",
+    "capitalEnglish": "Ramallah",
+    "capitalStatus": "administrative seat of the Palestinian Authority government (descriptive; no claim about Jerusalem)",
+    "wikidata": "Q158119",
+    "native": [
+      {
+        "name": "رام الله",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Rām Allāh"
+      }
+    ],
+    "croatian": {
+      "form": "Ramala",
+      "source": "hr.wikipedia (no LZMK entry)",
+      "url": "https://hr.wikipedia.org/wiki/Ramala",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": null,
+      "source": "bs.wikipedia (no article)",
+      "url": null,
+      "wikidataLabelBs": null
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Ramale"
+      ],
+      "loc": [
+        "Ramali"
+      ],
+      "ins": [
+        "Ramalom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "derived",
+      "loc": "derived",
+      "ins": "derived",
+      "basis": "no LZMK entry; derived from the regular feminine -a declension of the hr.wikipedia headword"
+    },
+    "serbianCyrillic": {
+      "form": "Рамала",
+      "wikipediaTitle": "Рамала",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A0%D0%B0%D0%BC%D0%B0%D0%BB%D0%B0",
+      "latinTransliteration": "Ramala"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Рамале"
+      ],
+      "dat": [
+        "Рамали"
+      ],
+      "acc": [
+        "Рамалу"
+      ],
+      "ins": [
+        "Рамалом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "attested in sr.wikipedia article text",
+      "ins": "derived"
+    },
+    "ambiguity": "Palestine's declared capital is East Jerusalem (see next row); Ramallah is the seat of the government administration. Name only: hr.wikipedia and sr.wikipedia use the single-l spelling (`Ramala`, `Рамала`), unlike English `Ramallah`. LZMK has no entry for Ramallah.",
+    "notes": "bs.wikipedia has no article (`Ramala`, `Ramallah` both missing); the bs Wikidata label is also empty, so no Bosnian form is recorded. Serbian article text attests Рамале, Рамали, Рамалу (instrumental Рамалом derived).",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Palestine",
+    "iso2": "PS",
+    "capitalEnglish": "East Jerusalem",
+    "capitalStatus": "capital as declared by Palestine (stated descriptively; no position on status)",
+    "wikidata": "Q212938",
+    "native": [
+      {
+        "name": "القدس الشرقية",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Al-Quds ash-Sharqiyya"
+      },
+      {
+        "name": "القدس",
+        "language": "ar",
+        "script": "Arab",
+        "romanization": "Al-Quds"
+      }
+    ],
+    "croatian": {
+      "form": "Istočni Jeruzalem",
+      "source": "hr.wikipedia (no LZMK entry)",
+      "url": "https://hr.wikipedia.org/wiki/Isto%C4%8Dni_Jeruzalem",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Istočni Jerusalem",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Isto%C4%8Dni_Jerusalem"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Istočnoga Jeruzalema",
+        "Istočnog Jeruzalema"
+      ],
+      "loc": [
+        "Istočnom Jeruzalemu"
+      ],
+      "ins": [
+        "Istočnim Jeruzalemom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "derived",
+      "loc": "derived",
+      "ins": "derived",
+      "basis": "no LZMK entry for the phrase; adjective declined regularly, noun from LZMK `Jeruzalem` (gen. Jeruzalema, loc. u Jeruzalemu)"
+    },
+    "serbianCyrillic": {
+      "form": "Источни Јерусалим",
+      "wikipediaTitle": "Источни Јерусалим",
+      "url": "https://sr.wikipedia.org/wiki/%D0%98%D1%81%D1%82%D0%BE%D1%87%D0%BD%D0%B8_%D0%88%D0%B5%D1%80%D1%83%D1%81%D0%B0%D0%BB%D0%B8%D0%BC",
+      "latinTransliteration": "Istočni Jerusalim"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Источног Јерусалима"
+      ],
+      "dat": [
+        "Источном Јерусалиму"
+      ],
+      "acc": [
+        "Источни Јерусалим"
+      ],
+      "ins": [
+        "Источним Јерусалимом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "Name of the city itself, `Jerusalem` (hr `Jeruzalem`, sr `Јерусалим`), is already covered in the existing Israel row of research/CAPITAL_NAMES.md (LZMK files it under `Izrael, Palestina`); this row only records the Palestinian-capital form `Istočni Jeruzalem` / `Источни Јерусалим`. bs.wikipedia title is `Istočni Jerusalem`.",
+    "notes": "Declined Serbian forms are derived from the attested `Јерусалим` paradigm (Јерусалима, Јерусалиму, Јерусалимом) plus a regular adjective.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Fiji",
+    "iso2": "FJ",
+    "capitalEnglish": "Suva",
+    "capitalStatus": "official capital",
+    "wikidata": "Q38807",
+    "native": [
+      {
+        "name": "Suva",
+        "language": "fj",
+        "script": "Latn"
+      },
+      {
+        "name": "Suva",
+        "language": "en",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Suva",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3221",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Suva",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Suva"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Suve"
+      ],
+      "loc": [
+        "Suvi"
+      ],
+      "ins": [
+        "Suvom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Сува",
+      "wikipediaTitle": "Сува",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A1%D1%83%D0%B2%D0%B0",
+      "latinTransliteration": "Suva"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Суве"
+      ],
+      "dat": [
+        "Суви"
+      ],
+      "acc": [
+        "Суву"
+      ],
+      "ins": [
+        "Сувом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "attested in sr.wikipedia article text",
+      "ins": "derived"
+    },
+    "ambiguity": "`Suva` collides with the Serbian/Croatian adjective `suva` (feminine of `suh`, `dry`): capitalised `Suva` mid-sentence is the city, but `Suva` at a sentence start or in a title is ambiguous in running text. LZMK country name is `Fidži`.",
+    "notes": "Serbian article text attests Суве, Суви, Суву (Сувом derived). The LZMK adjective is `suvski`.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Kiribati",
+    "iso2": "KI",
+    "capitalEnglish": "South Tarawa",
+    "capitalStatus": "de facto capital (the atoll's southern part, in LZMK shared among Bairiki and other settlements)",
+    "wikidata": "Q131233",
+    "native": [
+      {
+        "name": "Tarawa",
+        "language": "en",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Tarawa",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3226",
+      "alternates": [
+        "Bairiki (LZMK entry 3073; gen. Bairikija, loc. u Bairikiju; adj. bairikijski / bajrikijski)",
+        "Južna Tarawa (hr.wikipedia and bs.wikipedia title, = Serbian `Јужна Тарава`)"
+      ],
+      "hrWikipediaTitle": "Južna Tarawa",
+      "hrWikipediaUrl": "https://hr.wikipedia.org/wiki/Ju%C5%BEna_Tarawa"
+    },
+    "bosnian": {
+      "form": "Južna Tarawa",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Ju%C5%BEna_Tarawa",
+      "wikidataLabel": "South Tarawa"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Tarawe"
+      ],
+      "loc": [
+        "Tarawi"
+      ],
+      "ins": [
+        "Tarawom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Јужна Тарава",
+      "wikipediaTitle": "Јужна Тарава",
+      "url": "https://sr.wikipedia.org/wiki/%D0%88%D1%83%D0%B6%D0%BD%D0%B0_%D0%A2%D0%B0%D1%80%D0%B0%D0%B2%D0%B0",
+      "latinTransliteration": "Južna Tarava"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Јужне Тараве"
+      ],
+      "dat": [
+        "Јужној Тарави"
+      ],
+      "acc": [
+        "Јужну Тараву"
+      ],
+      "ins": [
+        "Јужном Таравом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "derived",
+      "acc": "derived",
+      "ins": "derived"
+    },
+    "ambiguity": "Capital is not a single settlement: LZMK note: `U izvorima se za glavni grad navode toponimi Bairiki i Tarawa`. Croatian LZMK headword is `Tarawa`; sr.wikipedia titles the capital `Јужна Тарава` (`South Tarawa`), and has no article under `Тарава`. So the Croatian and Serbian forms are different names for different (nested) units: `Tarawa` (atoll) vs `Južna Tarawa` (urban council).",
+    "notes": "Serbian article text does not decline the name; the forms are derived adjective + feminine noun. LZMK native-language field: `engleski`. The Serbian Latin transliteration `Južna Tarava` also turns `w` into `v` (Cyrillic `в`).",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Marshall Islands",
+    "iso2": "MH",
+    "capitalEnglish": "Majuro",
+    "capitalStatus": "official capital",
+    "wikidata": "Q12919",
+    "native": [
+      {
+        "name": "Majuro",
+        "language": "mh",
+        "script": "Latn",
+        "romanization": "Mājro"
+      }
+    ],
+    "croatian": {
+      "form": "Majuro",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3151",
+      "alternates": [
+        "Dalap-Uliga-Darrit (LZMK entry 3108; gen. Dalap-Uliga-Darrita, loc. u Dalap-Uliga-Darritu)"
+      ]
+    },
+    "bosnian": {
+      "form": "Majuro",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Majuro"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Majura"
+      ],
+      "loc": [
+        "Majuru"
+      ],
+      "ins": [
+        "Majurom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Маџуро",
+      "wikipediaTitle": "Маџуро",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9C%D0%B0%D1%9F%D1%83%D1%80%D0%BE",
+      "latinTransliteration": "Madžuro"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Маџура"
+      ],
+      "dat": [
+        "Маџуру"
+      ],
+      "acc": [
+        "Маџуро"
+      ],
+      "ins": [
+        "Маџуром"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "Croatian `Majuro` and Serbian `Маџуро` (`Madžuro`) are different spellings (the LZMK adjective is `majurski / madžurski`). LZMK note: the capital function is shared by the islets Dalap, Uliga and Darrit in the Majuro atoll. LZMK country name is `Maršalovi Otoci`.",
+    "notes": "Serbian article text attests Маџуру and the adjective Маџурске; the genitive Маџура, accusative and instrumental are derived (the name ends in -о).",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Micronesia",
+    "iso2": "FM",
+    "capitalEnglish": "Palikir",
+    "capitalStatus": "official capital",
+    "wikidata": "Q42751",
+    "native": [
+      {
+        "name": "Palikir",
+        "language": "en",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Palikir",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3186",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Palikir",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Palikir"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Palikira"
+      ],
+      "loc": [
+        "Palikiru"
+      ],
+      "ins": [
+        "Palikirom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Паликир",
+      "wikipediaTitle": "Паликир",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9F%D0%B0%D0%BB%D0%B8%D0%BA%D0%B8%D1%80",
+      "latinTransliteration": "Palikir"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Паликира"
+      ],
+      "dat": [
+        "Паликиру"
+      ],
+      "acc": [
+        "Паликир"
+      ],
+      "ins": [
+        "Паликиром"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Mikronezija` (Federated States of Micronesia). Serbian article text attests Паликира and Паликиру.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Nauru",
+    "iso2": "NR",
+    "capitalEnglish": "Yaren",
+    "capitalStatus": "de facto seat of government; Nauru has no de jure capital",
+    "wikidata": "Q31026",
+    "native": [
+      {
+        "name": "Yaren",
+        "language": "na",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Yaren",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3250",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Yaren",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Yaren"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Yarena"
+      ],
+      "loc": [
+        "Yarenu"
+      ],
+      "ins": [
+        "Yarenom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Јарен",
+      "wikipediaTitle": "Јарен",
+      "url": "https://sr.wikipedia.org/wiki/%D0%88%D0%B0%D1%80%D0%B5%D0%BD",
+      "latinTransliteration": "Jaren"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Јарена"
+      ],
+      "dat": [
+        "Јарену"
+      ],
+      "acc": [
+        "Јарен"
+      ],
+      "ins": [
+        "Јареном"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "derived",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "Croatian `Yaren` vs Serbian `Јарен` (`Jaren`; LZMK adjective is `yarenski / jarenski`). sr.wikipedia article is titled `Јарен` and describes it as a district and the de facto administrative centre; Wikidata's English item is `Yaren District`.",
+    "notes": "Declined Serbian forms are derived [INFERENCE]: the sr.wikipedia article does not decline the name.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Palau",
+    "iso2": "PW",
+    "capitalEnglish": "Ngerulmud",
+    "capitalStatus": "official capital",
+    "wikidata": "Q515229",
+    "native": [
+      {
+        "name": "Ngerulmud",
+        "language": "pau",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Ngerulmud",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3175",
+      "alternates": [
+        "Melekeok (LZMK entry 3162; gen. Melekeoka, loc. u Melekeoku)"
+      ]
+    },
+    "bosnian": {
+      "form": "Ngerulmud",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Ngerulmud"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Ngerulmuda"
+      ],
+      "loc": [
+        "Ngerulmudu"
+      ],
+      "ins": [
+        "Ngerulmudom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Нгерулмуд",
+      "wikipediaTitle": "Нгерулмуд",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9D%D0%B3%D0%B5%D1%80%D1%83%D0%BB%D0%BC%D1%83%D0%B4",
+      "latinTransliteration": "Ngerulmud"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Нгерулмуда"
+      ],
+      "dat": [
+        "Нгерулмуду"
+      ],
+      "acc": [
+        "Нгерулмуд"
+      ],
+      "ins": [
+        "Нгерулмудом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "derived",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "LZMK note: the capital is given in sources as both `Ngerulmud` and `Melekeok` (same island, Babeldaob). The capital moved to Ngerulmud in 2006 (sr.wikipedia), previous capital Koror. hr.wikipedia has no article on Ngerulmud.",
+    "notes": "Declined Serbian forms are derived [INFERENCE]: the sr.wikipedia article does not decline the name.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Papua New Guinea",
+    "iso2": "PG",
+    "capitalEnglish": "Port Moresby",
+    "capitalStatus": "official capital",
+    "wikidata": "Q36526",
+    "native": [
+      {
+        "name": "Port Moresby",
+        "language": "en",
+        "script": "Latn"
+      },
+      {
+        "name": "Pot Mosbi",
+        "language": "tpi",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Port Moresby",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3192",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Port Moresby",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Port_Moresby"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Port Moresbyja"
+      ],
+      "loc": [
+        "Port Moresbyju"
+      ],
+      "ins": [
+        "Port Moresbyjem"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Порт Морсби",
+      "wikipediaTitle": "Порт Морсби",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9F%D0%BE%D1%80%D1%82_%D0%9C%D0%BE%D1%80%D1%81%D0%B1%D0%B8",
+      "latinTransliteration": "Port Morsbi"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Порт Морсбија"
+      ],
+      "dat": [
+        "Порт Морсбију"
+      ],
+      "acc": [
+        "Порт Морсби"
+      ],
+      "ins": [
+        "Порт Морсбијем"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "attested in sr.wikipedia article text"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Papuanska Nova Gvineja`. Serbian form is phonetic `Порт Морсби` (`Port Morsbi`), Croatian/Bosnian keep English `Port Moresby` (LZMK declines it with a -j- bridge: Port Moresbyja). The sr.wikipedia article attests Порт Морсбијем and Порт Морсбију; the genitive Порт Морсбија is derived.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Samoa",
+    "iso2": "WS",
+    "capitalEnglish": "Apia",
+    "capitalStatus": "official capital",
+    "wikidata": "Q36260",
+    "native": [
+      {
+        "name": "Apia",
+        "language": "sm",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Apia",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3067",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Apia",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Apia"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Apije"
+      ],
+      "loc": [
+        "Apiji"
+      ],
+      "ins": [
+        "Apijom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Апија",
+      "wikipediaTitle": "Апија",
+      "url": "https://sr.wikipedia.org/wiki/%D0%90%D0%BF%D0%B8%D1%98%D0%B0",
+      "latinTransliteration": "Apija"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Апије"
+      ],
+      "dat": [
+        "Апији"
+      ],
+      "acc": [
+        "Апију"
+      ],
+      "ins": [
+        "Апијом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "derived",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK adjective `apijski`. Croatian `Apia` (indeclinable stem with -ia → Apije, Apiji) differs from Serbian `Апија`. The sr.wikipedia article attests Апији; the genitive, accusative and instrumental are derived.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Solomon Islands",
+    "iso2": "SB",
+    "capitalEnglish": "Honiara",
+    "capitalStatus": "official capital",
+    "wikidata": "Q40921",
+    "native": [
+      {
+        "name": "Honiara",
+        "language": "en",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Honiara",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3129",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Honiara",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Honiara"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Honiare"
+      ],
+      "loc": [
+        "Honiari"
+      ],
+      "ins": [
+        "Honiarom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Хонијара",
+      "wikipediaTitle": "Хонијара",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A5%D0%BE%D0%BD%D0%B8%D1%98%D0%B0%D1%80%D0%B0",
+      "latinTransliteration": "Honijara"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Хонијаре"
+      ],
+      "dat": [
+        "Хонијари"
+      ],
+      "acc": [
+        "Хонијару"
+      ],
+      "ins": [
+        "Хонијаром"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "derived",
+      "acc": "attested in sr.wikipedia article text",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK country name is `Salomonovi Otoci`; LZMK adjective `honiarski / honijarski`. Serbian `Хонијара` (`Honijara`) vs Croatian `Honiara`. The sr.wikipedia article attests Хонијаре and Хонијару; the dative Хонијари and instrumental Хонијаром are derived.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Tonga",
+    "iso2": "TO",
+    "capitalEnglish": "Nukuʻalofa",
+    "capitalStatus": "official capital",
+    "wikidata": "Q38834",
+    "native": [
+      {
+        "name": "Nukuʻalofa",
+        "language": "to",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Nukuʻalofa",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3180",
+      "alternates": [
+        "Nuku'alofa (hr.wikipedia title, ASCII apostrophe)"
+      ],
+      "hrWikipediaTitle": "Nuku'alofa",
+      "hrWikipediaUrl": "https://hr.wikipedia.org/wiki/Nuku'alofa"
+    },
+    "bosnian": {
+      "form": "Nukuʻalofa",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Nuku%CA%BBalofa"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Nukuʻalofe"
+      ],
+      "loc": [
+        "Nukuʻalofi"
+      ],
+      "ins": [
+        "Nukuʻalofom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Нукуалофа",
+      "wikipediaTitle": "Нукуалофа",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9D%D1%83%D0%BA%D1%83%D0%B0%D0%BB%D0%BE%D1%84%D0%B0",
+      "latinTransliteration": "Nukualofa"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Нукуалофе"
+      ],
+      "dat": [
+        "Нукуалофи"
+      ],
+      "acc": [
+        "Нукуалофу"
+      ],
+      "ins": [
+        "Нукуалофом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "attested in sr.wikipedia article text",
+      "ins": "derived"
+    },
+    "ambiguity": "Contains the Tongan okina (U+02BB). Croatian drops it in the adjective (`nukualofski`) and the Serbian title `Нукуалофа` has none, so the Serbian Latin form `Nukualofa` differs from Croatian `Nukuʻalofa` only by the okina; hr.wikipedia uses an ASCII apostrophe (`Nuku'alofa`).",
+    "notes": "LZMK country name is `Tonga`. Serbian article text attests Нукуалофи (dat.), Нукуалофу (acc.), Нукуалофе (gen.); the instrumental is derived.",
+    "croatianEqualsSerbianLatin": false,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Tuvalu",
+    "iso2": "TV",
+    "capitalEnglish": "Funafuti",
+    "capitalStatus": "official capital",
+    "wikidata": "Q34126",
+    "native": [
+      {
+        "name": "Funafuti",
+        "language": "tvl",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Funafuti",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3117",
+      "alternates": [
+        "Vaiaku (LZMK entry 3236; gen. Vaiakua, loc. u Vaiakuu)",
+        "Fongafale (LZMK entry 3115; gen. Fongafalea, loc. u Fongafaleu)"
+      ]
+    },
+    "bosnian": {
+      "form": "Funafuti",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Funafuti"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Funafutija"
+      ],
+      "loc": [
+        "Funafutiju"
+      ],
+      "ins": [
+        "Funafutijem"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Фунафути",
+      "wikipediaTitle": "Фунафути",
+      "url": "https://sr.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%B0%D1%84%D1%83%D1%82%D0%B8",
+      "latinTransliteration": "Funafuti"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Фунафутија"
+      ],
+      "dat": [
+        "Фунафутију"
+      ],
+      "acc": [
+        "Фунафути"
+      ],
+      "ins": [
+        "Фунафутијем"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "LZMK note: sources name the capital as Vaiaku, Fongafale or Funafuti (settlement on the islet Fongafale in the Funafuti atoll). sr.wikipedia and hr.wikipedia use `Funafuti`.",
+    "notes": "Serbian article text attests Фунафутија and Фунафутију; the instrumental Фунафутијем is derived. The Tuvaluan spelling is the same as the Croatian one.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Vanuatu",
+    "iso2": "VU",
+    "capitalEnglish": "Port Vila",
+    "capitalStatus": "official capital",
+    "wikidata": "Q37806",
+    "native": [
+      {
+        "name": "Port Vila",
+        "language": "bi",
+        "script": "Latn"
+      },
+      {
+        "name": "Port Vila",
+        "language": "en",
+        "script": "Latn"
+      },
+      {
+        "name": "Port-Vila",
+        "language": "fr",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Port Vila",
+      "source": "LZMK",
+      "url": "https://egzonimi.lzmk.hr/?p=3194",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Port Vila",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Port_Vila"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Port Vile"
+      ],
+      "loc": [
+        "Port Vili"
+      ],
+      "ins": [
+        "Port Vilom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "LZMK",
+      "loc": "LZMK (u-phrase, preposition stripped)",
+      "ins": "derived (LZMK lists no instrumental; regular -om/-em)"
+    },
+    "serbianCyrillic": {
+      "form": "Порт Вила",
+      "wikipediaTitle": "Порт Вила",
+      "url": "https://sr.wikipedia.org/wiki/%D0%9F%D0%BE%D1%80%D1%82_%D0%92%D0%B8%D0%BB%D0%B0",
+      "latinTransliteration": "Port Vila"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Порт Виле"
+      ],
+      "dat": [
+        "Порт Вили"
+      ],
+      "acc": [
+        "Порт Вилу"
+      ],
+      "ins": [
+        "Порт Вилом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "attested in sr.wikipedia article text",
+      "ins": "derived"
+    },
+    "ambiguity": null,
+    "notes": "LZMK lists the native names `Port Vila, Port Vila, Port-Vila` (Bislama, English, French). Serbian form equals Croatian in Latin (`Port Vila`). The sr.wikipedia article attests Порт Виле, Порт Вили and Порт Вилу; the instrumental is derived.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Cook Islands",
+    "iso2": "CK",
+    "capitalEnglish": "Avarua",
+    "capitalStatus": "capital of a self-governing state in free association with New Zealand (not a UN member; included for completeness)",
+    "wikidata": "Q170482",
+    "native": [
+      {
+        "name": "Avarua",
+        "language": "en",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Avarua",
+      "source": "hr.wikipedia (no LZMK entry)",
+      "url": "https://hr.wikipedia.org/wiki/Avarua",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Avarua",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Avarua"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Avarue"
+      ],
+      "loc": [
+        "Avarui"
+      ],
+      "ins": [
+        "Avaruom"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "derived",
+      "loc": "derived",
+      "ins": "derived",
+      "basis": "no LZMK entry; derived by the regular feminine -a declension [INFERENCE: stems in -ua are not attested in the sources read]"
+    },
+    "serbianCyrillic": {
+      "form": "Аваруа",
+      "wikipediaTitle": "Аваруа",
+      "url": "https://sr.wikipedia.org/wiki/%D0%90%D0%B2%D0%B0%D1%80%D1%83%D0%B0",
+      "latinTransliteration": "Avarua"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Аваруе"
+      ],
+      "dat": [
+        "Аваруи"
+      ],
+      "acc": [
+        "Аваруу"
+      ],
+      "ins": [
+        "Аваруом"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "derived",
+      "dat": "derived",
+      "acc": "derived",
+      "ins": "derived"
+    },
+    "ambiguity": "Declension of a stem in -ua is not attested in any source read; forms are derived and flagged. The Cook Islands Māori spelling was not separately sourced (the Wikidata English label is recorded).",
+    "notes": "Not a UN member state; whether to count it as a 'sovereign state' depends on the list used (it is treated as one in some lists of sovereign states). LZMK has no entry for the capital.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  },
+  {
+    "country": "Niue",
+    "iso2": "NU",
+    "capitalEnglish": "Alofi",
+    "capitalStatus": "capital of a self-governing state in free association with New Zealand (not a UN member; included for completeness)",
+    "wikidata": "Q30966",
+    "native": [
+      {
+        "name": "Alofi",
+        "language": "en",
+        "script": "Latn"
+      }
+    ],
+    "croatian": {
+      "form": "Alofi",
+      "source": "hr.wikipedia (no LZMK entry)",
+      "url": "https://hr.wikipedia.org/wiki/Alofi",
+      "alternates": []
+    },
+    "bosnian": {
+      "form": "Alofi",
+      "source": "bs.wikipedia",
+      "url": "https://bs.wikipedia.org/wiki/Alofi"
+    },
+    "croatianDeclension": {
+      "gen": [
+        "Alofija"
+      ],
+      "loc": [
+        "Alofiju"
+      ],
+      "ins": [
+        "Alofijem"
+      ]
+    },
+    "croatianDeclensionStatus": {
+      "gen": "derived",
+      "loc": "derived",
+      "ins": "derived",
+      "basis": "no LZMK entry; derived from the regular declension of -i stems (as LZMK `Funafuti → Funafutija`)"
+    },
+    "serbianCyrillic": {
+      "form": "Алофи",
+      "wikipediaTitle": "Алофи",
+      "url": "https://sr.wikipedia.org/wiki/%D0%90%D0%BB%D0%BE%D1%84%D0%B8",
+      "latinTransliteration": "Alofi"
+    },
+    "serbianDeclension": {
+      "gen": [
+        "Алофија"
+      ],
+      "dat": [
+        "Алофију"
+      ],
+      "acc": [
+        "Алофи"
+      ],
+      "ins": [
+        "Алофијем"
+      ]
+    },
+    "serbianDeclensionStatus": {
+      "gen": "attested in sr.wikipedia article text",
+      "dat": "attested in sr.wikipedia article text",
+      "acc": "equal to nominative (inanimate accusative)",
+      "ins": "derived"
+    },
+    "ambiguity": "The Niuean spelling was not separately sourced (the Wikidata English label is recorded). `Alofi` is also the name of an island in Wallis and Futuna.",
+    "notes": "Not a UN member state; whether to count it depends on the list used. The sr.wikipedia article attests Алофија and Алофију; the instrumental is derived. LZMK has no entry for the capital.",
+    "croatianEqualsSerbianLatin": true,
+    "accessed": "2026-12-02"
+  }
+]

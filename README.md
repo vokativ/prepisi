@@ -30,6 +30,19 @@ forking the conversion rules or vocabulary.
 - Bidirectional Ekavian ↔ Ijekavian conversion from reviewed families, aligned
   corpus observations, and compact srLex/hrLex-derived inflections, with
   reviewed three-way Ikavian coverage where available.
+- Cyrillic → Latin covers Ukrainian, Belarusian, Russian, Bulgarian, Macedonian,
+  and Kazakh letters. Russian follows the Pravopis transcription (`Объект` →
+  `Objekt`, `Ельцин` → `Jeljcin`), with a lexicon of major Russian cities and
+  figures (`Sankt Peterburg`, `Rostov na Donu`, `Dostojevski`). Foreign names are
+  not half-converted (`Ciudad de México`, `Chicago`, `St. George's Hospital`).
+- Latin → Cyrillic capital-city names for all world capitals, following the
+  Serbian government commission list (`Washington` → `Вашингтон`, `Bruxelles` →
+  `Брисел`, `Canberra` → `Канбера`). The options-page setting **Prilagođeni
+  nazivi stranih glavnih gradova** is on by default; when off, the original Latin
+  name is kept.
+- A reviewed table of 127 loanword spellings that Croatian keeps in the original
+  form and Serbian adapts (`summit` → `самит`, `jazz` → `џез`, `e-mail` →
+  `имејл`).
 - Combined conversion in one action, for example Ijekavian Cyrillic → Ekavian Latin.
 - One-click controls: choosing a script, pronunciation, or highlight setting applies
   immediately to the active page.
@@ -39,8 +52,8 @@ forking the conversion rules or vocabulary.
   after navigation. Reviewed news portals share rules across a finite list of
   explicit editorial aliases such as the apex and `www` host; unknown sites
   remain exact-host. Firefox predeclares the reviewed portal catalog for its
-  event page. The Mozilla-signed listing is live at v0.9.3; exact signed-package
-  regression validation remains pending.
+  event page. The Mozilla-signed listing is live at v0.9.3 (1.0.0 is prepared,
+  not submitted); exact signed-package regression validation remains pending.
 - A one-click Latin/Cyrillic interface switch, stored locally and independent of
   the script selected for the web page.
 - Optional dialect-only highlighting through browser-native text ranges; page HTML
@@ -49,8 +62,10 @@ forking the conversion rules or vocabulary.
 - Dynamic-page support through a scoped DOM observer.
 - Preservation of code, form fields, editable areas, URLs, email addresses, handles,
   explicitly foreign-language spans, built-in brands, and custom protected names.
-- Official-capitalization protection for 711 unique company names from the 2026
-  Fortune 500, FTSE 100, CAC 40, DAX 40, and IBEX 35 snapshots.
+- Official-capitalization protection for 805 unique names: companies from the 2026
+  Fortune 500, FTSE 100, CAC 40, DAX 40, and IBEX 35 snapshots, plus notable
+  free and open-source software foundations and projects such as Apache, Mozilla,
+  Eclipse, and Debian.
 - No server, telemetry, analytics, account, or network request.
 - Minimal platform-appropriate permissions: Chrome, Edge, and Safari touch only
   the active page until an exact host or finite reviewed portal family is
@@ -71,9 +86,9 @@ forking the conversion rules or vocabulary.
   </a>
 </p>
 
-- **Chrome / Chromium:** [**Chrome Web Store**](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) (v0.9.1 published; v0.9.3 in review)
-- **Firefox (Desktop & Android):** [**Mozilla Add-ons**](https://addons.mozilla.org/firefox/addon/prepisi-converter/) (v0.9.3 — published)
-- **Microsoft Edge:** [**Microsoft Edge Add-ons**](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) (v0.9.3 — published; desktop/mobile smoke tests remain)
+- **Chrome / Chromium:** [**Chrome Web Store**](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) (v0.9.3 published; 1.0.0 prepared, not submitted)
+- **Firefox (Desktop & Android):** [**Mozilla Add-ons**](https://addons.mozilla.org/firefox/addon/prepisi-converter/) (v0.9.3 — published; 1.0.0 prepared, not submitted)
+- **Microsoft Edge:** [**Microsoft Edge Add-ons**](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) (v0.9.3 — published; 1.0.0 prepared, not submitted; desktop/mobile smoke tests remain)
 
 ## Load unpacked for development
 
@@ -135,6 +150,12 @@ research candidates visibly separate:
 - [`research/COUNTRY_DEMONYM_AUDIT.md`](research/COUNTRY_DEMONYM_AUDIT.md)
   records the separate full-lexicon check for jat-sensitive country and citizen
   names, including known corpus gaps;
+- [`research/CAPITAL_NAMES.md`](research/CAPITAL_NAMES.md),
+  [`research/SERBIAN_EXONYM_AUTHORITIES.md`](research/SERBIAN_EXONYM_AUTHORITIES.md),
+  and [`research/LOANWORD_SPELLINGS.md`](research/LOANWORD_SPELLINGS.md) record the
+  evidence behind the capital-city exonyms and loanword spellings;
+- [`docs/RELEASE_1.0.0.md`](docs/RELEASE_1.0.0.md) holds the prepared (not
+  submitted) 1.0.0 release notes, permission diff, and store checklists;
 - [`research/BROWSER_COMPATIBILITY.md`](research/BROWSER_COMPATIBILITY.md) records
   browser support decisions and official vendor sources;
 - [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) is the concise machine-handoff
@@ -289,7 +310,8 @@ Brand preservation is similarly explicit. Unknown names cannot always be
 distinguished from ordinary sentence-initial words without a remote model, so the
 extension combines a small built-in list, automatically protected structural text,
 foreign-language markup, and a local user-maintained list.
-The company snapshot adds 715 list positions (711 unique names) and protects them
+The company snapshot adds 715 list positions (711 unique names) and the
+software-foundation list adds 94, together 809 positions (805 unique names). All are protected
 case-sensitively, so `Orange` can remain a company while ordinary lowercase
 `orange` is still convertible. The list is bundled and never refreshed while a
 user browses.
@@ -323,10 +345,10 @@ All browser packages use the same files in `src/`, including one small
 
 | Target | Repository state | Distribution path |
 |---|---|---|
-| Chrome desktop | Generated Chromium build; tested primary target; v0.9.1 published, v0.9.3 in review | Chrome Web Store |
-| Edge desktop, Android, and iOS | Generated Edge package; v0.9.3 published; desktop and both mobile platforms still require smoke tests | Microsoft Edge Add-ons |
+| Chrome desktop | Generated Chromium build; tested primary target; v0.9.3 published; 1.0.0 prepared, not submitted | Chrome Web Store |
+| Edge desktop, Android, and iOS | Generated Edge package; v0.9.3 published, 1.0.0 prepared, not submitted; desktop and both mobile platforms still require smoke tests | Microsoft Edge Add-ons |
 | Brave and Opera desktop | Chromium compatibility candidates; test before claiming support | Chrome Web Store / Opera Add-ons |
-| Firefox desktop and Android | Generated MV3 build; v0.9.3 signed and published; exact signed-package device regression remains | Mozilla Add-ons |
+| Firefox desktop and Android | Generated MV3 build; v0.9.3 signed and published, 1.0.0 prepared, not submitted; exact signed-package device regression remains | Mozilla Add-ons |
 | Safari macOS, iOS, and iPadOS | Generated web-extension source; Apple wrapper and device QA still required; App Store submission postponed | Xcode/App Store/TestFlight |
 | Yandex Android | Exploratory Chromium-mobile target after a published Chrome build | Chrome/Opera catalog or developer loading |
 | Orion iOS/iPadOS | Exploratory manual Safari-extension compatibility test, not a release target | User-installed compatible extension |
@@ -334,8 +356,8 @@ All browser packages use the same files in `src/`, including one small
 | Chrome Android and Firefox iOS | Not supported by those browsers' public extension models | None |
 
 The Edge target is a separately named package for Microsoft Partner Center but
-shares the Chromium manifest and runtime. Its v0.9.3 package is now published
-in Microsoft Edge Add-ons; desktop and mobile smoke tests remain separate from
+shares the Chromium manifest and runtime. Its v0.9.3 package is published
+in Microsoft Edge Add-ons (source 1.0.0 is prepared, not submitted); desktop and mobile smoke tests remain separate from
 store publication. The Firefox target declares desktop 140 and Android 142
 minimums, a stable add-on ID, and no data collection; its v0.9.3 listing is
 signed and live, while exact signed-package regression testing remains open.
