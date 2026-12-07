@@ -539,8 +539,8 @@ test("dialect data is organised as auditable word families", () => {
   assert.equal(converter.DIALECT_SOURCES.lexicons.sourceRows.srLex, 6905941);
   assert.equal(converter.DIALECT_SOURCES.lexicons.sourceRows.hrLex, 6427709);
   assert.equal(converter.DIALECT_SOURCES.lexicons.relationVocabularyExhaustive, false);
-  assert.equal(converter.DIALECT_SOURCES.lexicons.lemmaPairsConsidered, 3633);
-  assert.equal(converter.DIALECT_SOURCES.lexicons.distinctPairs, 29755);
+  assert.equal(converter.DIALECT_SOURCES.lexicons.lemmaPairsConsidered, 3631);
+  assert.equal(converter.DIALECT_SOURCES.lexicons.distinctPairs, 29508);
   assert.equal(converter.DIALECT_SOURCES.lexicons.ikavianPairs, 104);
   const human = converter.DIALECT_SOURCES.lexicons.relationSources
     .find((source) => source.status === "reviewed" && source.role === "primary-human-review");
@@ -556,7 +556,7 @@ test("dialect data is organised as auditable word families", () => {
   assert.equal(ikavian.source, "https://hdl.handle.net/11356/1765");
   const rsj = converter.DIALECT_SOURCES.lexicons.relationSources.find((source) => source.name === "rsj-2011");
   assert.equal(rsj.status, "reference-confirmed");
-  assert.equal(rsj.suppliedPairs, 3455);
+  assert.equal(rsj.suppliedPairs, 3453);
   assert.equal(
     converter.DIALECT_SOURCES.lexicons.relationSources.find((source) => source.status === "corpus-observed").role,
     "secondary"
@@ -924,4 +924,215 @@ test("Ekavian video converts to vidio only as the verb, never as the noun", () =
 test("Ijekavian vidio stays the verb in every direction", () => {
   assert.equal(converter.convertText("Vidio sam novi video.", dialect("ekavian")), "Video sam novi video.");
   assert.equal(converter.convertText("Vidio sam", dialect("ikavian")), "Vidija sam");
+});
+
+function assertContextRows(rows, options) {
+  for (const [input, expected] of rows) {
+    const target = options ?? (/\p{Script=Cyrillic}/u.test(input) ? dialect("ijekavian", "cyrillic") : dialect("ijekavian"));
+    assert.equal(converter.convertText(input, target), expected, input);
+  }
+}
+
+test("Ekavian leti becomes ljeti only as the adverb 'in summer'", () => {
+  assertContextRows([
+    ["Ove godine leti 2025.", "Ove godine ljeti 2025."],
+    ["Ovog leti idemo na more.", "Ovog ljeti idemo na more."],
+    ["Prošlog leti smo bili u Grčkoj.", "Prošlog ljeti smo bili u Grčkoj."],
+    ["Sledećeg leti putujemo.", "Sljedećeg ljeti putujemo."],
+    ["Zimi i leti radimo isto.", "Zimi i ljeti radimo isto."],
+    ["Leti i zimi je gužva.", "Ljeti i zimi je gužva."],
+    ["Leti 2025. godine sam bio tamo.", "Ljeti 2025. godine sam bio tamo."],
+    ["Svakog leti dolazimo.", "Svakog ljeti dolazimo."],
+    ["Ових година лети 2025.", "Ових година љети 2025."],
+    ["Прошлог лети смо били тамо.", "Прошлог љети смо били тамо."]
+  ]);
+  const verb = [
+    "Avion leti.",
+    "Ptica leti na jug.",
+    "Leti na Mars.",
+    "Leti brzo.",
+    "Avion leti 900 km/h.",
+    "Avion leti 2000 metara iznad zemlje.",
+    "Leti je toplo.",
+    "Ова птица лети високо.",
+    "Zimi ptica leti na jug."
+  ];
+  for (const input of verb) {
+    assert.equal(converter.convertText(input, dialect("ijekavian")), input, input);
+  }
+  assert.equal(converter.convertText("Avion leti.", dialect("ijekavian", "cyrillic")), "Авион лети.");
+  assert.equal(converter.convertText("Ljeti je toplo.", dialect("ekavian")), "Leti je toplo.");
+  assert.equal(converter.convertText("Avion leti.", dialect("ekavian")), "Avion leti.");
+});
+
+test("Ekavian leta/letu/letom become ljeta/ljetu/ljetom by default, except for flights", () => {
+  assertContextRows([
+    ["Ovog leta idemo na more.", "Ovog ljeta idemo na more."],
+    ["Prošlog leta smo bili u Grčkoj.", "Prošlog ljeta smo bili u Grčkoj."],
+    ["Tokom leta 2025. bilo je vruće.", "Tokom ljeta 2025. bilo je vruće."],
+    ["Zime i leta su različiti.", "Zime i ljeta su različiti."],
+    ["Do leta ćemo završiti.", "Do ljeta ćemo završiti."],
+    ["Od leta radim ovde.", "Od ljeta radim ovdje."],
+    ["Tokom leta je bilo toplo.", "Tokom ljeta je bilo toplo."],
+    ["U toku leta smo putovali.", "U toku ljeta smo putovali."],
+    ["Početkom leta je počelo.", "Početkom ljeta je počelo."],
+    ["Sredinom leta smo otišli.", "Sredinom ljeta smo otišli."],
+    ["Krajem leta se vraćamo.", "Krajem ljeta se vraćamo."],
+    ["Kraj leta je blizu.", "Kraj ljeta je blizu."],
+    ["Preko leta radim.", "Preko ljeta radim."],
+    ["Za vreme leta je vruće.", "Za vrijeme ljeta je vruće."],
+    ["Leta su prolazila.", "Ljeta su prolazila."],
+    ["Prošla su tri leta.", "Prošla su tri ljeta."],
+    ["Sva leta su bila topla.", "Sva ljeta su bila topla."],
+    ["Mnogo leta je prošlo.", "Mnogo ljeta je prošlo."],
+    ["Letom je bilo toplo.", "Ljetom je bilo toplo."],
+    ["Ovim letom idemo na more.", "Ovim ljetom idemo na more."],
+    ["Tim letom smo se upoznali.", "Tim ljetom smo se upoznali."],
+    ["Ovom letom sam srećan.", "Ovom ljetom sam srećan."],
+    ["Tom letu se radujem.", "Tom ljetu se radujem."],
+    ["Ovom letu se radujem.", "Ovom ljetu se radujem."],
+    ["Radujem se letu na moru.", "Radujem se ljetu na moru."],
+    ["Tog letu se radujem.", "Tog ljetu se radujem."],
+    ["Прошлог лета смо путовали.", "Прошлог љета смо путовали."],
+    ["Лета су пролазила.", "Љета су пролазила."],
+    ["Током лета је било топло.", "Током љета је било топло."],
+    ["Лета 2025. је било топло.", "Љета 2025. је било топло."],
+    ["Почетком лета идемо.", "Почетком љета идемо."],
+    ["Радујем се лету на мору.", "Радујем се љету на мору."]
+  ]);
+  for (const input of [
+    "Otkazivanje leta je skupo.",
+    "Kašnjenje leta je dugo.",
+    "Broj leta je poznat.",
+    "Cijena leta je visoka.",
+    "Karta za let leta.",
+    "Putnici leta su stigli.",
+    "Posada leta je spremna.",
+    "Tokom leta aviona bilo je mirno.",
+    "Tokom leta avion je pao.",
+    "Povratnog leta nema.",
+    "Direktnog leta nema.",
+    "Aerodrom leta nije pronašao.",
+    "Čarter leta je otkazan.",
+    "Putnici u letu su mirni.",
+    "Ptica u letu.",
+    "Bio sam na letu za Beč.",
+    "Leta Gospodnjeg 1389.",
+    "Број лета је велик.",
+    "Отказивање лета је скупо.",
+    "Путници у лету су мирни.",
+    "Лета Господњег 1389."
+  ]) {
+    assert.equal(converter.convertText(input, dialect("ijekavian")), input, input);
+  }
+  assert.equal(converter.convertText("Ljeta su duga.", dialect("ekavian")), "Leta su duga.");
+  assert.equal(converter.convertText("Cena leta je visoka.", dialect("ijekavian")), "Cijena leta je visoka.");
+  assert.equal(converter.convertText("Po ljetu i ljetom.", dialect("ekavian")), "Po letu i letom.");
+  assert.equal(converter.convertText("Radujem se ljetu na moru.", dialect("ekavian")), "Radujem se letu na moru.");
+  assert.equal(converter.convertText("Љета су дуга.", dialect("ekavian", "cyrillic")), "Лета су дуга.");
+  assert.equal(converter.convertText("Радујем се љету на мору.", dialect("ekavian", "cyrillic")), "Радујем се лету на мору.");
+});
+
+test("Ekavian sveta/svetu become svijeta/svijetu as 'world', not the holy feminine", () => {
+  assertContextRows([
+    ["Širom sveta se priča o tome.", "Širom svijeta se priča o tome."],
+    ["Prvenstvo sveta počinje.", "Prvenstvo svijeta počinje."],
+    ["Živi u svetu bez mira.", "Živi u svijetu bez mira."],
+    ["Kraj sveta je blizu.", "Kraj svijeta je blizu."],
+    ["Najbolji u svetu.", "Najbolji u svijetu."],
+    ["Sveta je velika i lepa.", "Svijeta je velika i lijepa."],
+    ["Широм света се прича.", "Широм свијета се прича."],
+    ["Живи у свету без мира.", "Живи у свијету без мира."]
+  ]);
+  for (const input of [
+    "Otišli su na Svetu Goru.",
+    "Bila je Sveta Gora.",
+    "To je sveta tajna.",
+    "Poškropi svetu vodicu.",
+    "Slavimo Svetu Petku.",
+    "Pomoli se svetu Anu.",
+    "Dođoše u svetu zemlju.",
+    "Pročitaj svetu knjigu.",
+    "Prisustvuj svetu misu.",
+    "Na Svetu Trojicu idemo.",
+    "Служили су свету литургију."
+  ]) {
+    assert.equal(converter.convertText(input, dialect("ijekavian")), input, input);
+  }
+});
+
+test("Ekavian svetom becomes svijetom only as 'world', never as the saint's title", () => {
+  assertContextRows([
+    ["Pred svetom je dug put.", "Pred svijetom je dug put."],
+    ["Sa celim svetom se družimo.", "Sa cijelim svijetom se družimo."],
+    ["S čitavim svetom ne možeš ratovati.", "S čitavim svijetom ne možeš ratovati."],
+    ["Trče za svetom.", "Trče za svijetom."],
+    ["Nad svetom lebdi pesma.", "Nad svijetom lebdi pjesma."],
+    ["Među svetom nema mira.", "Među svijetom nema mira."],
+    ["Putuje svetom već godinama.", "Putuje svijetom već godinama."],
+    ["Пред светом је дуг пут.", "Пред свијетом је дуг пут."],
+    ["Са целим светом се дружимо.", "Са цијелим свијетом се дружимо."]
+  ]);
+  const saint = [
+    "Sa svetom Savom.",
+    "Pred svetom Petrom.",
+    "Sa Svetom Petrom smo bili.",
+    "Sa svetom pismom.",
+    "Pred svetom vodom.",
+    "Svetom ratu su se protivili.",
+    "Sa svetom liturgijom.",
+    "Svetom Savi se mole.",
+    "Са светом Савом."
+  ];
+  for (const input of saint) {
+    assert.equal(converter.convertText(input, dialect("ijekavian")), input, input);
+  }
+  assert.equal(converter.convertText("Pred svijetom.", dialect("ekavian")), "Pred svetom.");
+});
+
+test("Ekavian veće/veća/veću/većem become vijeće forms only as the noun 'council'", () => {
+  assertContextRows([
+    ["Gradsko veće je odlučilo.", "Gradsko vijeće je odlučilo."],
+    ["Odluka opštinskog veća.", "Odluka opštinskog vijeća."],
+    ["Sednica sudskog veća.", "Sjednica sudskog vijeća."],
+    ["Radi u gradskom veću.", "Radi u gradskom vijeću."],
+    ["Sa nadzornim većem se sastao.", "Sa nadzornim vijećem se sastao."],
+    ["Izvršno veće je zasedalo.", "Izvršno vijeće je zasjedalo."],
+    ["Predstavnici su ušli u Veće.", "Predstavnici su ušli u Vijeće."],
+    ["Veće je odlučilo da usvoji budžet.", "Vijeće je odlučilo da usvoji budžet."],
+    ["Član veća je odstupio.", "Član vijeća je odstupio."],
+    ["Nastavna veća zasedaju.", "Nastavna vijeća zasjedaju."],
+    ["Градско веће је одлучило.", "Градско вијеће је одлучило."],
+    ["Одлука општинског већа.", "Одлука општинског вијећа."]
+  ]);
+  const comparative = [
+    "Veće iskustvo je prednost.",
+    "Sve veće gužve.",
+    "Što veće, to bolje.",
+    "Imamo veću kuću.",
+    "Razgovarao je sa većem brojem ljudi.",
+    "Mi smo veća porodica.",
+    "Ovo je veće od juče.",
+    "Postoji veća šansa.",
+    "Веће искуство је предност.",
+    "Имамо већу кућу."
+  ];
+  for (const input of comparative) {
+    assert.equal(converter.convertText(input, dialect("ijekavian")), input, input);
+  }
+  assert.equal(converter.convertText("Veće iskustvo.", dialect("ijekavian", "cyrillic")), "Веће искуство.");
+});
+
+test("Ijekavian vijeće, ljeti and svijetom still convert to the Ekavian forms", () => {
+  assertContextRows([
+    ["Gradsko vijeće je odlučilo.", "Gradsko veće je odlučilo."],
+    ["Vijeće je odlučilo.", "Veće je odlučilo."],
+    ["Odluka vijeća.", "Odluka veća."],
+    ["U vijeću.", "U veću."],
+    ["Sa vijećem.", "Sa većem."],
+    ["Ljeti je toplo.", "Leti je toplo."],
+    ["Pred svijetom.", "Pred svetom."],
+    ["Вијеће је одлучило.", "Веће је одлучило."]
+  ], dialect("ekavian"));
+  assert.equal(converter.convertText("Veće iskustvo je veće od vijeća.", dialect("ekavian")), "Veće iskustvo je veće od veća.");
 });

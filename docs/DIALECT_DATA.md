@@ -147,25 +147,24 @@ The following figures describe the version 0.9.1 language-data snapshot
 as generated on 2026-12-04. They are
 useful audit checks, not language-wide totals or permanent acceptance thresholds:
 
-- 52 manually curated families and 29,869 merged exact surface groups;
+- 52 manually curated families and 29,623 merged exact surface groups;
 - 257 merged groups have a reviewed Ikavian third form;
-- 3,633 deduplicated lemma relationships were considered by the lexicon builder,
-  3,455 of them from `data/rsj-2011/lemmas.json`;
-- 1,798 lemma relationships matched srLex/hrLex morphology;
-- 29,755 distinct lexicon-expanded surface pairs were emitted, including 104 with
-  an Ikavian form: 10,082 from the relation sources other than the RSJ tiers (1,733
+- 3,631 deduplicated lemma relationships were considered by the lexicon builder,
+  3,453 of them from `data/rsj-2011/lemmas.json`;
+- 1,796 lemma relationships matched srLex/hrLex morphology;
+- 29,508 distinct lexicon-expanded surface pairs were emitted, including 104 with
+  an Ikavian form: 9,975 from the relation sources other than the RSJ tiers (1,732
   of them recovered from variant slots and `-eo/-io` participles that the strict
-  slot rules (8,348 pairs) discarded), 16,876 from Tier A and 2,797 from Tier B;
-  the module is 1.23 MB (about 175 KiB gzipped at level 9), up from 405 KB;
-- 5,793 morphology slots were rejected by the strict rules because competing
-  variants remained; the form-by-form pairing recovered pairs from 5,311 of them
-  and 482 stay rejected (their variants share no jat correspondence, such as
-  `ej/ij` or `št/šć`);
-- 268 recovered pairs were dropped: 214 with length marks, 16 blocked, 20 whose
-  Ekavian form would have named two groups, and 18 `-eo/-io` participles whose
+  slot rules discarded), 16,782 from Tier A and 2,751 from Tier B;
+  the module is 1.22 MB (about 183 KiB gzipped at level 9), up from 405 KB;
+- the form-by-form pairing of slots with competing variants recovered pairs from
+  5,306 of the slots the strict rules rejected; the rest stay rejected (their
+  variants share no jat correspondence, such as `ej/ij` or `št/šć`);
+- 349 recovered pairs were dropped: 214 with length marks, 32 blocked, 20 whose
+  Ekavian form would have named two groups, 17 `-eo/-io` participles whose
   `-io` or `-eo` form also reads as another word (`opustio` of `opustiti`, `video`
-  the noun); 70 Ekavian forms remain ambiguous in
-  the merged groups, exactly as before recovery;
+  the noun), and 66 by the lexical guard (`sedam`, `nego`, `vide`); 67 Ekavian forms
+  remain ambiguous in the merged groups, exactly as before recovery;
 - the top-10,000 discovery report contains 876 candidates: 537 already known
   (including 341 approved on 2026-12-04 after a check against RSJ 2011),
   59 strict audited additions, and 280 review candidates, 26 of them rejected as
@@ -177,18 +176,23 @@ useful audit checks, not language-wide totals or permanent acceptance thresholds
   families are selected in the durable relation file.
 
 The build report `research/generated/rsj-tiers.json` carries the RSJ tier counts.
-Tier A: 2,892 lemma pairs that only RSJ supplies, 1,136 of them found in both
-lexicons, 17,552 surface candidates, 102 already present, 16,876 added; 574
-dropped: 304 with length marks, 75 with an Ekavian form that would name two
-groups, 87 homographs, 94 `-eo/-io` participles whose Ijekavian form has no jat
-letter (`pustio`, `letio` are also Ekavian forms of `-iti` verbs), 12 whose forms
-differ by more than a jat reflex, 1 blocked and 1 aliased. Tier B: 1,768 entries
-generated, 3,396 pairs with an attested form, 336 already present, 2,797 added;
-263 dropped (76 Ekavian collisions, 1 Ijekavian collision, 116 homographs, 8 `-eo/-io` participles whose form also reads as another word (`obeleo`, `posedeo`), 38
-participles, 24 not jat-related). Tier C (not shipped): 12,922 candidate pairs,
-12,573 of which would pass the same guards; adding them would make the module
-1.75 MB (264 KB gzipped, +75 KB). No form that converted before the RSJ tiers
-converts differently now.
+Tier A: 2,891 lemma pairs that only RSJ supplies, 1,135 of them found in both
+lexicons, 17,523 surface candidates, 102 already present, 16,782 added; 639
+dropped: 304 with length marks, 71 with an Ekavian form that would name two
+groups, 24 homographs, 62 by the lexical guard, 44 by the generated-tier guard, 94
+`-eo/-io` participles whose Ijekavian form has no jat letter (`pustio`, `letio` are
+also Ekavian forms of `-iti` verbs), 3 whose forms differ by more than a jat
+reflex, 36 blocked and 1 aliased. Tier B: 1,768 entries generated, 3,396 pairs
+with an attested form, 333 already present, 2,751 added; 312 dropped (75 Ekavian
+collisions, 1 Ijekavian collision, 35 homographs, 103 by the lexical guard, 37 by
+the generated-tier guard, 8 `-eo/-io` participles whose form also reads as another
+word (`obeleo`, `posedeo`), 32 participles, 17 not jat-related, 4 blocked). Tier C
+(not shipped): 12,922 candidate pairs, 12,573 of which would pass the same guards;
+adding them would make the module 1.74 MB (263 KB gzipped, +75 KB). No form that
+converted before the RSJ tiers converts differently now. The lexical guard (below)
+rejects 231 distinct pairs across all stages, 110 of which were shipped before it
+existed, and the generated-tier guard (below) a further 78; with the reviewed blocks
+the shipped set went from 29,755 to 29,508 pairs and gained none.
 
 To inspect the live generated counts without editing files:
 
@@ -283,8 +287,38 @@ auxiliary `biti` (`sam`, `je`, `nije`, `bih`, `bi`, ...): `Video sam`, `Nije vid
 (`novi`, `taj`, `kratki`) or a following compound partner (`snimak`, `igra`, `klip`,
 `konferencija`, ...) makes it the noun even beside `je` (`Novi video je objavljen`).
 Otherwise it is left unchanged (`Pogledajte video`). Ijekavian `vidio` has no noun
-homograph and always converts. The per-form rules live in `HOMOGRAPH_CONTEXT_RULES`
-in `src/converter.js`; further homographs are added there.
+homograph and always converts.
+
+Three more Ekavian forms are gated the same way, with the data rows left as they
+are and the default being "unchanged" unless the context marks the converting
+reading. A rule is either a trigger list (`video`) or a `decide(context)` function
+that sees the clause neighbours, the surrounding text and the casing:
+
+- `leti` becomes `ljeti` only as the adverb "in summer": after a time determiner
+  (`ovog`, `prošlog`, `sledećeg`, `svakog`, `celog`, ...), before a year
+  (`leti 2025.`, but not a measure such as `leti 2000 metara`), or next to another
+  season (`zimi i leti`, `leti i zimi`). `Avion leti`, `Leti na Mars` and `Leti je
+  toplo` stay the verb.
+- `leta`, `letu`, `letom` become `ljeta`, `ljetu`, `ljetom` only with the same
+  summer cues as `leti` (`ovog leta`, `leta 2025.`, `zime i leta`); `otkazivanje
+  leta`, `u letu` stay the flight.
+- `sveta`, `svetu` become `svijeta`, `svijetu` ("world") by default, but a
+  capitalised mid-sentence `Sveta`/`Svetu` or a holy noun after it (`sveta tajna`,
+  `svetu vodicu`, `Svetu Goru`) stay the holy feminine.
+- `svetom` becomes `svijetom` only as "world", after `s`, `sa`, `pred`, `nad`,
+  `za`, `među` (also `sa celim svetom`) or a verb of travelling (`putuje svetom`).
+  A following capitalised name or a holy-thing noun (`sa svetom Savom`, `pred svetom
+  vodom`) and a capitalised `Svetom` mid-sentence stay the saint's title.
+- `veće`, `veća`, `veću`, `većem` become `vijeće`, `vijeća`, `vijeću`, `vijećem`
+  only as "council": after a council adjective (`gradsko`, `opštinskog`, `sudskom`,
+  `nadzornim`, ...) or noun (`član veća`, `sednica veća`), mid-sentence `Veće`, or
+  before a council verb (`Veće je odlučilo`). The comparative (`veće iskustvo`, `sve
+  veće`, `veću kuću`) is the same word in every dialect and stays.
+
+The opposite direction is unaffected: `vijeće`, `ljeti` and `svijetom` are not
+homographs and always convert to `veće`, `leti` and `svetom`. The per-form rules
+live in `HOMOGRAPH_CONTEXT_RULES` in `src/converter.js`; further homographs are
+added there.
 
 ### Corrections that spelling rules cannot express
 
@@ -309,6 +343,16 @@ every run. Both builds apply the block, so a COMtext surface form such as
 `redosledu -> redosljedu` is removed and replaced by the reviewed
 `redosledu -> redoslijedu`. Re-run `npm run build:comtext` and
 `npm run build:lexicons` after changing either file.
+
+An entry rejects the lemma relation of that spelling and every row expanded from
+it. A wrong inflected row of a correct lemma pair needs `"scope": "surface"`: only
+that surface row goes, the lemma pair stays (`sedam -> sjedam` is blocked, the
+verb `sedati/sjedati` is not; `nega -> njega` is blocked, the rest of the `nega`
+paradigm is not). `"withholdsRsjLemma": true` marks an RSJ-confirmed lemma pair
+that the build withholds on purpose (`razvejati/razvijati`, RSJ 2011 p.1089,
+would rewrite the common verb `razvijati`); the reference-list test accepts those
+and nothing else. The `reason` of an entry cites its RSJ page or the srLex/hrLex
+frequencies that show the collision.
 
 ### Input-only Ijekavian aliases
 
@@ -401,6 +445,8 @@ evaluated.
   form frequent in srLex, at least 10 times as frequent as its Ekavian partner
   and not rarer in srLex than in hrLex is a Serbian Ekavian word (`dosije`,
   `sijalica`);
+- the lexical guard below, which every lexicon-derived pair meets;
+- the generated-tier guard below, which every RSJ-tier candidate (A, B and C) meets;
 - the build fails if any form that converted without the RSJ tiers converts
   differently with them.
 
@@ -408,6 +454,81 @@ To drop Tier B, cut the last `generatedPairs.count` rows (or filter on evidence 
 and rebuild the report; to opt in Tier C, append the pairs of the report's
 `tierC` computation (`wouldAdd`) the same way. Review a sample of 30 pairs per
 ending class before promoting either tier.
+
+### The lexical guard
+
+A lemma pair can be right while one of its inflected rows rewrites another word:
+`sedam` (the numeral) from `sedati/sjedati`, `veče` from `vek/vijek`, `testa` from
+`testo/tijesto`, `nego` from `nega/njega`. `createLexicalGuard` in
+`scripts/build-lexicon-data.mjs` judges every pair that srLex/hrLex morphology
+produces (strict slot rows, recovered pairs, Tier A and Tier B, whichever relation
+supplied the lemma pair) from wordform statistics of the two lexicons. Reviewed
+`surfacePairs` and the curated groups are not judged. The thresholds are the
+exported `LEXICAL_GUARD` constants:
+
+- **Ekavian side.** The Ekavian form has at least 20 occurrences in srLex under any
+  reading and is itself a normal Croatian word: at least 100 common-word
+  occurrences in hrLex and at least 1.6 times as many as its Ijekavian partner has
+  there. hrLex holds almost no Ekavian text, so that profile marks a word of both
+  dialects (`sedam` 142,953 against `sjedam` 1,273; `testa` 10,934 against
+  `tijesta` 5,909; `veče` 4,645 against 0).
+- **Ijekavian side.** The mirror test: at least 20 occurrences in hrLex, at least
+  100 common-word occurrences in srLex, 10 times the Ekavian partner's srLex count,
+  and at least a tenth of the form's hrLex count. The last condition separates a
+  plain Serbian word (`njega` 'him', `razvija`) from Ijekavian text in srLex
+  (`sudionik` has 119 occurrences in srLex against 11,272 in hrLex).
+- **Proper nouns.** An Ekavian form that srLex lists only as a proper noun, or an
+  Ijekavian form that hrLex lists only as one, with at least 20 occurrences
+  (`Zenica`, `Sutjeska`), is a name. A rarer surname next to a common word does not
+  count.
+
+`pobeda/pobjeda`, `lekari/ljekari`, `svet/svijet`, `stoleće/stoljeće`,
+`ozleđen/ozlijeđen`, `sudeonik/sudionik` and `hleb/hljeb` pass. The frequency
+tests are heuristics: pairs whose two spellings are about equally common in hrLex
+(`leti/ljeti`, `veće/vijeće`, `reci/rijeci`, `seli/sjeli`) are real homographs that
+no threshold separates; the guard leaves them to the converter's context rules,
+and `CONTEXT_GATED_PAIRS` exempts the ones that have such a rule (`leti`, `svetom`,
+`veće`, `veća`, `veću`, `većem`) even where the numbers would reject them, and
+`letu` and `letom`, the same homograph class, which still wait for a rule.
+
+`research/generated/rsj-tiers.json` (`lexicalGuard`) lists the thresholds, the
+counts by reason and by first stage, and the 50 highest-frequency rejected pairs
+for review. A rejected pair is reported even when a blocklist entry or another
+guard would also have dropped it. After a change to the thresholds or the
+blocklist, read that list before accepting the rebuilt module.
+
+### The generated-tier guard
+
+The RSJ tiers pair forms by a lemma and a rule, not by a reviewed relation, so a
+candidate can rewrite a surname, a place name or a word that is spelled the same in
+both dialects (`delaš`, `lesić`, `zane`, `vesnica`, `izrekom`). `createGeneratedPairGuard`
+judges every Tier A, B and C candidate on hrLex alone. hrLex is Croatian text, in
+which an Ekavian-looking form is a name or a word of both dialects; srLex mixes the
+two dialects and files Ekavian forms under variant lemmas (`cel` for `ceo`,
+`bezbednosan` for `bezbednostan`). The thresholds are the exported
+`GENERATED_GUARD` constants:
+
+- **`properNounEkavianInHrLex`.** hrLex lists the Ekavian form only as a proper
+  noun, at least 20 times, and those names are at least 30% of that count plus the
+  form's common frequency in srLex, and also at least 30% of that count plus the
+  common frequency of the Ijekavian partner in hrLex. `delaš` (1,951 names, no
+  common reading), `lesić`, `deverić`, `zdene`, `rudela`, `les`, `lesko`, `zane`,
+  `leha`, `vesnica` and `senka` are rejected; `beli` (3,947 names against 1,338
+  common in srLex and 33,587 for `bijeli` in hrLex), `cela` and `bleda` stay.
+- **`ekavianIsOtherLemma`.** hrLex lists the Ekavian form, at least 20 times, as a
+  common word of a lemma that the pair's lemmas do not own: `izrekom` is the
+  noun `izreka`, `prekrste` a form of `prekrstiti`, `naseli` of `naseliti`. A
+  lemma that only adds `a`, `e` or `o` to an owned lemma is the same word (RSJ
+  `ded`, lexicons `deda`).
+
+`CONTEXT_GATED_PAIRS` are exempt. The guard cannot see a homograph whose other
+reading belongs to one of the pair's own lemmas or looks like one (`setom`: the RSJ
+entry `set/sjet`; `tremom`: `trema` next to the owned `trem`; `umeću`), or a form
+where the name is a minority in both lexicons (`senkom`, `senu`, `senom`); those
+are reviewed blocks in `data/jat-discovery/blocked.json`. A reviewed block can also
+be needed when the guard removes one row and lets a competing one in (`levak`).
+`research/generated/rsj-tiers.json` lists every pair the guard rejected under
+`lexicalGuard.generatedGuardPairs`.
 
 ## Licensing matrix and public-release gate
 

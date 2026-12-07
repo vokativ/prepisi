@@ -1,0 +1,219 @@
+# Prepiši 1.1.0 — release preparation
+
+Status (2026-12-07): **prepared, not submitted.** Source version is 1.1.0
+(`package.json` and `manifest.json`; `scripts/build-extension.mjs` and
+`scripts/package.mjs` read them, so `dist/prepisi-1.1.0-*.zip` is what
+`npm run package` produces). The work is uncommitted on `main`; there is no
+`v1.1.0` tag yet. The live version on Chrome Web Store, Microsoft Edge Add-ons and
+Firefox AMO is 1.0.0 (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)).
+
+## What changed since 1.0.0
+
+Full list in [`CHANGELOG.md`](../CHANGELOG.md). In short:
+
+- Ekavian/Ijekavian/Ikavian data grows from 3,845 to 29,508 distinct surface
+  pairs (generated module 152 KB to 1.22 MB; 29,623 exact groups). Source: the
+  RSJ 2011 reference lemmas (3,469 pairs, Matica srpska) expanded through
+  srLex/hrLex morphology (Tier A) and a grammar generator that ships only forms
+  attested in the lexicons (Tier B), plus owner-reviewed corrections (341 jat
+  candidates approved, 26 rejected, each with a page citation).
+- Input-only Ijekavian aliases (`sjedjeti`, `vrijedjeti`, `naslijeđe`, ...)
+  are recognised but never emitted.
+- A lexical frequency guard in the data build drops pairs whose Ekavian form is a
+  normal Croatian word, whose Ijekavian form is a normal Serbian word, or that
+  are only proper nouns (231 distinct pairs; a second guard on generated and dictionary rows drops homographs and proper names, 78 more). `data/jat-discovery/blocked.json`
+  grows from 1 to 180 reviewed rejections (`sedam`, `veče`, `test`, `uvreda`,
+  `plesni`, `svete`, `nego`, `nega`, `podne`, 3rd-person-plural present forms such
+  as `dožive`, `razvijati`/`zavijati`, names such as Zenica, Sutjeska, Brest).
+- Context rules in `src/converter.js`: `video`, `leti`/`leta`/`letu`/`letom`,
+  `sveta`/`svetu`, `svetom` and `veće`/`veća`/`veću`/`većem` convert only in
+  the marked reading.
+- Fixes of 1.0.0 behaviour with an Ijekavian target (checked on the `v1.0.0`
+  source): `nego` became `njego`, `podne` became `podnije`, the comparative
+  `veće` became `vijeće`, and the noun `video` became `vidio`.
+- The dialect index is built lazily on the first dialect conversion.
+- Linux browser tests (`npm run test:browser-dom`, `npm run test:extension-smoke`)
+  and `npm run bench`.
+- No change to the options page, popup, locales, manifests or permissions.
+
+## Permission diff (1.0.0 → 1.1.0): none
+
+Method (2026-12-07): `git archive v1.0.0` extracted to a temporary directory,
+`node scripts/build-extension.mjs all --build-root=/tmp/prep-rel-b-old` there and
+`node scripts/build-extension.mjs all --build-root=/tmp/prep-rel-b-new` in the
+working tree (uncommitted 1.1.0), then `diff` of the four generated
+`manifest.json` files and of the file lists.
+
+- Chromium, Edge, Firefox and Safari manifests: **identical except for `version`**
+  (`1.0.0` → `1.1.0`); the generated file list of every target is unchanged.
+- Chromium/Edge/Safari: `activeTab`, `scripting`, `storage` plus
+  `optional_host_permissions` `http://*/*`, `https://*/*` (unchanged). Firefox adds
+  `webNavigation` and 600 generated `host_permissions` patterns (unchanged).
+- `git diff v1.0.0 --stat -- manifests scripts/build-extension.mjs
+  src/curated-portals.js` is empty. The only `src/` files that differ are
+  `converter.js`, `dialect-data.js`, `generated/comtext-pairs.js` and
+  `generated/lexicon-pairs.js`; `content.js`, the background scripts, the popup and the options
+  page are unchanged.
+- The added `src/` lines contain no `fetch`, `XMLHttpRequest`, `WebSocket`,
+  `sendBeacon`, `importScripts`, `eval` or `new Function`. The only added URL is a
+  citation string in the generated lexicon metadata
+  (`https://hdl.handle.net/11356/1765`).
+- Unpacked size of the Chromium package: 512 KB (1.0.0) to 1.60 MB (1.1.0);
+  Firefox 1.62 MB.
+
+Re-run the method on the final committed tree if `manifests/`,
+`scripts/build-extension.mjs` or `src/curated-portals.js` change before submission.
+
+## Store text
+
+### Firefox AMO — "Release notes" (≤500 characters)
+
+English (389 characters):
+
+```text
+Ijekavian/Ekavian conversion now covers about 29,500 word-form pairs (up from about 3,800), checked against the Matica srpska dictionary (2011). Words that are the same in both dialects stay unchanged (nego, podne, sedam, comparative veće); video, leti, sveta, svetom and veće (council) convert only in context. Fixes 1.0.0 mistakes such as nego → njego. No new permissions; fully offline.
+```
+
+Serbian, Latin (387 characters):
+
+```text
+Ijekavska i ekavska konverzija sada obuhvata oko 29.600 parova oblika (ranije oko 3.800), proverenih prema rečniku Matice srpske (2011). Reči iste u oba izgovora ostaju neizmenjene (nego, podne, sedam, veće kao komparativ); video, leti, sveta, svetom i veće (savet) menjaju se samo prema kontekstu. Ispravljene greške iz 1.0.0, na primer nego → njego. Bez novih dozvola, potpuno offline.
+```
+
+Serbian, Cyrillic (383 characters):
+
+```text
+Ијекавска и екавска конверзија сада обухвата око 29.600 парова облика (раније око 3.800), проверених према речнику Матице српске (2011). Речи исте у оба изговора остају неизмењене (nego, podne, sedam, веће као компаратив); video, leti, sveta, svetom и веће (савет) мењају се само према контексту. Исправљене грешке из 1.0.0, на пример nego → njego. Без нових дозвола, потпуно офлајн.
+```
+
+Croatian (397 characters):
+
+```text
+Ijekavska i ekavska pretvorba sada obuhvaća oko 29.600 parova oblika (prije oko 3.800), provjerenih prema rječniku Matice srpske (2011). Riječi iste u oba izgovora ostaju nepromijenjene (nego, podne, sedam, veće kao komparativ); video, leti, sveta, svetom i veće (vijeće) mijenjaju se samo prema kontekstu. Ispravljene greške iz 1.0.0, npr. nego → njego. Bez novih dopuštenja, potpuno izvanmrežno.
+```
+
+### Microsoft Edge — "Notes for certification" (836 characters, limit 2,000)
+
+```text
+No new permissions or host permissions vs 1.0.0: the Chromium and Edge manifests differ from 1.0.0 only by "version". Fully offline: no network requests, telemetry or remote code; all data is bundled static JS. Change: the Ekavian/Ijekavian/Ikavian word list grows from about 3,800 to about 29,500 form pairs (package about 1.6 MB unpacked, about 0.5 MB before), and a few ambiguous words convert only from context. Test: open any page and use the popup. Dialect: Ijekavian. "Video sam film. Gradsko veće je odlučilo. Ovog leta putujemo. Putuje svetom." becomes "Vidio sam film. Gradsko vijeće je odlučilo. Ovog ljeta putujemo. Putuje svijetom." Unchanged on purpose: "Bolje nego juče, u podne. Imamo veće iskustvo. Pogledajte video. Avion leti. Sveta Gora." Restore returns the original text exactly. Source: github.com/vokativ/prepisi
+```
+
+### Chrome Web Store
+
+The dashboard has no changelog field and the listing description is unchanged.
+Privacy tab: keep the 1.0.0 answers (no data collected, no remote code, same
+permission justifications). Reviewer note:
+
+```text
+Version 1.1.0 has no new permissions or host permissions compared with 1.0.0; the manifest differs only by "version". 100% offline: no network requests, no remote code, no telemetry. The change is bundled static data: the Ekavian/Ijekavian word list grows from about 3,800 to about 29,500 form pairs (src/generated/lexicon-pairs.js), and src/converter.js adds context rules for a few ambiguous words. To test: open any page, popup > Ijekavian: "Video sam film. Gradsko veće je odlučilo." becomes "Vidio sam film. Gradsko vijeće je odlučilo."; "Bolje nego juče, u podne. Pogledajte video." stays unchanged. Source: github.com/vokativ/prepisi
+```
+
+## Packaging commands
+
+```text
+npm run check
+npm run build:all
+npm run package          # dist/prepisi-1.1.0-{chromium,edge,firefox,safari-source}.zip
+node scripts/verify-build-outputs.mjs
+npx web-ext lint --source-dir build/firefox
+```
+
+`npm run check` and `web-ext lint` have not been run for this preparation; run
+them on the final committed tree. `build/` and `dist/` are git-ignored; never
+commit them.
+
+AMO source-code archive (the package contains generated data), built from the
+committed tag after `v1.1.0` exists:
+
+```text
+git archive --format=zip --prefix=prepisi-1.1.0-source/ -o dist/prepisi-1.1.0-source.zip v1.1.0
+```
+
+Build notes for the reviewer are the same as for 1.0.0: Node.js, no dependencies
+to reproduce the package; `npm run build:firefox` (or `npm run package`) and compare
+`build/firefox` with the submitted zip. `npm run build:data` regenerates the
+data only when the uncommitted large local inputs (`research/cache/`, srLex/hrLex
+archives) are supplied; the generated files are committed.
+
+## Pre-submission checklist
+
+Common (all stores):
+
+- [ ] Working tree committed, tagged `v1.1.0` and pushed (the store notes link to
+      the public repository; the CHANGELOG compare links expect the tag).
+- [ ] CHANGELOG `[1.1.0] - unreleased` replaced by the submission date and
+      `docs/PROJECT_STATUS.md` updated.
+- [ ] `npm run check` passes; `npm run build:all` and `npm run package` produce
+      1.1.0 artifacts; manifest `version` reads `1.1.0` in every target.
+- [ ] Permission diff re-run against the final tree if `manifests/`,
+      `scripts/build-extension.mjs` or `src/curated-portals.js` changed.
+- [ ] `npm run test:extension-smoke` and `npm run test:browser-dom` pass on the
+      final tree.
+- [ ] Manual smoke test below passed on at least Chrome and Firefox desktop.
+
+Chrome Web Store (dashboard, automatic publishing as for 1.0.0):
+
+- [ ] Upload `dist/prepisi-1.1.0-chromium.zip`.
+- [ ] Privacy tab unchanged; add the reviewer note above.
+
+Microsoft Edge Add-ons (Partner Center):
+
+- [ ] Upload `dist/prepisi-1.1.0-edge.zip`.
+- [ ] Paste the "Notes for certification" text above.
+
+Firefox AMO (desktop and Android):
+
+- [ ] `web-ext lint` reports 0 errors/warnings.
+- [ ] Upload `dist/prepisi-1.1.0-firefox.zip`.
+- [ ] Upload the source-code archive (command above).
+- [ ] Paste the release notes (en, and sr-Latn, sr-Cyrl, hr where the listing
+      has those locales); no data-collection change.
+
+Safari: **postponed** (Apple Developer Program not enrolled); the
+`safari-source` zip is generated for the future wrapper only.
+
+## Manual smoke test
+
+Run on Chrome and Firefox desktop with the built 1.1.0 package
+(`npm run test:extension-smoke` automates the installed-package part):
+
+1. Open a page with the sentences from the Edge notes above (any local HTML file
+   works), popup > Ijekavian: `Video sam film` → `Vidio sam film`, `Gradsko veće
+   je odlučilo` → `Gradsko vijeće je odlučilo`, `Ovog leta` → `Ovog ljeta`,
+   `Putuje svetom` → `Putuje svijetom`.
+2. The same page: `Bolje nego juče, u podne`, `Imamo veće iskustvo`,
+   `Pogledajte video`, `Avion leti`, `Sveta Gora` stay unchanged.
+3. Switch to Ekavian: the Ijekavian forms from step 1 return; Restore returns the
+   original text exactly.
+4. Cyrillic and Latin script conversion, the capital-city option and a remembered
+   site behave as in 1.0.0.
+
+## Known limitations
+
+- Memory per converted tab is higher than in 1.0.0: about +4 MB of V8 heap with a
+  dialect target and about +1.3 MB script-only (1.0.0: 3.4 to 4.5 MB; 1.1.0:
+  5.8 to 7.7 MB on a 205 KB page; Chrome 158 prototype measurements, Firefox not
+  measured). The cost comes from the 30,000-row lexicon that every tab loads. The
+  plan in [`research/MEMORY_FOOTPRINT.md`](../research/MEMORY_FOOTPRINT.md)
+  (skip dialect files for script-only use, stop retaining converted output, drop
+  the tracked-node set, packed dialect table) is not implemented in 1.1.0. Package size grows from
+  about 0.5 MB to about 1.6 MB unpacked.
+- Some homographs are still converted without context because their two spellings
+  are about equally frequent in both dialects and no rule exists yet: `reci`
+  (`rijeci`), `seli` (`sjeli`) and `setom` (`sjetom`) are rewritten in every
+  reading (checked on the current tree). Context-gated forms (`video`, `leti`, `leta`,
+  `letu`, `letom`, `sveta`, `svetu`, `svetom`, `veće`, `veća`, `veću`, `većem`)
+  stay unchanged when no marking context is found, so some correct conversions are
+  skipped (`Pogledajte video` is left alone).
+- Dialect conversion is a lexical and inflectional mapping, not a translation;
+  forms the lexicons do not attest are not generated (Tier C, 12,922 candidate
+  pairs, is deliberately not shipped).
+
+## Owner actions
+
+- Decide when to submit; nothing has been uploaded to any dashboard.
+- Commit, tag `v1.1.0`, push, create the AMO source archive.
+- Re-check live store versions after approval and before announcing.
+- Still open from earlier releases: retest the Mozilla-signed XPI on Firefox
+  desktop and Android (remembered navigation); optional Edge desktop/mobile smoke
+  tests.

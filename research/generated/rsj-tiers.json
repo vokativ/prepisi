@@ -1,7 +1,7 @@
 {
   "recovery": {
     "description": "variant-slot -eo/-io pairs withheld because a form also has a reading outside its own lemmas, and strict -eo/-io rows with the same property (reported, kept)",
-    "recoveredPairs": 1733,
+    "recoveredPairs": 1732,
     "droppedAmbiguousParticiples": [
       {
         "ekavian": "boleo",
@@ -168,60 +168,64 @@
   "reference": {
     "source": "Matica srpska, Речник српскога језика, 2011 (reference; pairs confirmed/generated from open sources)",
     "entries": 3469,
-    "usable": 3455,
+    "usable": 3453,
     "excluded": {
       "nonLetterLemma": 14,
       "identicalLemmas": 0,
-      "blocked": 0,
+      "blocked": 2,
       "duplicate": 0
     }
   },
   "tierA": {
     "source": "rsj-2011",
-    "entriesWithBothLemmasInLexicons": 1687,
-    "lemmaPairsOnlyRsjSupplies": 2892,
-    "lemmaPairsExpanded": 1136,
-    "surfaceCandidates": 17552,
+    "entriesWithBothLemmasInLexicons": 1685,
+    "lemmaPairsOnlyRsjSupplies": 2891,
+    "lemmaPairsExpanded": 1135,
+    "surfaceCandidates": 17523,
     "alreadyPresent": 102,
-    "surfacePairsAdded": 16876,
+    "surfacePairsAdded": 16782,
     "dropped": {
       "marked": 304,
-      "blocked": 1,
+      "blocked": 36,
       "reserved": 1,
-      "ekavianCollision": 75,
+      "ekavianCollision": 71,
       "ijekavianCollision": 0,
       "crossDialect": 0,
       "ikavianForm": 0,
       "reviewedSurface": 0,
       "ikavianShadow": 0,
-      "homograph": 87,
-      "notJatRelated": 12,
+      "homograph": 24,
+      "notJatRelated": 3,
       "ambiguousParticiple": 94,
-      "ambiguousReading": 0
+      "ambiguousReading": 0,
+      "lexicalGuard": 62,
+      "generatedGuard": 44
     }
   },
   "tierB": {
     "source": "rsj-2011-generated",
     "entriesGenerated": 1768,
     "entriesWithoutPairs": 5,
-    "entriesExpandedByTierA": 1687,
+    "entriesExpandedByTierA": 1685,
     "attestedCandidates": 3396,
-    "alreadyPresent": 336,
-    "surfacePairsAdded": 2797,
+    "alreadyPresent": 333,
+    "surfacePairsAdded": 2751,
     "dropped": {
       "marked": 0,
-      "blocked": 0,
+      "blocked": 4,
       "reserved": 0,
-      "ekavianCollision": 76,
+      "ekavianCollision": 75,
       "ijekavianCollision": 1,
       "crossDialect": 0,
       "ikavianForm": 0,
       "reviewedSurface": 0,
       "ikavianShadow": 0,
-      "homograph": 116,
-      "notJatRelated": 24,
-      "ambiguousParticiple": 38,
-      "ambiguousReading": 8
+      "homograph": 35,
+      "notJatRelated": 17,
+      "ambiguousParticiple": 32,
+      "ambiguousReading": 8,
+      "lexicalGuard": 103,
+      "generatedGuard": 37
     }
   },
   "tierC": {
@@ -243,7 +247,9 @@
       "homograph": 1,
       "notJatRelated": 105,
       "ambiguousParticiple": 117,
-      "ambiguousReading": 0
+      "ambiguousReading": 0,
+      "lexicalGuard": 0,
+      "generatedGuard": 0
     },
     "sample30": [
       {
@@ -428,24 +434,874 @@
       }
     ]
   },
+  "lexicalGuard": {
+    "description": "distinct pairs the lexical guard rejected (wordform statistics from srLex/hrLex); top rows ranked by the summed frequency of the four forms; origin is the first stage that produced the pair",
+    "thresholds": {
+      "frequent": 20,
+      "normal": 100,
+      "ekavianRatio": 1.6,
+      "ijekavianRatio": 10,
+      "serbianShare": 0.1,
+      "properNoun": 20
+    },
+    "generatedGuardThresholds": {
+      "properNoun": 20,
+      "nameShare": 0.3,
+      "foreignMin": 20,
+      "lemmaEndings": [
+        "a",
+        "e",
+        "o"
+      ]
+    },
+    "contextGatedPairs": [
+      "leti > ljeti",
+      "leta > ljeta",
+      "letu > ljetu",
+      "letom > ljetom",
+      "sveta > svijeta",
+      "svetu > svijetu",
+      "svetom > svijetom",
+      "veće > vijeće",
+      "veća > vijeća",
+      "veću > vijeću",
+      "većem > vijećem"
+    ],
+    "dropped": 309,
+    "byReason": {
+      "ekavianIsIjekavianWord": 192,
+      "ekavianIsOtherLemma": 33,
+      "ijekavianIsEkavianWord": 18,
+      "properNounEkavian": 17,
+      "properNounEkavianInHrLex": 45,
+      "properNounIjekavian": 4
+    },
+    "byOrigin": {
+      "recovered": 1,
+      "strict": 65,
+      "tierA": 106,
+      "tierB": 137
+    },
+    "top": [
+      {
+        "ekavian": "nego",
+        "ijekavian": "njego",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 468708,
+          "hrEkavian": 1450766,
+          "srIjekavian": 0,
+          "hrIjekavian": 8
+        }
+      },
+      {
+        "ekavian": "nema",
+        "ijekavian": "nijema",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 456206,
+          "hrEkavian": 1264180,
+          "srIjekavian": 52,
+          "hrIjekavian": 786
+        }
+      },
+      {
+        "ekavian": "preko",
+        "ijekavian": "prijeko",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 315169,
+          "hrEkavian": 581786,
+          "srIjekavian": 187,
+          "hrIjekavian": 8120
+        }
+      },
+      {
+        "ekavian": "meni",
+        "ijekavian": "mijeni",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 116293,
+          "hrEkavian": 550823,
+          "srIjekavian": 5,
+          "hrIjekavian": 318
+        }
+      },
+      {
+        "ekavian": "nega",
+        "ijekavian": "njega",
+        "reason": "ijekavianIsEkavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 3352,
+          "hrEkavian": 110,
+          "srIjekavian": 158420,
+          "hrIjekavian": 495342
+        }
+      },
+      {
+        "ekavian": "mene",
+        "ijekavian": "mijene",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 123823,
+          "hrEkavian": 480702,
+          "srIjekavian": 23,
+          "hrIjekavian": 1730
+        }
+      },
+      {
+        "ekavian": "sedam",
+        "ijekavian": "sjedam",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 65020,
+          "hrEkavian": 142953,
+          "srIjekavian": 0,
+          "hrIjekavian": 1273
+        }
+      },
+      {
+        "ekavian": "teme",
+        "ijekavian": "tjeme",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 35041,
+          "hrEkavian": 109957,
+          "srIjekavian": 26,
+          "hrIjekavian": 1540
+        }
+      },
+      {
+        "ekavian": "vide",
+        "ijekavian": "vidje",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 49174,
+          "hrEkavian": 81837,
+          "srIjekavian": 0,
+          "hrIjekavian": 493
+        }
+      },
+      {
+        "ekavian": "razne",
+        "ijekavian": "raznije",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 34714,
+          "hrEkavian": 87500,
+          "srIjekavian": 2,
+          "hrIjekavian": 3
+        }
+      },
+      {
+        "ekavian": "sela",
+        "ijekavian": "sjela",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 48724,
+          "hrEkavian": 62968,
+          "srIjekavian": 0,
+          "hrIjekavian": 9120
+        }
+      },
+      {
+        "ekavian": "une",
+        "ijekavian": "unije",
+        "reason": "ijekavianIsEkavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 393,
+          "hrEkavian": 1755,
+          "srIjekavian": 39093,
+          "hrIjekavian": 73223
+        }
+      },
+      {
+        "ekavian": "nemoj",
+        "ijekavian": "nijemoj",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 18531,
+          "hrEkavian": 92355,
+          "srIjekavian": 4,
+          "hrIjekavian": 87
+        }
+      },
+      {
+        "ekavian": "ode",
+        "ijekavian": "odje",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 27313,
+          "hrEkavian": 56007,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "uređaj",
+        "ijekavian": "urjeđaj",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 21401,
+          "hrEkavian": 57090,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "selo",
+        "ijekavian": "sjelo",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 24896,
+          "hrEkavian": 45033,
+          "srIjekavian": 0,
+          "hrIjekavian": 2255
+        }
+      },
+      {
+        "ekavian": "leži",
+        "ijekavian": "liježi",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 17438,
+          "hrEkavian": 42100,
+          "srIjekavian": 1,
+          "hrIjekavian": 2
+        }
+      },
+      {
+        "ekavian": "teška",
+        "ijekavian": "tješka",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 15771,
+          "hrEkavian": 40925,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "dečko",
+        "ijekavian": "dječko",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 6741,
+          "hrEkavian": 39908,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "svete",
+        "ijekavian": "svijete",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 14936,
+          "hrEkavian": 30740,
+          "srIjekavian": 24,
+          "hrIjekavian": 485
+        }
+      },
+      {
+        "ekavian": "upotrebe",
+        "ijekavian": "upotrijebe",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 20868,
+          "hrEkavian": 17321,
+          "srIjekavian": 32,
+          "hrIjekavian": 758
+        }
+      },
+      {
+        "ekavian": "privrede",
+        "ijekavian": "privrijede",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 32459,
+          "hrEkavian": 5137,
+          "srIjekavian": 0,
+          "hrIjekavian": 11
+        }
+      },
+      {
+        "ekavian": "set",
+        "ijekavian": "sjet",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 12689,
+          "hrEkavian": 24400,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "izvesti",
+        "ijekavian": "izvijesti",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 6878,
+          "hrEkavian": 27184,
+          "srIjekavian": 0,
+          "hrIjekavian": 1074
+        }
+      },
+      {
+        "ekavian": "povrede",
+        "ijekavian": "povrijede",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 21207,
+          "hrEkavian": 10239,
+          "srIjekavian": 27,
+          "hrIjekavian": 773
+        }
+      },
+      {
+        "ekavian": "studeo",
+        "ijekavian": "studio",
+        "reason": "ijekavianIsEkavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 0,
+          "hrEkavian": 0,
+          "srIjekavian": 8624,
+          "hrIjekavian": 20427
+        }
+      },
+      {
+        "ekavian": "navesti",
+        "ijekavian": "navijesti",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 5302,
+          "hrEkavian": 21567,
+          "srIjekavian": 7,
+          "hrIjekavian": 226
+        }
+      },
+      {
+        "ekavian": "upotrebi",
+        "ijekavian": "upotrijebi",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 14105,
+          "hrEkavian": 10081,
+          "srIjekavian": 81,
+          "hrIjekavian": 2302
+        }
+      },
+      {
+        "ekavian": "podne",
+        "ijekavian": "podnije",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 8350,
+          "hrEkavian": 16428,
+          "srIjekavian": 0,
+          "hrIjekavian": 4
+        }
+      },
+      {
+        "ekavian": "testa",
+        "ijekavian": "tijesta",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 7543,
+          "hrEkavian": 10934,
+          "srIjekavian": 63,
+          "hrIjekavian": 5909
+        }
+      },
+      {
+        "ekavian": "leti",
+        "ijekavian": "letji",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 10787,
+          "hrEkavian": 12952,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "veče",
+        "ijekavian": "viječe",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 18476,
+          "hrEkavian": 4645,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "seta",
+        "ijekavian": "sjeta",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 7314,
+          "hrEkavian": 14034,
+          "srIjekavian": 31,
+          "hrIjekavian": 734
+        }
+      },
+      {
+        "ekavian": "razume",
+        "ijekavian": "razumje",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 19239,
+          "hrEkavian": 1909,
+          "srIjekavian": 0,
+          "hrIjekavian": 69
+        }
+      },
+      {
+        "ekavian": "setu",
+        "ijekavian": "sjetu",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 6435,
+          "hrEkavian": 13563,
+          "srIjekavian": 21,
+          "hrIjekavian": 423
+        }
+      },
+      {
+        "ekavian": "pusteo",
+        "ijekavian": "pustio",
+        "reason": "ijekavianIsEkavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 0,
+          "hrEkavian": 0,
+          "srIjekavian": 4354,
+          "hrIjekavian": 14495
+        }
+      },
+      {
+        "ekavian": "neverovatno",
+        "ijekavian": "nevjerovatno",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 17305,
+          "hrEkavian": 874,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "umre",
+        "ijekavian": "umrije",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 5848,
+          "hrEkavian": 11587,
+          "srIjekavian": 38,
+          "hrIjekavian": 103
+        }
+      },
+      {
+        "ekavian": "uvrede",
+        "ijekavian": "uvrijede",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 4138,
+          "hrEkavian": 11899,
+          "srIjekavian": 25,
+          "hrIjekavian": 957
+        }
+      },
+      {
+        "ekavian": "testu",
+        "ijekavian": "tijestu",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "strict",
+          "recovered"
+        ],
+        "frequencies": {
+          "srEkavian": 4916,
+          "hrEkavian": 9337,
+          "srIjekavian": 7,
+          "hrIjekavian": 873
+        }
+      },
+      {
+        "ekavian": "privredi",
+        "ijekavian": "privrijedi",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 12239,
+          "hrEkavian": 2820,
+          "srIjekavian": 0,
+          "hrIjekavian": 12
+        }
+      },
+      {
+        "ekavian": "zena",
+        "ijekavian": "zjena",
+        "reason": "properNounIjekavian",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 2377,
+          "hrEkavian": 12297,
+          "srIjekavian": 0,
+          "hrIjekavian": 51
+        }
+      },
+      {
+        "ekavian": "leže",
+        "ijekavian": "liježe",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 4472,
+          "hrEkavian": 8377,
+          "srIjekavian": 20,
+          "hrIjekavian": 516
+        }
+      },
+      {
+        "ekavian": "lete",
+        "ijekavian": "letje",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 3831,
+          "hrEkavian": 9127,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "plesni",
+        "ijekavian": "plijesni",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 1651,
+          "hrEkavian": 8199,
+          "srIjekavian": 35,
+          "hrIjekavian": 2978
+        }
+      },
+      {
+        "ekavian": "uređaju",
+        "ijekavian": "urjeđaju",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 3035,
+          "hrEkavian": 9040,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "leće",
+        "ijekavian": "lijeće",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 182,
+          "hrEkavian": 11814,
+          "srIjekavian": 0,
+          "hrIjekavian": 0
+        }
+      },
+      {
+        "ekavian": "izleta",
+        "ijekavian": "izlijeta",
+        "reason": "ekavianIsIjekavianWord",
+        "origins": [
+          "tierA"
+        ],
+        "frequencies": {
+          "srEkavian": 1722,
+          "hrEkavian": 10216,
+          "srIjekavian": 0,
+          "hrIjekavian": 1
+        }
+      },
+      {
+        "ekavian": "sene",
+        "ijekavian": "sjene",
+        "reason": "properNounEkavian",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 163,
+          "hrEkavian": 56,
+          "srIjekavian": 175,
+          "hrIjekavian": 10104
+        }
+      },
+      {
+        "ekavian": "seni",
+        "ijekavian": "sjeni",
+        "reason": "properNounEkavian",
+        "origins": [
+          "tierB"
+        ],
+        "frequencies": {
+          "srEkavian": 115,
+          "hrEkavian": 58,
+          "srIjekavian": 148,
+          "hrIjekavian": 9962
+        }
+      }
+    ],
+    "generatedGuardPairs": [
+      "belasa > bjelasa (properNounEkavianInHrLex; tierB)",
+      "belko > bijelko (properNounEkavianInHrLex; tierA, tierB)",
+      "brest > brijest (properNounEkavianInHrLex; tierA)",
+      "bresta > brijesta (properNounEkavianInHrLex; tierA)",
+      "brestom > brijestom (properNounEkavianInHrLex; tierA)",
+      "brestu > brijestu (properNounEkavianInHrLex; tierA)",
+      "celje > cjelje (properNounEkavianInHrLex; tierA)",
+      "cepak > cjepak (properNounEkavianInHrLex; tierB)",
+      "dedo > djedo (ekavianIsOtherLemma; tierB)",
+      "delale > djelale (properNounEkavianInHrLex; tierB)",
+      "delaš > djelaš (properNounEkavianInHrLex; tierB)",
+      "denu > djenu (ekavianIsOtherLemma; tierB)",
+      "deše > dješe (properNounEkavianInHrLex; tierB)",
+      "deverić > djeverić (properNounEkavianInHrLex; tierB)",
+      "deverića > djeverića (properNounEkavianInHrLex; tierB)",
+      "istrpe > istrpje (ekavianIsOtherLemma; tierA)",
+      "izrekom > izrijekom (ekavianIsOtherLemma; tierB)",
+      "korenčić > korjenčić (properNounEkavianInHrLex; tierA)",
+      "korenjak > korjenjak (properNounEkavianInHrLex; tierB)",
+      "korenovu > korijenovu (properNounEkavianInHrLex; tierA)",
+      "legala > lijegala (ekavianIsOtherLemma; tierA, tierB)",
+      "legati > lijegati (ekavianIsOtherLemma; tierA)",
+      "leha > lijeha (properNounEkavianInHrLex; tierA)",
+      "leho > lijeho (properNounEkavianInHrLex; tierA)",
+      "lehu > lijehu (properNounEkavianInHrLex; tierA)",
+      "les > lijes (properNounEkavianInHrLex; tierA)",
+      "lesa > ljesa (properNounEkavianInHrLex; tierB)",
+      "lesić > ljesić (properNounEkavianInHrLex; tierB)",
+      "lesica > ljesica (properNounEkavianInHrLex; tierB)",
+      "lesića > ljesića (properNounEkavianInHrLex; tierB)",
+      "lesko > lijesko (properNounEkavianInHrLex; tierA)",
+      "levak > lijevak (properNounEkavianInHrLex; tierA)",
+      "levaka > lijevaka (properNounEkavianInHrLex; tierA)",
+      "naseli > nasjeli (ekavianIsOtherLemma; tierA)",
+      "odseli > odsjeli (ekavianIsOtherLemma; tierA)",
+      "plesan > plijesan (ekavianIsOtherLemma; tierA)",
+      "postide > postidje (ekavianIsOtherLemma; tierA)",
+      "pozelene > pozelenje (ekavianIsOtherLemma; tierA)",
+      "pregore > prijegore (ekavianIsOtherLemma; tierA)",
+      "prek > prijek (properNounEkavianInHrLex; tierA)",
+      "preka > prijeka (properNounEkavianInHrLex; tierA)",
+      "prekrste > prijekrste (ekavianIsOtherLemma; tierB)",
+      "preku > prijeku (properNounEkavianInHrLex; tierA)",
+      "premeru > premjeru (properNounEkavianInHrLex; tierB)",
+      "prepeče > prijepeče (ekavianIsOtherLemma; tierB)",
+      "prepeku > prijepeku (ekavianIsOtherLemma; tierB)",
+      "pretope > prijetope (ekavianIsOtherLemma; tierB)",
+      "pretopi > prijetopi (ekavianIsOtherLemma; tierB)",
+      "prileći > prilijeći (ekavianIsOtherLemma; tierB)",
+      "prorede > prorijede (ekavianIsOtherLemma; tierA)",
+      "rastera > rastjera (ekavianIsOtherLemma; tierA)",
+      "razlegao > razlijegao (ekavianIsOtherLemma; tierA)",
+      "rudela > rudjela (properNounEkavianInHrLex; tierB)",
+      "sanele > sanijele (properNounEkavianInHrLex; tierB)",
+      "sečen > sječen (properNounEkavianInHrLex; tierA)",
+      "senka > sjenka (properNounEkavianInHrLex; tierA)",
+      "senko > sjenko (properNounEkavianInHrLex; tierA)",
+      "sleći > slijeći (ekavianIsOtherLemma; tierA)",
+      "spevan > spjevan (properNounEkavianInHrLex; tierA)",
+      "svetila > svjetila (ekavianIsOtherLemma; tierB)",
+      "svetilo > svjetilo (ekavianIsOtherLemma; tierB)",
+      "tesana > tijesana (ekavianIsOtherLemma; tierA)",
+      "treske > trijeske (ekavianIsOtherLemma; tierB)",
+      "tresku > trijesku (ekavianIsOtherLemma; tierB)",
+      "usmrde > usmrdje (ekavianIsOtherLemma; tierA)",
+      "verite > vjerite (ekavianIsOtherLemma; tierB)",
+      "vesnica > vjesnica (properNounEkavianInHrLex; tierA)",
+      "vesnice > vjesnice (properNounEkavianInHrLex; tierA)",
+      "vesnicu > vjesnicu (properNounEkavianInHrLex; tierA)",
+      "zagore > zagorje (ekavianIsOtherLemma; tierA)",
+      "zaleći > zalijeći (ekavianIsOtherLemma; tierA)",
+      "zaletimo > zaljetimo (ekavianIsOtherLemma; tierB)",
+      "zane > zanije (properNounEkavianInHrLex; tierA)",
+      "zaneta > zanijeta (properNounEkavianInHrLex; tierA, tierB)",
+      "zazelene > zazeljene (ekavianIsOtherLemma; tierB)",
+      "zdene > zdjene (properNounEkavianInHrLex; tierB)",
+      "zeni > zjeni (properNounEkavianInHrLex; tierB)",
+      "zvera > zvjera (properNounEkavianInHrLex; tierB)"
+    ]
+  },
   "sizes": {
     "shipped": {
-      "raw": 1231525,
-      "gzip": 188932
+      "raw": 1223031,
+      "gzip": 187479
     },
     "withoutTierB": {
-      "raw": 1119310,
-      "gzip": 171689
+      "raw": 1112329,
+      "gzip": 170505
     },
     "withoutRsj": {
-      "raw": 405458,
-      "gzip": 64699
+      "raw": 401736,
+      "gzip": 64091
     },
     "withTierC": {
-      "raw": 1749735,
-      "gzip": 264300
+      "raw": 1741241,
+      "gzip": 262848
     }
   },
   "outputChangesVersusPreRsj": [],
-  "newlyConvertingForms": 39236
+  "newlyConvertingForms": 38958
 }

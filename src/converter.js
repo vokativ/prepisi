@@ -918,11 +918,21 @@
   }
 
   // Ekavian forms that are also another word and convert only in their
-  // converting reading. Keyed by lowercase Latin Ekavian form. The form converts
-  // when, in the same clause (no punctuation between the words), an adjacent
-  // word, or one past a single intervening clitic, is in `triggers`, unless an
-  // adjacent word in `blockers` (before) or `blockersAfter` (after) marks the
-  // other reading. Anything else stays unchanged.
+  // converting reading. Keyed by lowercase Latin Ekavian form. A rule either
+  // lists `triggers` or supplies `decide(context)`; a form with no marking
+  // context stays unchanged.
+  //
+  // `triggers` rule: the form converts when, in the same clause (no punctuation
+  // between the words), an adjacent word, or one past a single intervening
+  // clitic, is in `triggers`, unless an adjacent word in `blockersBefore` or
+  // `blockersAfter` marks the other reading.
+  //
+  // `decide` rule: receives { word, before, after, rawBefore, rawAfter,
+  // sentenceStart, beforeText, afterText }. before/after are the lowercase Latin
+  // words of the same clause (nearest first; rawBefore/rawAfter keep the
+  // original spelling); beforeText/afterText are the lowercase Latin text on
+  // either side, across punctuation; sentenceStart says the word opens a
+  // sentence. It returns true when the context marks the converting reading.
   const AUXILIARY_BITI = [
     "sam", "si", "je", "smo", "ste", "su", "nisam", "nisi", "nije", "nismo", "niste",
     "nisu", "bih", "bi", "bismo", "biste"
@@ -950,36 +960,197 @@
         "razgovor", "chat", "čet", "produkcija", "umetnost", "art", "montaža", "editor",
         "plejer", "player", "tehnika", "signal", "mreža", "adapter", "izlaz", "ulaz", "projektor"
       ])
-    })]
+    })],
+    // leti -> ljeti only as the adverb "in summer"; "avion leti" stays the verb.
+    ["leti", Object.freeze({ decide: decideSummerLeti })],
+    // leta/letu/letom -> ljeta/ljetu/ljetom by default (summer); a flight cue
+    // next to the word ("otkazivanje leta", "u letu") keeps the flight reading.
+    ["leta", Object.freeze({ decide: decideSummerLeta })],
+    ["letu", Object.freeze({ decide: decideSummerLeta })],
+    ["letom", Object.freeze({ decide: decideSummerLeta })],
+    // svetom -> svijetom only as the noun "world"; "svetom Savom" stays the saint.
+    ["svetom", Object.freeze({ decide: decideWorldSvetom })],
+    // sveta/svetu -> svijeta/svijetu as "world" by default; the holy feminine
+    // (Sveta Gora, sveta tajna) stays.
+    ["sveta", Object.freeze({ decide: decideWorldSveta })],
+    ["svetu", Object.freeze({ decide: decideWorldSveta })],
+    // veće/veća/veću/većem -> vijeće/... only as the noun "council"; the
+    // comparative "veće iskustvo" is spelled the same in every dialect.
+    ["veće", Object.freeze({ decide: decideCouncil })],
+    ["veća", Object.freeze({ decide: decideCouncil })],
+    ["veću", Object.freeze({ decide: decideCouncil })],
+    ["većem", Object.freeze({ decide: decideCouncil })]
   ]);
 
+  function toLatinLower(text) {
+    return (CYRILLIC_RE.test(text) ? cyrillicToLatin(text) : text).toLocaleLowerCase("sr");
+  }
+
+  const SUMMER_DETERMINERS = new Set([
+    "ovog", "ovoga", "prošlog", "prošloga", "sledećeg", "sledećega", "sljedećeg", "sljedećega",
+    "idućeg", "idućega", "narednog", "narednoga", "tog", "toga", "svakog", "svakoga",
+    "celog", "celoga", "cijelog", "cijeloga", "čitavog", "čitavoga", "minulog", "minuloga",
+    "proteklog", "protekloga", "istog", "istoga", "lane"
+  ]);
+  const SEASON = "(?:zimi|zimu|zime|prole[ćc]e|prolje[ćc]e|jeseni|jesen|jesenas)";
+  const SEASON_BEFORE_RE = new RegExp(`(?:^|[^\\p{L}])${SEASON}\\s*,?\\s*(?:i|ili|a|pa|te|kao i)\\s+$`, "u");
+  const SEASON_AFTER_RE = new RegExp(`^\\s*,?\\s*(?:i|ili|a|pa|te|kao i)\\s+${SEASON}(?![\\p{L}])`, "u");
+  // A year directly after, unless it is really a measure ("leti 2000 metara").
+  const YEAR_AFTER_RE =
+    /^\s+(?:1[5-9]\d\d|20\d\d)(?![\d.,]*\d)(?!\s*(?:m|km|km\/h|mph|metara|metra|kilometara|kilometra|stopa|milja|kg)(?![\p{L}]))/u;
+
+  function decideSummerLeti(context) {
+    return SUMMER_DETERMINERS.has(context.before[0])
+      || YEAR_AFTER_RE.test(context.afterText)
+      || SEASON_BEFORE_RE.test(context.beforeText)
+      || SEASON_AFTER_RE.test(context.afterText);
+  }
+
+  // Words that, within two words of leta/letu/letom, mark a flight ("let").
+  const FLIGHT_CUE_RE = new RegExp(
+    "^(?:broj|kašnjenj\\p{L}*|otkaz\\p{L}*|cen[aeiu]|cenom|cijen\\p{L}*|kart\\p{L}*|putnic\\p{L}*|putnik\\p{L}*|"
+    + "posad\\p{L}*|avion\\p{L}*|avio|čarter\\p{L}*|direktn\\p{L}*|povratn\\p{L}*|let|letov\\p{L}*|"
+    + "aerodrom\\p{L}*|sletanj\\p{L}*|poletanj\\p{L}*)$", "u");
+
+  function decideSummerLeta(context) {
+    const { word, before, after } = context;
+    // "Leta Gospodnjeg" (anno Domini) is spelled the same in every dialect.
+    if (/^gospodnj/u.test(after[0] ?? "")) return false;
+    // "u letu" (in flight) and "na letu" (on the flight).
+    if (toLatinLower(word) === "letu" && (before[0] === "u" || before[0] === "na")) return false;
+    return !before.slice(0, 2).concat(after.slice(0, 2)).some((neighbour) => FLIGHT_CUE_RE.test(neighbour));
+  }
+
+  const WORLD_PREPOSITIONS = new Set(["s", "sa", "pred", "nad", "za", "među", "medju"]);
+  const WORLD_MODIFIERS = new Set([
+    "celim", "cijelim", "čitavim", "svim", "ostalim", "ovim", "tim", "onim", "ostatkom"
+  ]);
+  const WORLD_VERBS = new Set([
+    "putuje", "putuju", "putuješ", "putovao", "putovala", "putovali", "putovati", "putujući",
+    "luta", "lutao", "lutala", "lutali", "lutati", "gospodari"
+  ]);
+  const SAINT_NOUNS = new Set([
+    "pismu", "pismom", "pisma", "ratu", "ratom", "mestu", "mestom", "mjestu", "mjestom",
+    "vodom", "pričešćem", "pričešću", "liturgijom", "tajnom", "zemljom", "gorom", "trojicom",
+    "ocem", "duhom", "knjigom", "večerom", "rimskim", "stolicom", "sinodom", "stolom"
+  ]);
+
+  function decideWorldSvetom(context) {
+    const nextRaw = context.rawAfter[0];
+    if (nextRaw !== undefined && /^\p{Lu}/u.test(nextRaw)) return false;
+    if (SAINT_NOUNS.has(context.after[0])) return false;
+    // A capitalised "Svetom" in mid-sentence is the saint's title.
+    if (!context.sentenceStart && /^\p{Lu}/u.test(context.word)) return false;
+    const previous = context.before[0];
+    return WORLD_PREPOSITIONS.has(previous)
+      || WORLD_VERBS.has(previous)
+      || (WORLD_MODIFIERS.has(previous) && WORLD_PREPOSITIONS.has(context.before[1]));
+  }
+
+  const HOLY_NOUNS = new Set([
+    "gora", "goru", "tajna", "tajnu", "vodica", "vodicu", "voda", "vodu", "stolica", "stolicu",
+    "liturgija", "liturgiju", "misa", "misu", "pričest", "zemlja", "zemlju", "knjiga", "knjigu",
+    "porodica", "porodicu", "petka", "petku", "trojica", "trojicu", "ana", "anu", "jelena", "jelenu"
+  ]);
+
+  function decideWorldSveta(context) {
+    if (!context.sentenceStart && /^\p{Lu}\p{Ll}/u.test(context.word)) return false;
+    return !HOLY_NOUNS.has(context.after[0]);
+  }
+
+  // Adjective stems that mark the noun veće as a council (gradsko veće, ...),
+  // in any case ending of the neuter or plural adjective.
+  const COUNCIL_ADJECTIVE_RE = new RegExp(
+    "^(?:gradsk|opštinsk|općinsk|sudsk|nadzorn|izvršn|upravn|savetodavn|savjetodavn|"
+    + "naučn|nastavn|nacionaln|mesn|mjesn|školsk|fakultetsk|ministarsk|državn|republičk|"
+    + "pokrajinsk|oblasn|županijsk|studentsk|sindikaln|nastavničk|stručn|regionaln|okružn|"
+    + "ratn|vojn|revizorsk|disciplinsk|etičk|izborn|ustavn|bezbednosn|sigurnosn|akademsk|"
+    + "univerzitetsk|evropsk|medijsk|programsk|roditeljsk|kraljevsk|regentsk)"
+    + "(?:o|a|og|oga|om|ome|im|ih|ima)$", "u");
+  const COUNCIL_NOUNS = new Set([
+    "član", "članovi", "članovima", "članova", "članom", "članica", "članice", "članu",
+    "predsednik", "predsjednik", "predsednika", "predsjednika", "predsedniku", "predsjedniku",
+    "predsednica", "predsjednica", "predsednici", "predsjednici", "sednica", "sjednica",
+    "sednici", "sjednici", "sednicu", "sjednicu", "sednice", "sjednice", "zasedanje", "sastanak",
+    "odluka", "odluke", "odluku", "odlukom", "sekretar", "sekretara", "zapisnik", "zapisnika",
+    "potpredsednik", "potpredsjednik", "potpredsednika", "potpredsjednika"
+  ]);
+  const COUNCIL_AFTER_NOUNS = new Set([
+    "ministara", "evrope", "europe", "bezbednosti", "sigurnosti", "starešina", "staraca",
+    "mudraca", "regenata", "nadzornika"
+  ]);
+  const COUNCIL_VERB_RE = new RegExp(
+    "^(?:odlučil|usvojil|donel|donijel|zasedal|održal|izabral|imenoval|potvrdil|odobril|"
+    + "raspravljal|saopštil|saopćil|odbil|prihvatil|objavil|razmotril|razmatral|zaključil|"
+    + "konstatoval|proglasil|raspustil|sazval|formiral|sastal|odlučuje|usvaja|zaseda|donosi|"
+    + "razmatra|raspravlja|imenuje|odobrava|odbija|prihvata|potvrđuje|odlučuju|usvajaju|"
+    + "zasedaju|donose)(?:o|a|i)?$", "u");
+  const COUNCIL_AUXILIARIES = new Set(["je", "su", "će", "bi", "nije", "nisu", "bilo", "bila"]);
+
+  function decideCouncil(context) {
+    // Mid-sentence "Veće" is the institution's name; ALL CAPS carries no signal.
+    if (!context.sentenceStart && /^\p{Lu}\p{Ll}/u.test(context.word)) return true;
+    const previous = context.before[0];
+    if (previous !== undefined && (COUNCIL_ADJECTIVE_RE.test(previous) || COUNCIL_NOUNS.has(previous))) {
+      return true;
+    }
+    if (COUNCIL_AFTER_NOUNS.has(context.after[0])) return true;
+    const verb = COUNCIL_AUXILIARIES.has(context.after[0]) ? context.after[1] : context.after[0];
+    return verb !== undefined && COUNCIL_VERB_RE.test(verb);
+  }
+
+  // The words of the same clause around a span (nearest first), lowercase Latin
+  // in `before`/`after` and as written in `rawBefore`/`rawAfter`.
   function clauseNeighbours(text, start, end, count) {
-    const read = (word) => (CYRILLIC_RE.test(word) ? cyrillicToLatin(word) : word).toLocaleLowerCase("sr");
     const before = [];
+    const rawBefore = [];
     const windowBefore = text.slice(Math.max(0, start - 80), start);
     const matchesBefore = Array.from(windowBefore.matchAll(WORD_RE));
     let position = windowBefore.length;
     for (let i = matchesBefore.length - 1; i >= 0 && before.length < count; i--) {
       const match = matchesBefore[i];
       if (!/^\s*$/.test(windowBefore.slice(match.index + match[0].length, position))) break;
-      before.push(read(match[0]));
+      before.push(toLatinLower(match[0]));
+      rawBefore.push(match[0]);
       position = match.index;
     }
     const after = [];
+    const rawAfter = [];
     const windowAfter = text.slice(end, end + 80);
     position = 0;
     for (const match of windowAfter.matchAll(WORD_RE)) {
       if (after.length >= count || !/^\s*$/.test(windowAfter.slice(position, match.index))) break;
-      after.push(read(match[0]));
+      after.push(toLatinLower(match[0]));
+      rawAfter.push(match[0]);
       position = match.index + match[0].length;
     }
-    return { before, after };
+    return { before, after, rawBefore, rawAfter };
+  }
+
+  // True when only whitespace, quotes, brackets or dashes separate the span
+  // from the start of the text or a sentence-ending mark (or a line break).
+  function opensSentence(text, start) {
+    const window = text.slice(Math.max(0, start - 40), start);
+    const gap = /[\s"„“”«»'‘’()[\]{}—–-]*$/u.exec(window)[0];
+    const rest = window.slice(0, window.length - gap.length);
+    if (rest === "") return start <= 40;
+    return gap.includes("\n") || /[.!?…]$/u.test(rest);
   }
 
   function homographConverts(text, start, end, latinLower) {
     const rule = HOMOGRAPH_CONTEXT_RULES.get(latinLower);
     if (rule === undefined) return true;
-    const { before, after } = clauseNeighbours(text, start, end, 2);
+    const neighbours = clauseNeighbours(text, start, end, 3);
+    if (rule.decide !== undefined) {
+      return rule.decide({
+        ...neighbours,
+        word: text.slice(start, end),
+        sentenceStart: opensSentence(text, start),
+        beforeText: toLatinLower(text.slice(Math.max(0, start - 40), start)),
+        afterText: toLatinLower(text.slice(end, end + 40))
+      });
+    }
+    const { before, after } = neighbours;
     if (rule.blockersBefore.has(before[0]) || rule.blockersAfter.has(after[0])) return false;
     return [before, after].some((side) =>
       rule.triggers.has(side[0]) || (rule.clitics.has(side[0]) && rule.triggers.has(side[1])));

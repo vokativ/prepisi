@@ -93,14 +93,18 @@ test("Ijekavian output stays Croatian-style for sjediti and vrijedi", () => {
 test("reviewed rejections are honoured by both generated data builds", () => {
   const blocked = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "jat-discovery", "blocked.json"), "utf8"));
   assert.ok(blocked.pairs.length > 30);
-  const emitted = new Set([
+  const surfaceRows = new Set([
     ...comtextData.pairs.map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`),
-    ...comtextData.lemmaPairs.map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`),
     ...lexiconData.pairs.map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`)
   ]);
+  const lemmaRows = new Set(comtextData.lemmaPairs.map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`));
   for (const entry of blocked.pairs) {
-    assert.equal(emitted.has(`${entry.ekavian}\u0000${entry.ijekavian}`), false,
-      `${entry.ekavian}/${entry.ijekavian} is blocked but still generated`);
+    const key = `${entry.ekavian}\u0000${entry.ijekavian}`;
+    assert.equal(surfaceRows.has(key), false, `${entry.ekavian}/${entry.ijekavian} is blocked but still generated`);
+    // A `scope: "surface"` entry rejects the inflected row and keeps the lemma relation.
+    if (entry.scope !== "surface") {
+      assert.equal(lemmaRows.has(key), false, `${entry.ekavian}/${entry.ijekavian} is a blocked lemma pair but still in COMtext`);
+    }
   }
 });
 

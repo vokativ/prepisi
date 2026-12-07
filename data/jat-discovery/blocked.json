@@ -320,6 +320,1078 @@
       "reason": "RSJ 2011 p.156: voleti јек. voljeti",
       "source": "jat-reviews",
       "reviewer": "owner-rsj-2011"
+    },
+    {
+      "ekavian": "sedam",
+      "ijekavian": "sjedam",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1185 confirms sedati јек. sjedati, but sedam is also the numeral 'seven' in both dialects (srLex Mlc 65,020 with the same hrLex numeral 142,953; sjedam only 1,273), so the 1st person row corrupts every 'sedam'.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "veče",
+      "ijekavian": "viječe",
+      "scope": "surface",
+      "reason": "Not a Ijekavian counterpart of veče: hrLex lists veče as Ijekavian večer 'evening' (Ncnsa/Ncnsn, 4,645) and viječe only as a zero-frequency vocative of vijek (RSJ 2011 p.128 vek јек. vijek); the pair came from a vocative slot.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "testa",
+      "ijekavian": "tijesta",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1291 тесто јек. тијесто 'dough', but testa is also a form of test 'test' (srLex test 7,543, hrLex 10,934 against 5,909 for tijesta); test is the same word in both dialects.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "testu",
+      "ijekavian": "tijestu",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1291 тесто јек. тијесто 'dough', but testu is also a form of test 'test' (srLex test 4,916, hrLex 9,337 against 873 for tijestu); test is the same word in both dialects.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "testom",
+      "ijekavian": "tijestom",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1291 тесто јек. тијесто 'dough', but testom is also a form of test 'test' (srLex test 1,023, hrLex 2,285 against 605 for tijestom); test is the same word in both dialects.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "testima",
+      "ijekavian": "tijestima",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1291 тесто јек. тијесто 'dough', but testima is also a form of test 'test' (srLex test 12, hrLex 0 against 27 for tijestima); test is the same word in both dialects.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "uvrede",
+      "ijekavian": "uvrijede",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1339 uvrediti јек. uvrijediti, but uvrede is also the plural of the noun uvreda, which is the same in Ijekavian (srLex 4,138, hrLex 11,899 against 957 for uvrijede).",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "uvredi",
+      "ijekavian": "uvrijedi",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1339 uvrediti јек. uvrijediti, but uvredi is also the dative/locative of the noun uvreda, the same in Ijekavian (hrLex uvreda Ncfsd/Ncfsl; 303 against 1,609 for uvrijedi).",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "plesni",
+      "ijekavian": "plijesni",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.919 плесан јек. плијесан (gen. плесни јек. плијесни), but plesni is the adjective 'dance' (hrLex plesni Agpmsny, 8,199) in both dialects; plijesni 2,978.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "plesnima",
+      "ijekavian": "plijesnima",
+      "scope": "surface",
+      "reason": "Same homograph as plesni/plijesni (RSJ 2011 p.919): plesnima is also the dative/instrumental plural of the adjective plesni 'dance', identical in Ijekavian.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "svete",
+      "ijekavian": "svijete",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1177 свет јек. свијет 'world', but svete is also the form of sveti 'holy', identical in Ijekavian (srLex 14,936, hrLex 30,740 against 485 for svijete). svetom/svijetom stays in the data and is decided in context.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "podne",
+      "ijekavian": "podnije",
+      "scope": "surface",
+      "reason": "podne 'noon' is the same word in Ijekavian (srLex 8,350, hrLex 16,428); podnije (4) is only an aorist-like form of podnijeti (RSJ 2011 p.936 поднети јек. поднијети), so 'u podne' must not change.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "nego",
+      "ijekavian": "njego",
+      "scope": "surface",
+      "reason": "nego 'than/but' is the same conjunction in Ijekavian (srLex 468,708, hrLex 1,450,766); njego (8) occurs only as the zero-frequency vocative of njega. The pair came from the vocative slot of RSJ 2011 p.795 нега јек. њега.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "nega",
+      "ijekavian": "njega",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.795 нега јек. њега 'care', but njega is also the pronoun 'him' in Ekavian (srLex njega 158,420 against 3,352 for nega), so reading njega as Ijekavian would rewrite Ekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zenica",
+      "ijekavian": "zjenica",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.418 зеница јек. зјеница is the common noun 'pupil', but srLex lists zenica only as a proper noun (Zenica, PROPN 218), so it was paired with the Ijekavian common noun by lemma; the city name must not change.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zenice",
+      "ijekavian": "zjenice",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.418 зеница јек. зјеница is the common noun 'pupil', but srLex lists zenice only as a proper noun (Zenica, PROPN 424), so it was paired with the Ijekavian common noun by lemma; the city name must not change.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zenici",
+      "ijekavian": "zjenici",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.418 зеница јек. зјеница is the common noun 'pupil', but srLex lists zenici only as a proper noun (Zenica, PROPN 610), so it was paired with the Ijekavian common noun by lemma; the city name must not change.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zenicom",
+      "ijekavian": "zjenicom",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.418 зеница јек. зјеница is the common noun 'pupil', but srLex lists zenicom only as a proper noun (Zenica, PROPN 0), so it was paired with the Ijekavian common noun by lemma; the city name must not change.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zenicu",
+      "ijekavian": "zjenicu",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.418 зеница јек. зјеница is the common noun 'pupil', but srLex lists zenicu only as a proper noun (Zenica, PROPN 45), so it was paired with the Ijekavian common noun by lemma; the city name must not change.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "sena",
+      "ijekavian": "sijena",
+      "scope": "surface",
+      "reason": "srLex sena is mostly the river Sena/Seine (PROPN 1,377 in srLex, hrLex 371 all PROPN); the pair came from RSJ 2011 p.1191 сено јек. сијено 'hay'.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "delić",
+      "ijekavian": "djelić",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.249 делић јек. дјелић, but delić is mostly the surname Delić (srLex PROPN dominates: 4,860 total, hrLex 4,152 all PROPN); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "delića",
+      "ijekavian": "djelića",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.249 делић јек. дјелић, but delića is mostly the surname Delić (srLex PROPN dominates: 795 total, hrLex 944 all PROPN); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "deliće",
+      "ijekavian": "djeliće",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.249 делић јек. дјелић, but deliće is mostly the surname Delić (srLex PROPN dominates: 614 total, hrLex 5 all PROPN); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "delićem",
+      "ijekavian": "djelićem",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.249 делић јек. дјелић, but delićem is mostly the surname Delić (srLex PROPN dominates: 138 total, hrLex 109 all PROPN); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "delići",
+      "ijekavian": "djelići",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.249 делић јек. дјелић, but delići is mostly the surname Delić (srLex PROPN dominates: 305 total, hrLex 49 all PROPN); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "delićima",
+      "ijekavian": "djelićima",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.249 делић јек. дјелић, but delićima is mostly the surname Delić (srLex PROPN dominates: 102 total, hrLex 5 all PROPN); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "deliću",
+      "ijekavian": "djeliću",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.249 делић јек. дјелић, but deliću is mostly the surname Delić (srLex PROPN dominates: 590 total, hrLex 265 all PROPN); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "brest",
+      "ijekavian": "brijest",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.105 брест јек. бријест 'elm', but brest is also the city Brest (hrLex 335 all PROPN, srLex 329); the place name must not change. The tree's plural forms are kept.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "bresta",
+      "ijekavian": "brijesta",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.105 брест јек. бријест 'elm', but bresta is also the city Brest (hrLex 249 all PROPN, srLex 262); the place name must not change. The tree's plural forms are kept.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "brestu",
+      "ijekavian": "brijestu",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.105 брест јек. бријест 'elm', but brestu is also the city Brest (hrLex 327 all PROPN, srLex 58); the place name must not change. The tree's plural forms are kept.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "brestom",
+      "ijekavian": "brijestom",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.105 брест јек. бријест 'elm', but brestom is also the city Brest (hrLex 31 all PROPN, srLex 14); the place name must not change. The tree's plural forms are kept.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "suteska",
+      "ijekavian": "sutjeska",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1270 сутеска јек. сутјеска 'gorge', but Sutjeska is the river, national park and battle (hrLex sutjeska PROPN 358, srLex 329), so Ijekavian 'Sutjeska' would become 'Suteska'.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "celje",
+      "ijekavian": "cjelje",
+      "scope": "surface",
+      "reason": "celje is the Slovenian city Celje (srLex PROPN 300 of 300); cjelje is not a Ijekavian word.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "cvetić",
+      "ijekavian": "cvjetić",
+      "scope": "surface",
+      "reason": "cvetić is mostly the surname Cvetić (srLex PROPN dominates: 791 total); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "cvetića",
+      "ijekavian": "cvjetića",
+      "scope": "surface",
+      "reason": "cvetića is mostly the surname Cvetić (srLex PROPN dominates: 195 total); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "cvetiće",
+      "ijekavian": "cvjetiće",
+      "scope": "surface",
+      "reason": "cvetiće is mostly the surname Cvetić (srLex PROPN dominates: 170 total); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "cvetićem",
+      "ijekavian": "cvjetićem",
+      "scope": "surface",
+      "reason": "cvetićem is mostly the surname Cvetić (srLex PROPN dominates: 14 total); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "cvetići",
+      "ijekavian": "cvjetići",
+      "scope": "surface",
+      "reason": "cvetići is mostly the surname Cvetić (srLex PROPN dominates: 151 total); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "cvetićima",
+      "ijekavian": "cvjetićima",
+      "scope": "surface",
+      "reason": "cvetićima is mostly the surname Cvetić (srLex PROPN dominates: 108 total); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "cvetiću",
+      "ijekavian": "cvjetiću",
+      "scope": "surface",
+      "reason": "cvetiću is mostly the surname Cvetić (srLex PROPN dominates: 19 total); personal names are not converted.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "done",
+      "ijekavian": "donije",
+      "scope": "surface",
+      "reason": "Done is a first name/surname (srLex PROPN 91 of 91); donije is the Ijekavian future/aorist of donijeti, a different word.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "omera",
+      "ijekavian": "omjera",
+      "scope": "surface",
+      "reason": "Omera is the genitive of the name Omer (srLex PROPN 157 of 157 against RSJ 2011 omer јек. omjer 'ratio' as a common noun); the name must not change.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "bledu",
+      "ijekavian": "blijedu",
+      "scope": "surface",
+      "reason": "bledu is mostly the locative of the town Bled (srLex PROPN 542 of 542), not the adjective bled 'pale'.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zvezdan",
+      "ijekavian": "zvjezdan",
+      "scope": "surface",
+      "reason": "zvezdan is mostly the first name Zvezdan (srLex PROPN 671 of 671), not the adjective 'starry'.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "blagoizvole",
+      "ijekavian": "blagoizvolje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl blagoizvole (srLex Vmr3p of blagoizvoleti) is spelled the same in Ijekavian: hrLex lists blagoizvole itself as Vmr3p of blagoizvoljeti (0), while blagoizvolje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "dožive",
+      "ijekavian": "doživje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl dožive (srLex Vmr3p of doživeti) is spelled the same in Ijekavian: hrLex lists dožive itself as Vmr3p of doživiti (3,632), while doživje (4) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "iskipe",
+      "ijekavian": "iskipje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl iskipe (srLex Vmr3p of iskipeti) is spelled the same in Ijekavian: hrLex lists iskipe itself as Vmr3p of iskipjeti (0), while iskipje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "izgore",
+      "ijekavian": "izgorje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl izgore (srLex Vmr3p of izgoreti) is spelled the same in Ijekavian: hrLex lists izgore itself as Vmr3p of izgoriti (557), while izgorje (8) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "izvole",
+      "ijekavian": "izvolje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl izvole (srLex Vmr3p of izvoleti) is spelled the same in Ijekavian: hrLex lists izvole itself as Vmr3p of izvoljeti (554), while izvolje (1) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "nadlete",
+      "ijekavian": "nadletje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl nadlete (srLex Vmr3p of nadleteti) is spelled the same in Ijekavian: hrLex lists nadlete itself as Vmr3p of nadletjeti (6), while nadletje (2) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "nalete",
+      "ijekavian": "naletje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl nalete (srLex Vmr3p of naleteti) is spelled the same in Ijekavian: hrLex lists nalete itself as Vmr3p of naletjeti (1,359), while naletje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "nažive",
+      "ijekavian": "naživje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl nažive (srLex Vmr3p of naživeti) is spelled the same in Ijekavian: hrLex lists nažive itself as Vmr3p of naživjeti (0), while naživje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "oblete",
+      "ijekavian": "obletje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl oblete (srLex Vmr3p of obleteti) is spelled the same in Ijekavian: hrLex lists oblete itself as Vmr3p of obletjeti (11), while obletje (1) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "obole",
+      "ijekavian": "obolje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl obole (srLex Vmr3p of oboleti) is spelled the same in Ijekavian: hrLex lists obole itself as Vmr3p of oboljeti (943), while obolje (7) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "odlete",
+      "ijekavian": "odletje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl odlete (srLex Vmr3p of odleteti) is spelled the same in Ijekavian: hrLex lists odlete itself as Vmr3p of odletjeti (420), while odletje (10) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "odole",
+      "ijekavian": "odolje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl odole (srLex Vmr3p of odoleti) is spelled the same in Ijekavian: hrLex lists odole itself as Vmr3p of odoljeti (115), while odolje (6) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "odšute",
+      "ijekavian": "odšutje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl odšute (srLex Vmr3p of odšuteti) is spelled the same in Ijekavian: hrLex lists odšute itself as Vmr3p of odšutjeti (14), while odšutje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "ogrube",
+      "ijekavian": "ogrubje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl ogrube (srLex Vmr3p of ogrubeti) is spelled the same in Ijekavian: hrLex lists ogrube itself as Vmr3p of ogrubjeti (0), while ogrubje (1) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "okopne",
+      "ijekavian": "okopnje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl okopne (srLex Vmr3p of okopneti) is spelled the same in Ijekavian: hrLex lists okopne itself as Vmr3p of okopnjeti (10), while okopnje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "opuste",
+      "ijekavian": "opustje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl opuste (srLex Vmr3p of opusteti) is spelled the same in Ijekavian: hrLex lists opuste itself as Vmr3p of opustiti (1,465), while opustje (2) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "ozelene",
+      "ijekavian": "ozelenje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl ozelene (srLex Vmr3p of ozeleneti) is spelled the same in Ijekavian: hrLex lists ozelene itself as Vmr3p of ozeleniti (17), while ozelenje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "ožive",
+      "ijekavian": "oživje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl ožive (srLex Vmr3p of oživeti) is spelled the same in Ijekavian: hrLex lists ožive itself as Vmr3p of oživiti (819), while oživje (31) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "podlete",
+      "ijekavian": "podletje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl podlete (srLex Vmr3p of podleteti) is spelled the same in Ijekavian: hrLex lists podlete itself as Vmr3p of podletjeti (4), while podletje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "polete",
+      "ijekavian": "poletje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl polete (srLex Vmr3p of poleteti) is spelled the same in Ijekavian: hrLex lists polete itself as Vmr3p of poletjeti (544), while poletje (34) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "polude",
+      "ijekavian": "poludje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl polude (srLex Vmr3p of poludeti) is spelled the same in Ijekavian: hrLex lists polude itself as Vmr3p of poludjeti (963), while poludje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "poskupe",
+      "ijekavian": "poskupje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl poskupe (srLex Vmr3p of poskupeti) is spelled the same in Ijekavian: hrLex lists poskupe itself as Vmr3p of poskupiti (235), while poskupje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "poštede",
+      "ijekavian": "poštedje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl poštede (srLex Vmr3p of poštedeti) is spelled the same in Ijekavian: hrLex lists poštede itself as Vmr3p of poštediti (590), while poštedje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "pozavide",
+      "ijekavian": "pozavidje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl pozavide (srLex Vmr3p of pozavideti) is spelled the same in Ijekavian: hrLex lists pozavide itself as Vmr3p of pozavidjeti (14), while pozavidje (1) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "požele",
+      "ijekavian": "poželje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl požele (srLex Vmr3p of poželeti) is spelled the same in Ijekavian: hrLex lists požele itself as Vmr3p of poželiti (2,786), while poželje (13) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "prebole",
+      "ijekavian": "prebolje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl prebole (srLex Vmr3p of preboleti) is spelled the same in Ijekavian: hrLex lists prebole itself as Vmr3p of preboljeti (237), while prebolje (1) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "predlože",
+      "ijekavian": "prijedlože",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl predlože (srLex Vmr3p of predložiti) is spelled the same in Ijekavian: hrLex lists predlože itself as Vmr3p of predložiti (1,480), while prijedlože (0) is only another reading (Ncmsv); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "predvide",
+      "ijekavian": "predvidje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl predvide (srLex Vmr3p of predvideti) is spelled the same in Ijekavian: hrLex lists predvide itself as Vmr3p of predvidjeti (371), while predvidje (4) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "prekipe",
+      "ijekavian": "prekipje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl prekipe (srLex Vmr3p of prekipeti) is spelled the same in Ijekavian: hrLex lists prekipe itself as Vmr3p of prekipjeti (6), while prekipje (1) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "pretrpe",
+      "ijekavian": "pretrpje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl pretrpe (srLex Vmr3p of pretrpeti) is spelled the same in Ijekavian: hrLex lists pretrpe itself as Vmr3p of pretrpjeti (245), while pretrpje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "prežive",
+      "ijekavian": "preživje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl prežive (srLex Vmr3p of preživeti) is spelled the same in Ijekavian: hrLex lists prežive itself as Vmr3p of preživjeti (2,750), while preživje (3) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "prištede",
+      "ijekavian": "prištedje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl prištede (srLex Vmr3p of prištedeti) is spelled the same in Ijekavian: hrLex lists prištede itself as Vmr3p of prištediti (14), while prištedje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "probde",
+      "ijekavian": "probdje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl probde (srLex Vmr3p of probdeti) is spelled the same in Ijekavian: hrLex lists probde itself as Vmr3p of probdjeti (2), while probdje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "prožive",
+      "ijekavian": "proživje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl prožive (srLex Vmr3p of proživeti) is spelled the same in Ijekavian: hrLex lists prožive itself as Vmr3p of proživjeti (407), while proživje (3) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "rasplamte",
+      "ijekavian": "rasplamtje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl rasplamte (srLex Vmr3p of rasplamteti) is spelled the same in Ijekavian: hrLex lists rasplamte itself as Vmr3p of rasplamtjeti (3), while rasplamtje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "razbole",
+      "ijekavian": "razbolje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl razbole (srLex Vmr3p of razboleti) is spelled the same in Ijekavian: hrLex lists razbole itself as Vmr3p of razboljeti (488), while razbolje (14) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "razvide",
+      "ijekavian": "razvidje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl razvide (srLex Vmr3p of razvideti) is spelled the same in Ijekavian: hrLex lists razvide itself as Vmr3p of razvidjeti (12), while razvidje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "sele",
+      "ijekavian": "sjele",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl sele (srLex Vmr3p of seliti) is spelled the same in Ijekavian: hrLex lists sele itself as Vmr3p of seliti (3,629), while sjele (1,470) is only another reading (Vmp-pf); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "slete",
+      "ijekavian": "sletje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl slete (srLex Vmr3p of sleteti) is spelled the same in Ijekavian: hrLex lists slete itself as Vmr3p of sletjeti (372), while sletje (4) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "smrde",
+      "ijekavian": "smrdje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl smrde (srLex Vmr3p of smrdeti) is spelled the same in Ijekavian: hrLex lists smrde itself as Vmr3p of smrditi (2,514), while smrdje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "svide",
+      "ijekavian": "svidje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl svide (srLex Vmr3p of svideti) is spelled the same in Ijekavian: hrLex lists svide itself as Vmr3p of svidjeti (686), while svidje (17) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "uskipe",
+      "ijekavian": "uskipje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl uskipe (srLex Vmr3p of uskipeti) is spelled the same in Ijekavian: hrLex lists uskipe itself as Vmr3p of uskipjeti (0), while uskipje (3) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "uvide",
+      "ijekavian": "uvidje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl uvide (srLex Vmr3p of uvideti) is spelled the same in Ijekavian: hrLex lists uvide itself as Vmr3p of uvidjeti (2,087), while uvidje (10) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "užele",
+      "ijekavian": "uželje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl užele (srLex Vmr3p of uželeti) is spelled the same in Ijekavian: hrLex lists užele itself as Vmr3p of uželjeti (6), while uželje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "vide",
+      "ijekavian": "vidje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl vide (srLex Vmr3p of videti) is spelled the same in Ijekavian: hrLex lists vide itself as Vmr3p of vidjeti (81,837), while vidje (493) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zabole",
+      "ijekavian": "zabolje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zabole (srLex Vmr3p of zaboleti) is spelled the same in Ijekavian: hrLex lists zabole itself as Vmr3p of zaboljeti (1,271), while zabolje (16) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zagore",
+      "ijekavian": "zagorje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zagore (srLex Vmr3p of zagoreti) is spelled the same in Ijekavian: hrLex lists zagore itself as Vmr3p of zagoriti (3,747), while zagorje (4,982) is only another reading (Ncnsa/Ncnsn/Ncnsv); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zahladne",
+      "ijekavian": "zahladnje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zahladne (srLex Vmr3p of zahladneti) is spelled the same in Ijekavian: hrLex lists zahladne itself as Vmr3p of zahladnjeti (2), while zahladnje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zakipe",
+      "ijekavian": "zakipje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zakipe (srLex Vmr3p of zakipeti) is spelled the same in Ijekavian: hrLex lists zakipe itself as Vmr3p of zakipjeti (8), while zakipje (1) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zalete",
+      "ijekavian": "zaletije",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zalete (srLex Vmr3p of zaleteti) is spelled the same in Ijekavian: hrLex lists zalete itself as Vmr3p of zaletjeti (369), while zaletije (0) is only another reading (Vmr3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zalete",
+      "ijekavian": "zaletje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zalete (srLex Vmr3p of zaleteti) is spelled the same in Ijekavian: hrLex lists zalete itself as Vmr3p of zaletjeti (369), while zaletje (2) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zastare",
+      "ijekavian": "zastarje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zastare (srLex Vmr3p of zastareti) is spelled the same in Ijekavian: hrLex lists zastare itself as Vmr3p of zastariti (2,540), while zastarje (0) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zavole",
+      "ijekavian": "zavolje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zavole (srLex Vmr3p of zavoleti) is spelled the same in Ijekavian: hrLex lists zavole itself as Vmr3p of zavoljeti (717), while zavolje (8) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zažive",
+      "ijekavian": "zaživje",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zažive (srLex Vmr3p of zaživeti) is spelled the same in Ijekavian: hrLex lists zažive itself as Vmr3p of zaživjeti (455), while zaživje (1) is only another reading (Vma2s/Vma3s); converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "dremnu",
+      "ijekavian": "drijemnu",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl dremnu (srLex Vmr3p of dremnuti) is spelled the same in Ijekavian: hrLex lists dremnu itself as Vmr3p of dremnuti (1), while drijemnu (0) is only unattested; converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "ulegnu",
+      "ijekavian": "uljegnu",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl ulegnu (srLex Vmr3p of ulegnuti) is spelled the same in Ijekavian: hrLex lists ulegnu itself as Vmr3p of ulegnuti (8), while uljegnu (0) is only unattested; converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zaleže",
+      "ijekavian": "zaliježe",
+      "scope": "surface",
+      "reason": "The Ekavian present 3pl zaleže (srLex Vmr3p of zaležati) is spelled the same in Ijekavian: hrLex lists zaleže itself as Vmr3p of zaležati (0), while zaliježe (0) is only unattested; converting would corrupt correct Ijekavian text.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "razvejati",
+      "ijekavian": "razvijati",
+      "withholdsRsjLemma": true,
+      "reason": "RSJ 2011 p.1089 развејати јек. развијати 'scatter' is a different verb from razvijati 'develop' (non-jat in both dialects, srLex razvija 20,432); mapping the Ijekavian razvija* forms to razveje* corrupts the common verb.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "zavejati",
+      "ijekavian": "zavijati",
+      "withholdsRsjLemma": true,
+      "reason": "RSJ 2011 p.366 завејати јек. завијати 'to drift (snow)' is a different verb from zavijati 'to howl/wrap', which is the same in Ekavian (srLex zavija 327); the pair rewrites the common verb.",
+      "source": "homograph-readiness-review",
+      "reviewer": "fixes-1"
+    },
+    {
+      "ekavian": "setom",
+      "ijekavian": "sjetom",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1193 сета јек. сјета 'melancholy', but srLex setom (1,179) and hrLex setom (1,468) are all the instrumental of set 'set', which is spelled the same in Ijekavian; sjetom (hrLex 1,259, lemma sjeta) is the other word.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "tremom",
+      "ijekavian": "trijemom",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.1309 трем јек. тријем 'porch', but hrLex tremom (322) is all the instrumental of trema 'stage fright' and srLex tremom (385) is trem 208, trema 177; trema has no jat reflex, so the form cannot be read as the porch.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "senka",
+      "ijekavian": "sjenka",
+      "scope": "surface",
+      "reason": "srLex senka is the noun 'shadow' (3,511) but also the first name Senka: hrLex lists senka only as PROPN (2,122, 38% of that plus the srLex common count) and srLex adds 70 PROPN; first names are not converted. The other noun forms stay where the name is rare: senke 4.7%, senku 7.8%, senci and senkama under 1%.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "senko",
+      "ijekavian": "sjenko",
+      "scope": "surface",
+      "reason": "senko is the vocative/hypocoristic of the first name Senka: hrLex PROPN 461 (all PROPN, 16 rows), srLex 35 PROPN against 7 common; first names are not converted.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "senkom",
+      "ijekavian": "sjenkom",
+      "scope": "surface",
+      "reason": "srLex senkom is the noun 'shadow' (582) but hrLex lists it only as PROPN (142, about 20% of that plus the srLex common count): the instrumental of the first name Senka, which is not converted.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "bled",
+      "ijekavian": "blijed",
+      "scope": "surface",
+      "reason": "srLex bled is the short adjective 'pale' (436) but also the Slovenian lake Bled (PROPN 387); hrLex lists bled only as PROPN (785, 64% of that plus the srLex common count). bleda, bledi and bledom stay: names are 12% or less there.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "nane",
+      "ijekavian": "nanije",
+      "scope": "surface",
+      "reason": "The pair came from naneti/nanijeti (srLex nane 83), but nane is also the genitive and plural of nana 'mint' and the first name Nana (srLex PROPN 42, hrLex PROPN 134 with no common reading); nanije is attested 5 times in hrLex.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "senu",
+      "ijekavian": "sijenu",
+      "scope": "surface",
+      "reason": "srLex senu is mostly the dative of seno 'hay' (165) but also the accusative of the river Sena/Seine (PROPN 33, hrLex PROPN 45 with no common reading); Sena, Seni and Sene are already blocked for the same reason, and the river is not converted.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "senom",
+      "ijekavian": "sijenom",
+      "scope": "surface",
+      "reason": "srLex senom is mostly the instrumental of seno 'hay' (167) but also the instrumental of the river Sena/Seine (PROPN 16, hrLex PROPN 30 with no common reading); Sena, Seni and Sene are already blocked for the same reason, and the river is not converted.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "umeću",
+      "ijekavian": "umijeću",
+      "scope": "surface",
+      "reason": "hrLex umeću (374) is all the 3rd person plural of the verb umetati 'insert', which is spelled the same in Ijekavian; srLex umeću is 583, of which umetati 109 and the noun umeće 474. The noun forms umeće (hrLex umetati 727 against srLex 3,877) and umećem stay for the noun umeće/umijeće (srLex umeće 3,394), where the verb share is 19% or less.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "les",
+      "ijekavian": "lijes",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.622 лес јек. лијес 'coffin', but les is mostly a name (hrLex PROPN 1,542 with no common reading, srLex PROPN 375 against 308 common); the pair would rewrite Les.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "lesko",
+      "ijekavian": "lijesko",
+      "scope": "surface",
+      "reason": "lesko is the surname Lesko (hrLex PROPN 232 with no common reading, srLex 34 PROPN against 1 common); the pair came from the RSJ 2011 p.623 leska/lijeska 'hazel' paradigm.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "zane",
+      "ijekavian": "zanije",
+      "scope": "surface",
+      "reason": "The pair came from zaneti/zanijeti, but zane is the first name Zane (hrLex PROPN 373 with no common reading, srLex PROPN 27 against 10 common); zanije is attested once.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "leha",
+      "ijekavian": "lijeha",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.624 леха јек. лијеха 'bed', but leha is a name or surname (hrLex PROPN 67 with no common reading, srLex PROPN 81 against 55 common).",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "leho",
+      "ijekavian": "lijeho",
+      "scope": "surface",
+      "reason": "leho is a name or surname (hrLex PROPN 43 with no common reading, srLex 1 PROPN, 0 common); the pair came from the RSJ leha/lijeha paradigm.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "lehu",
+      "ijekavian": "lijehu",
+      "scope": "surface",
+      "reason": "lehu is a name or surname (hrLex PROPN 52 with no common reading, srLex PROPN 15 against 15 common); the pair came from the RSJ leha/lijeha paradigm.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "vesnica",
+      "ijekavian": "vjesnica",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.134 веснѝца јек. вјесница, but vesnica is a surname and place name (hrLex PROPN 263 with no common reading, srLex 9 common against 3 PROPN).",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "vesnice",
+      "ijekavian": "vjesnice",
+      "scope": "surface",
+      "reason": "vesnice is a surname and place name (hrLex PROPN 54 with no common reading, srLex 10 common against 1 PROPN); the pair came from the RSJ vesnica/vjesnica paradigm.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "vesnicu",
+      "ijekavian": "vjesnicu",
+      "scope": "surface",
+      "reason": "vesnicu is a surname and place name (hrLex PROPN 29 with no common reading, srLex 0 common); the pair came from the RSJ vesnica/vjesnica paradigm.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "izrekom",
+      "ijekavian": "izrijekom",
+      "scope": "surface",
+      "reason": "RSJ 2011 p.449 изреком јек. изриjеком 'expressly' is an adverb, but izrekom is the instrumental of the noun izreka 'statement' (srLex 345, hrLex 703, all lemma izreka), which has no jat reflex.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "delaš",
+      "ijekavian": "djelaš",
+      "scope": "surface",
+      "reason": "delaš is the surname Delaš (hrLex PROPN 1,951 with no common reading, srLex PROPN 12, 0 common); the pair came from the RSJ delati/djelati paradigm.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "delale",
+      "ijekavian": "djelale",
+      "scope": "surface",
+      "reason": "delale is a surname or place name (hrLex PROPN 391 with no common reading, srLex 0); the pair came from the RSJ delati/djelati paradigm.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "lesić",
+      "ijekavian": "ljesić",
+      "scope": "surface",
+      "reason": "lesić is the surname Lesić (hrLex PROPN 366 with no common reading, srLex PROPN 18, 0 common); the pair came from the RSJ generator.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "lesića",
+      "ijekavian": "ljesića",
+      "scope": "surface",
+      "reason": "lesića is the surname Lesić (hrLex PROPN 60 with no common reading, srLex PROPN 9, 0 common); the pair came from the RSJ generator.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "lesica",
+      "ijekavian": "ljesica",
+      "scope": "surface",
+      "reason": "lesica is a form of the surname Lesić/Lesica (hrLex PROPN 57 with no common reading, srLex PROPN 1, 0 common); the pair came from the RSJ generator.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "deverić",
+      "ijekavian": "djeverić",
+      "scope": "surface",
+      "reason": "deverić is the surname Deverić (hrLex PROPN 220 with no common reading, srLex PROPN 6, 0 common); the pair came from the RSJ generator.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "deverića",
+      "ijekavian": "djeverića",
+      "scope": "surface",
+      "reason": "deverića is the surname Deverić (hrLex PROPN 64 with no common reading, srLex 0); the pair came from the RSJ generator.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "zdene",
+      "ijekavian": "zdjene",
+      "scope": "surface",
+      "reason": "zdene is a name (hrLex PROPN 61 with no common reading, srLex PROPN 4, 0 common); the pair came from the RSJ generator.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "rudela",
+      "ijekavian": "rudjela",
+      "scope": "surface",
+      "reason": "rudela is a surname or place name (hrLex PROPN 79 with no common reading, srLex 0); the pair came from the RSJ generator.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "levak",
+      "ijekavian": "ljevak",
+      "scope": "surface",
+      "reason": "levak is mostly the surname Levak (hrLex PROPN 582 with no common reading, srLex 305 common, 15 PROPN rows). The surname guard removes the competing levak > lijevak row; the Ijekavian ljevak 'left-hander' would otherwise take its place and rewrite the name.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
+    },
+    {
+      "ekavian": "levaka",
+      "ijekavian": "ljevaka",
+      "scope": "surface",
+      "reason": "levaka is mostly the surname Levak (hrLex PROPN 56 with no common reading, srLex 37 common). The surname guard removes the competing levaka > lijevaka row; ljevaka would otherwise take its place and rewrite the name.",
+      "source": "rerun-homograph-review",
+      "reviewer": "rerunfix-2"
     }
   ]
 }

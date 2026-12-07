@@ -33,7 +33,11 @@ test("reference list has the contracted shape and no contradictions with owner d
   assert.match(lemmaFile.source, /Речник српскога језика, 2011/u);
   assert.ok(lemmaFile.entries.length > 3400);
   const seen = new Set();
-  const blockedKeys = new Set(blocked.pairs.map((entry) => `${entry.ekavian}/${entry.ijekavian}`));
+  // A `scope: "surface"` entry blocks one inflected row, not the lemma pair of the same spelling;
+  // `withholdsRsjLemma` marks an RSJ-confirmed lemma pair that the build deliberately drops.
+  const blockedKeys = new Set(blocked.pairs
+    .filter((entry) => entry.scope !== "surface" && !entry.withholdsRsjLemma)
+    .map((entry) => `${entry.ekavian}/${entry.ijekavian}`));
   const reviewedByEk = new Map(reviewed.pairs.map(([ek, ij]) => [ek, ij]));
   const reviewedByIj = new Map(reviewed.pairs.map(([ek, ij]) => [ij, ek]));
   const aliases = new Set([...reviewed.inputAliases.map(([alias]) => alias), ...reviewed.inputAliasLemmas.map((entry) => entry.alias)]);

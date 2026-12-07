@@ -7,17 +7,36 @@ and review state are tracked in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.m
 
 ## [Unreleased]
 
-Work on `main` after the `v1.0.0` tag (commit `e7559c2`).
+## [1.1.0] - unreleased
+
+Source version 1.1.0 (`manifest.json`, `package.json`), prepared but **not
+submitted** to any store; `v1.0.0` remains the live version. Changes since the
+`v1.0.0` tag, including uncommitted work on `main`. No permission changes
+compared with 1.0.0: the generated Chromium, Edge, Firefox and Safari manifests
+differ only by `version` (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).
 
 ### Added
 
 - Dialect data from owner-reviewed corrections against Matica srpska, *Rečnik
   srpskoga jezika* (2011): 341 jat candidates approved and 26 rejected, each
-  with a page citation. The RSJ reference lemmas are expanded through srLex/hrLex
-  morphology (Tier A) and a grammar generator (Tier B, attested forms only),
-  bringing the lexicon-expanded set to 29,755 distinct surface pairs.
+  with a page citation. The RSJ reference lemmas (3,469 pairs) are expanded
+  through srLex/hrLex morphology (Tier A) and a grammar generator (Tier B,
+  attested forms only). The generated lexicon grows from 3,845 rows (152 KB) to
+  29,508 distinct surface pairs (1.22 MB, about 183 KiB gzipped), merged into
+  29,623 exact dialect groups.
 - Input-only Ijekavian aliases (for example `sjedjeti`, `vrijedjeti`,
   `naslijeđe`, `bljesak`, `usljed`) that are recognised on input but never emitted.
+- A lexical frequency guard in the lexicon build (`createLexicalGuard`): every
+  pair that srLex/hrLex morphology produces is checked against wordform
+  statistics of both lexicons and dropped when its Ekavian form is also a normal
+  Croatian word, its Ijekavian form is also a normal Serbian word, or either form
+  is only a proper noun. It rejects 231 distinct pairs and is reported in
+  `research/generated/rsj-tiers.json`.
+- Context rules for homographs that the data cannot separate: `leti`, `leta`,
+  `letu`, `letom` (summer or flight/flying), `sveta`, `svetu`, `svetom` (world or
+  holy), `veće`, `veća`, `veću`, `većem` (council or comparative) and `video`
+  (participle or noun). Each form converts only in its marked reading and is
+  otherwise left unchanged; the reverse direction is unaffected.
 - Cross-platform browser tests for Chrome and Firefox: `npm run test:browser-dom`
   (fixture checks) and `npm run test:extension-smoke` (installs the built
   extension and drives the options page and popup). Written for Linux, macOS and
@@ -27,9 +46,30 @@ Work on `main` after the `v1.0.0` tag (commit `e7559c2`).
 ### Changed
 
 - Variant-slot and `-eo/-io` participle recovery with homograph guards; the
-  dialect index is built lazily.
-- A context rule distinguishes the noun `video` from the participle `video`
-  (`vidio`, `vidija`).
+  dialect index is built lazily on the first dialect conversion.
+- `data/jat-discovery/blocked.json` grows from 1 to 180 reviewed rejections and
+  now applies to every generated source, with an optional `scope: "surface"`
+  that rejects one inflected row but keeps its lemma relation.
+- Per-tab memory of a converted page is higher than in 1.0.0 because of the
+  larger lexicon (about 4 MB more with a dialect target, about 1.3 MB more for
+  script-only conversion, measured on a 205 KB test page). Reduction options are
+  ranked in [`research/MEMORY_FOOTPRINT.md`](research/MEMORY_FOOTPRINT.md).
+
+### Fixed
+
+- Homograph rewrites in 1.0.0: with an Ijekavian target `Bolje nego juče, u podne`
+  became `Bolje njego juče, u podnije`, `Imamo veće iskustvo` became `Imamo
+  vijeće iskustvo` and `Pogledajte video` became `Pogledajte vidio`. `nego`,
+  `podne` and the comparative `veće` now stay, the council `veće` and `video`
+  convert only in their marked reading (context rules above).
+- Reviewed blocks keep the larger 1.1.0 lexicon from rewriting other words: the
+  numeral `sedam`, `veče`, `test` (`testa`, `testu`, `testom`, `testima`), `uvreda`
+  (`uvrede`, `uvredi`), `plesni`, `svete` and the pronoun `njega` (`nega`); the
+  Ekavian 3rd-person-plural present forms that are spelled the same in Ijekavian
+  (`dožive`, `izvole`, `izgore`, ...); `razvijati` and `zavijati` (RSJ's different
+  verbs `razvejati` and `zavejati` are withheld); and proper names such as
+  `Zenica`, `Sutjeska`, `Brest`, `Sena`, `Celje`, `Bled` and the surnames `Delić`
+  and `Cvetić`.
 
 ## [1.0.0] - 2026-12-04
 
@@ -127,7 +167,8 @@ releases build on:
 - Offline-only design: no server, telemetry, analytics, account or browsing-time
   network request.
 
-[Unreleased]: https://github.com/vokativ/prepisi/compare/v1.0.0...main
+[Unreleased]: https://github.com/vokativ/prepisi/compare/v1.1.0...main
+[1.1.0]: https://github.com/vokativ/prepisi/compare/v1.0.0...main
 [1.0.0]: https://github.com/vokativ/prepisi/compare/v0.9.2...v1.0.0
 [0.9.2]: https://github.com/vokativ/prepisi/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/vokativ/prepisi/releases/tag/v0.9.1

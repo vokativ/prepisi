@@ -17,7 +17,7 @@ import {
   parseLexiconLine,
   withLexiconArchives
 } from "./lib/lexicon-utils.mjs";
-import { loadBlockedPairs, pairKey } from "./lib/blocked-pairs.mjs";
+import { loadBlockedLemmaPairs, loadBlockedPairs, pairKey } from "./lib/blocked-pairs.mjs";
 import {
   RSJ_GENERATED_SOURCE,
   RSJ_SOURCE,
@@ -31,8 +31,10 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const comtextData = require(path.join(projectRoot, "src", "generated", "comtext-pairs.js"));
 
 // `rsj` (loadRsjReference) adds data/rsj-2011/lemmas.json as the lemma relation
-// source `rsj-2011` (Tier A).
-export async function loadLemmaRelations(blocked, rsj = null) {
+// source `rsj-2011` (Tier A). `blocked` rejects lemma pairs, `blockedSurface`
+// (all blocked entries, including the `scope: "surface"` ones) reviewed
+// `surfacePairs`.
+export async function loadLemmaRelations(blocked, rsj = null, blockedSurface = blocked) {
   // Relation sources are additive inputs, never a closed vocabulary. COMtext
   // contributes only relationships observed in one legal corpus; its count is
   // descriptive evidence, not a language-wide rule or a build limit.
@@ -143,7 +145,7 @@ export async function loadLemmaRelations(blocked, rsj = null) {
       if (!/^\p{L}+$/u.test(ekavian) || !/^\p{L}+$/u.test(ijekavian) || ekavian === ijekavian) {
         throw new Error(`Invalid surface pair in ${source.name}: ${rawEkavian} / ${rawIjekavian}`);
       }
-      if (!blocked.has(pairKey(ekavian, ijekavian))) surfacePairs.set(`${ekavian}\u0000${ijekavian}`, [ekavian, ijekavian]);
+      if (!blockedSurface.has(pairKey(ekavian, ijekavian))) surfacePairs.set(`${ekavian}\u0000${ijekavian}`, [ekavian, ijekavian]);
     }
     for (const [rawAlias, rawCanonical] of source.inputAliases) {
       aliasSpecs.explicit.push(Object.freeze({ source: source.name, alias: normalise(rawAlias), canonical: normalise(rawCanonical) }));
@@ -234,17 +236,34 @@ export async function collectForms(source, relevantLemmas, archivePath, attest =
   return Object.freeze({ forms, attested, readings, rows, selectedRows, compressedBytes: source.compressedBytes, origin: archivePath });
 }
 
-// Summed wordform frequency (proper nouns excluded) for the given forms, for
-// the homograph guard.
-export async function collectFrequencies(archivePath, words) {
-  const frequencies = new Map();
+// Wordform statistics for the homograph and lexical guards: summed frequency
+// of the common-word readings (`common`) and of the proper-noun readings
+// (`proper`), how many rows of each kind the form has, whatever their
+// frequency (the lexicons attribute a form's frequency to one reading only),
+// and the common-word frequency per lemma (`lemmas`).
+export async function collectFormStatistics(archivePath, words) {
+  const statistics = new Map();
   for await (const line of iterateGzipLines(archivePath)) {
     if (!line) continue;
     const entry = parseLexiconLine(line);
-    if (!entry || entry.upos === "PROPN" || !words.has(entry.wordform)) continue;
-    frequencies.set(entry.wordform, (frequencies.get(entry.wordform) || 0) + entry.frequency);
+    if (!entry || !words.has(entry.wordform)) continue;
+    let record = statistics.get(entry.wordform);
+    if (!record) statistics.set(entry.wordform, record = { common: 0, proper: 0, commonRows: 0, properRows: 0, lemmas: new Map() });
+    if (entry.upos === "PROPN") {
+      record.proper += entry.frequency;
+      record.properRows += 1;
+    } else {
+      record.common += entry.frequency;
+      record.commonRows += 1;
+      record.lemmas.set(entry.lemma, (record.lemmas.get(entry.lemma) || 0) + entry.frequency);
+    }
   }
-  return frequencies;
+  return statistics;
+}
+
+// The common-word frequency map that `createHomographGuard` reads.
+export function commonFrequencies(statistics) {
+  return new Map(Array.from(statistics, ([form, record]) => [form, record.common]));
 }
 
 const PLAIN_FORM = /^[a-zčćđšž]+$/u;
@@ -285,7 +304,10 @@ function addTo(map, key, value) {
 // `options.withheld`: they stay in the collision maps, so a competing spelling
 // of the same form (zastarjeo against the withheld zastario) is not let in.
 function resolveRecoveredPairs(candidates, compiled, baseGroups, reservedForms, blocked, options = {}) {
-  const { reviewedSurface = null, shadowIkavian = false, homograph = null, tier = false, readings = null, withheld = [] } = options;
+  const {
+    reviewedSurface = null, shadowIkavian = false, homograph = null, tier = false, readings = null, withheld = [],
+    lexicalGuard = null, generatedGuard = null, origin = "recovered", guardDrops = []
+  } = options;
   const dropped = { marked: 0, blocked: 0, reserved: 0, ekavianCollision: 0, ijekavianCollision: 0, crossDialect: 0, ikavianForm: 0 };
   if (reviewedSurface) dropped.reviewedSurface = 0;
   if (shadowIkavian) dropped.ikavianShadow = 0;
@@ -295,6 +317,18 @@ function resolveRecoveredPairs(candidates, compiled, baseGroups, reservedForms, 
     dropped.ambiguousParticiple = 0;
   }
   if (readings) dropped.ambiguousReading = 0;
+  if (lexicalGuard) dropped.lexicalGuard = 0;
+  if (generatedGuard) dropped.generatedGuard = 0;
+  const guarded = (ekavian, ijekavian) => {
+    const reason = lexicalGuard(ekavian, ijekavian);
+    if (reason) guardDrops.push(Object.freeze({ ekavian, ijekavian, reason, origin }));
+    return Boolean(reason);
+  };
+  const generatedGuarded = (candidate) => {
+    const reason = generatedGuard(candidate);
+    if (reason) guardDrops.push(Object.freeze({ ekavian: candidate.ekavian, ijekavian: candidate.ijekavian, reason, origin }));
+    return Boolean(reason);
+  };
   const droppedPairs = [];
   const ekavianTargets = new Map();
   const ijekavianSources = new Map();
@@ -330,6 +364,8 @@ function resolveRecoveredPairs(candidates, compiled, baseGroups, reservedForms, 
       continue;
     }
     if (!PLAIN_FORM.test(ekavian) || !PLAIN_FORM.test(ijekavian)) dropped.marked += 1;
+    else if (lexicalGuard && guarded(ekavian, ijekavian)) dropped.lexicalGuard += 1;
+    else if (generatedGuard && generatedGuarded(candidate)) dropped.generatedGuard += 1;
     else if (blocked.has(pairKey(ekavian, ijekavian))) dropped.blocked += 1;
     else if (reservedForms.has(ekavian) || reservedForms.has(ijekavian)) dropped.reserved += 1;
     else if (contradictsReviewed(ekavian, ijekavian)) dropped.reviewedSurface += 1;
@@ -379,7 +415,7 @@ function resolveRecoveredPairs(candidates, compiled, baseGroups, reservedForms, 
 }
 
 function newCandidate(ekavian, ijekavian) {
-  return { ekavian, ijekavian, ikavian: new Set(), slots: 0, existing: false, accepted: false, readings: new Set() };
+  return { ekavian, ijekavian, ikavian: new Set(), slots: 0, existing: false, accepted: false, readings: new Set(), ownLemmas: new Set() };
 }
 
 // The `lemma\tmsd` readings of an -eo/-io pair's two forms that the pair does
@@ -433,6 +469,122 @@ export function createHomographGuard(frequencies) {
   };
 }
 
+// Lexical guard for every pair a lexicon produces (strict slot rows, recovered
+// pairs, Tier A and Tier B), whichever relation source supplied the lemma pair.
+// A lemma pair can be right while one of its inflected rows rewrites another
+// word: sedam (the numeral) from sedati/sjedati, veče from vek/vijek, testa
+// from testo/tijesto, nego from nega/njega. Three tests, all on wordform
+// statistics from the two lexicons (see collectFormStatistics):
+//
+//   Ekavian side. The Ekavian spelling is frequent in srLex under any reading
+//   (`frequent`) and is itself a normal Croatian word: at least `normal`
+//   common-word occurrences in hrLex and at least `ekavianRatio` times as many
+//   as its Ijekavian partner has there. hrLex holds almost no Ekavian text, so a
+//   form with that profile (sedam, veče, testa, uvrede, svete, plesni, nego) is
+//   a word of both dialects. pobeda/pobjeda, lekari/ljekari, svet/svijet,
+//   stoleće/stoljeće, ozleđen/ozlijeđen, sudeonik/sudionik and hleb/hljeb stay.
+//   Ijekavian side, symmetric. The Ijekavian spelling is frequent in hrLex and
+//   is itself a normal Serbian word: at least `normal` common-word occurrences
+//   in srLex, `ijekavianRatio` times as many as its Ekavian partner has there,
+//   and at least `serbianShare` of its hrLex count. srLex also holds Ijekavian
+//   text (sudionik, obljetnica), which the share test keeps apart from forms
+//   that are plain Serbian words (njega 'him', razvija).
+//   Proper nouns. A form that srLex (Ekavian side) or hrLex (Ijekavian side)
+//   lists only as a proper noun, with at least `properNoun` occurrences (the
+//   lexicons keep rare surnames and place names next to common words), is a
+//   name (Zenica, Sutjeska), not the common word the pair was meant for.
+//
+// `CONTEXT_GATED_PAIRS` are homographs that stay in the data on purpose
+// because the converter decides them from the surrounding words.
+export const LEXICAL_GUARD = Object.freeze({
+  frequent: 20,
+  normal: 100,
+  ekavianRatio: 1.6,
+  ijekavianRatio: 10,
+  serbianShare: 0.1,
+  properNoun: 20
+});
+
+export const CONTEXT_GATED_PAIRS = new Set([
+  ["leti", "ljeti"], ["leta", "ljeta"], ["letu", "ljetu"], ["letom", "ljetom"],
+  ["sveta", "svijeta"], ["svetu", "svijetu"], ["svetom", "svijetom"],
+  ["veće", "vijeće"], ["veća", "vijeća"], ["veću", "vijeću"], ["većem", "vijećem"]
+].map(([ekavian, ijekavian]) => `${ekavian}\u0000${ijekavian}`));
+
+const NO_STATISTICS = Object.freeze({ common: 0, proper: 0, commonRows: 0, properRows: 0, lemmas: new Map() });
+
+// Returns the reason a pair is rejected, or null.
+export function createLexicalGuard(statistics) {
+  const stat = (lexicon, form) => statistics[lexicon].get(form) || NO_STATISTICS;
+  return (ekavian, ijekavian) => {
+    if (CONTEXT_GATED_PAIRS.has(`${ekavian}\u0000${ijekavian}`)) return null;
+    const srEkavian = stat("srLex", ekavian);
+    const srIjekavian = stat("srLex", ijekavian);
+    const hrEkavian = stat("hrLex", ekavian);
+    const hrIjekavian = stat("hrLex", ijekavian);
+    if (srEkavian.proper >= LEXICAL_GUARD.properNoun && srEkavian.commonRows === 0) return "properNounEkavian";
+    if (hrIjekavian.proper >= LEXICAL_GUARD.properNoun && hrIjekavian.commonRows === 0) return "properNounIjekavian";
+    if (srEkavian.common + srEkavian.proper >= LEXICAL_GUARD.frequent &&
+      hrEkavian.common >= LEXICAL_GUARD.normal &&
+      hrEkavian.common >= LEXICAL_GUARD.ekavianRatio * (hrIjekavian.common + hrIjekavian.proper + 1)) return "ekavianIsIjekavianWord";
+    if (hrIjekavian.common + hrIjekavian.proper >= LEXICAL_GUARD.frequent &&
+      srIjekavian.common >= LEXICAL_GUARD.normal &&
+      srIjekavian.common >= LEXICAL_GUARD.ijekavianRatio * (srEkavian.common + srEkavian.proper + 1) &&
+      srIjekavian.common >= LEXICAL_GUARD.serbianShare * (hrIjekavian.common + hrIjekavian.proper)) return "ijekavianIsEkavianWord";
+    return null;
+  };
+}
+
+// Guard for the RSJ tiers' surface candidates (A, B and C). They come from an
+// RSJ lemma and a paradigm rule or a slot match, never from a reviewed
+// relation, so the Ekavian spelling must not already be a name or another
+// word. Both tests read hrLex only: it is Croatian text, in which an
+// Ekavian-looking form is a name or a word that is the same in both dialects,
+// whereas srLex mixes Ekavian and Ijekavian text and files forms under variant
+// lemmas (cel for ceo, bezbednosan for bezbednostan).
+//
+//   properNounEkavianInHrLex. hrLex lists the Ekavian form only as a proper
+//   noun, with at least `properNoun` occurrences, and those occurrences are at
+//   least `nameShare` of that count plus the form's common frequency in srLex,
+//   and also at least `nameShare` of that count plus the common frequency of
+//   the Ijekavian partner in hrLex. A form like that is a surname, place or
+//   first name that neither dialect's common word outweighs (Delaš, Lesić,
+//   Zane, Vesnica, Senka, Bled). beli (3,947 names against 1,338 common in
+//   srLex and 33,587 for bijeli in hrLex), cela and bleda stay.
+//   ekavianIsOtherLemma. hrLex lists the Ekavian form as a common word of a
+//   lemma the pair's lemmas do not own, with at least `foreignMin` occurrences
+//   (tremom is the instrumental of trema 'stage fright', izrekom of izreka,
+//   prekrste a form of prekrstiti, umeću of umetati). Such a form is read the
+//   same in both dialects. A lemma that only adds a noun ending to an owned
+//   lemma (RSJ ded, lexicons deda) is the same word.
+export const GENERATED_GUARD = Object.freeze({
+  properNoun: 20, nameShare: 0.3, foreignMin: 20, lemmaEndings: Object.freeze(["a", "e", "o"])
+});
+
+export function createGeneratedPairGuard(statistics) {
+  const stat = (lexicon, form) => statistics[lexicon].get(form) || NO_STATISTICS;
+  const isOwnLemma = (candidate, lemma) => {
+    for (const own of candidate.ownLemmas) {
+      if (lemma === own) return true;
+      if (lemma.startsWith(own) && GENERATED_GUARD.lemmaEndings.includes(lemma.slice(own.length))) return true;
+    }
+    return false;
+  };
+  return (candidate) => {
+    if (CONTEXT_GATED_PAIRS.has(`${candidate.ekavian}\u0000${candidate.ijekavian}`)) return null;
+    const sr = stat("srLex", candidate.ekavian);
+    const hr = stat("hrLex", candidate.ekavian);
+    if (hr.commonRows === 0 && hr.proper >= GENERATED_GUARD.properNoun &&
+      hr.proper >= GENERATED_GUARD.nameShare * (sr.common + hr.proper) &&
+      hr.proper >= GENERATED_GUARD.nameShare * (stat("hrLex", candidate.ijekavian).common + hr.proper)) return "properNounEkavianInHrLex";
+    let foreign = 0;
+    for (const [lemma, frequency] of hr.lemmas) {
+      if (!isOwnLemma(candidate, lemma)) foreign += frequency;
+    }
+    return foreign >= GENERATED_GUARD.foreignMin ? "ekavianIsOtherLemma" : null;
+  };
+}
+
 const isRsjOnly = (pair) => Array.isArray(pair[3]) && pair[3].length === 1 && pair[3][0] === RSJ_SOURCE;
 
 function reviewedSurfaceIndex(surfacePairs) {
@@ -461,6 +613,11 @@ function reviewedSurfaceIndex(surfacePairs) {
 export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}) {
   const { baseGroups = [], reservedForms = new Set(), recoverVariants = true, generated = null, frequencies = null } = context;
   const homograph = frequencies ? createHomographGuard(frequencies) : null;
+  const lexicalGuard = context.statistics ? createLexicalGuard(context.statistics) : null;
+  const generatedGuard = context.statistics ? createGeneratedPairGuard(context.statistics) : null;
+  const guardDrops = [];
+  const tierCGuardDrops = [];
+  const tierOptions = { shadowIkavian: true, homograph, tier: true, lexicalGuard, generatedGuard };
   const compiled = new Map();
   // Readings the strict base rows come from, for the -eo/-io audit.
   const strictReadings = new Map();
@@ -485,11 +642,12 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
     matchedMsdSlots: 0,
     rejectedVariantSlots: 0
   });
-  const addCandidate = (phase, ekavian, ijekavian, ikavian, readings = []) => {
+  const addCandidate = (phase, ekavian, ijekavian, ikavian, readings = [], lemmas = []) => {
     const key = `${ekavian}\u0000${ijekavian}`;
     if (!phase.candidates.has(key)) phase.candidates.set(key, newCandidate(ekavian, ijekavian));
     const candidate = phase.candidates.get(key);
     candidate.slots += 1;
+    for (const lemma of lemmas) candidate.ownLemmas.add(lemma);
     for (const reading of readings) candidate.readings.add(reading);
     if (ikavian) candidate.ikavian.add(ikavian);
     return key;
@@ -545,11 +703,20 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
         phase.matchedMsdSlots += 1;
         for (const [ekavian, ijekavian] of surfacePairs) {
           const ikavian = ikavianFor(ekavian, ijekavian, ikavianLemma, false);
-          if ((ekavian === ijekavian && !ikavian) || blocked.has(pairKey(ekavian, ijekavian))) continue;
+          if (ekavian === ijekavian && !ikavian) continue;
           if (phase.strictToCandidates) {
-            if (ekavian !== ijekavian) addCandidate(phase, ekavian, ijekavian, ikavian);
+            // Tier A candidates meet the guard and the blocklist in resolveRecoveredPairs.
+            if (ekavian !== ijekavian) addCandidate(phase, ekavian, ijekavian, ikavian, [], [ekavianLemma, ijekavianLemma]);
             continue;
           }
+          if (lexicalGuard && ekavian !== ijekavian) {
+            const reason = lexicalGuard(ekavian, ijekavian);
+            if (reason) {
+              guardDrops.push(Object.freeze({ ekavian, ijekavian, reason, origin: "strict" }));
+              continue;
+            }
+          }
+          if (blocked.has(pairKey(ekavian, ijekavian))) continue;
           const key = `${ekavian}\u0000${ijekavian}`;
           if (!compiled.has(key)) compiled.set(key, { evidence: 0, ikavian: new Set() });
           const record = compiled.get(key);
@@ -569,7 +736,7 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
           if (ekavian === ijekavian) continue;
           slot.keys.push(addCandidate(
             phase, ekavian, ijekavian, ikavianFor(ekavian, ijekavian, ikavianLemma, true),
-            [`${ekavianLemma}\t${msd}`, `${ijekavianLemma}\t${msd}`]
+            [`${ekavianLemma}\t${msd}`, `${ijekavianLemma}\t${msd}`], [ekavianLemma, ijekavianLemma]
           ));
         }
       } else if (!accepted) {
@@ -631,7 +798,7 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
   }
   const baseResolution = resolveRecoveredPairs(
     base.candidates, compiled, baseGroups, reservedForms, blocked,
-    { readings: participleReadings }
+    { readings: participleReadings, lexicalGuard, origin: "recovered", guardDrops }
   );
   emit(baseResolution.accepted);
   const recoveredVariantSlots = finishRecovery(base);
@@ -641,7 +808,7 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
   for (const pair of rsjOnly) expandLemmaPair(pair[0], pair[1], pair[2], tierA);
   const reviewed = reviewedSurfaceIndex(lemmaRelations.surfacePairs);
   const tierAResolution = resolveRecoveredPairs(
-    tierA.candidates, compiled, baseGroups, reservedForms, blocked, { reviewedSurface: reviewed, shadowIkavian: true, homograph, tier: true, readings: participleReadings, withheld: baseResolution.droppedPairs }
+    tierA.candidates, compiled, baseGroups, reservedForms, blocked, { ...tierOptions, reviewedSurface: reviewed, origin: "tierA", guardDrops, readings: participleReadings, withheld: baseResolution.droppedPairs }
   );
   const tierAKeys = new Set(tierAResolution.accepted.map((candidate) => `${candidate.ekavian}\u0000${candidate.ijekavian}`));
   emit(tierAResolution.accepted);
@@ -659,6 +826,13 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
   let tierCResult = null;
   let generatedRows = [];
   const considered = new Set();
+  for (const key of compiled.keys()) {
+    for (const form of key.split("\u0000")) considered.add(form);
+  }
+  for (const candidate of base.candidates.values()) {
+    considered.add(candidate.ekavian);
+    considered.add(candidate.ijekavian);
+  }
   for (const candidate of tierA.candidates.values()) {
     considered.add(candidate.ekavian);
     considered.add(candidate.ijekavian);
@@ -680,6 +854,7 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
         const phase = srForms.has(ek) || hrForms.has(ij) ? attestedCandidates : unattestedCandidates;
         const key = addCandidate(phase, ek, ij, null);
         const candidate = phase.candidates.get(key);
+        candidate.ownLemmas.add(entry.ek).add(entry.ij);
         if (!candidate.lemma) {
           candidate.lemma = `${entry.ek} / ${entry.ij}`;
           candidate.page = entry.page;
@@ -692,9 +867,11 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
         considered.add(candidate.ijekavian);
       }
     }
-    const options = { reviewedSurface: reviewed, shadowIkavian: true, homograph, tier: true, readings: participleReadings, withheld: baseResolution.droppedPairs };
+    const options = {
+      ...tierOptions, reviewedSurface: reviewed, readings: participleReadings, withheld: baseResolution.droppedPairs
+    };
     const tierBResolution = resolveRecoveredPairs(
-      attestedCandidates.candidates, compiled, baseGroups, reservedForms, blocked, options
+      attestedCandidates.candidates, compiled, baseGroups, reservedForms, blocked, { ...options, origin: "tierB", guardDrops }
     );
     generatedRows = sortRows(tierBResolution.accepted.map((candidate) =>
       Object.freeze([candidate.ekavian, candidate.ijekavian, null, 0])));
@@ -712,7 +889,7 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
       withB.set(`${candidate.ekavian}\u0000${candidate.ijekavian}`, { evidence: 0, ikavian: new Set() });
     }
     const tierCResolution = resolveRecoveredPairs(
-      unattestedCandidates.candidates, withB, baseGroups, reservedForms, blocked, options
+      unattestedCandidates.candidates, withB, baseGroups, reservedForms, blocked, { ...options, origin: "tierC", guardDrops: tierCGuardDrops }
     );
     tierCResult = {
       distinctCandidates: unattestedCandidates.candidates.size,
@@ -730,6 +907,7 @@ export function compilePairs(lemmaRelations, srLex, hrLex, blocked, context = {}
     mainPairCount: mainRows.length,
     tierAPairKeys: tierAKeys,
     candidateForms: considered,
+    lexicalGuardDrops: Object.freeze(guardDrops),
     matchedLemmaPairs: base.matchedLemmaPairs + tierA.matchedLemmaPairs,
     matchedMsdSlots: base.matchedMsdSlots + tierA.matchedMsdSlots,
     rejectedVariantSlots: base.rejectedVariantSlots + tierA.rejectedVariantSlots,
@@ -949,10 +1127,60 @@ function evenSample(rows, count) {
   return Array.from({ length: count }, (_, index) => rows[Math.floor((index * rows.length) / count)]);
 }
 
+// Counts and the highest-frequency rows the lexical guard dropped, for review.
+export const GENERATED_GUARD_REASONS = Object.freeze(["ekavianIsOtherLemma", "properNounEkavianInHrLex"]);
+
+export function reportLexicalGuard(drops, statistics, top = 50) {
+  const total = (lexicon, form) => {
+    const record = statistics[lexicon].get(form);
+    return record ? record.common + record.proper : 0;
+  };
+  // A pair meets the guard once per slot and per phase; report it once.
+  const ORIGINS = ["strict", "recovered", "tierA", "tierB"];
+  const distinct = new Map();
+  for (const drop of drops) {
+    const key = `${drop.ekavian}\u0000${drop.ijekavian}`;
+    if (!distinct.has(key)) distinct.set(key, { ekavian: drop.ekavian, ijekavian: drop.ijekavian, reason: drop.reason, origins: new Set() });
+    distinct.get(key).origins.add(drop.origin);
+  }
+  const rows = Array.from(distinct.values(), (drop) => {
+    const frequencies = {
+      srEkavian: total("srLex", drop.ekavian), hrEkavian: total("hrLex", drop.ekavian),
+      srIjekavian: total("srLex", drop.ijekavian), hrIjekavian: total("hrLex", drop.ijekavian)
+    };
+    const origins = ORIGINS.filter((origin) => drop.origins.has(origin));
+    return {
+      ekavian: drop.ekavian, ijekavian: drop.ijekavian, reason: drop.reason, origins, frequencies,
+      weight: Object.values(frequencies).reduce((sum, value) => sum + value, 0)
+    };
+  }).sort((left, right) => right.weight - left.weight || left.ekavian.localeCompare(right.ekavian, "sr") ||
+    left.ijekavian.localeCompare(right.ijekavian, "sr"));
+  const count = (select) => Object.fromEntries(Object.entries(rows.reduce((counts, row) => {
+    const key = select(row);
+    counts[key] = (counts[key] || 0) + 1;
+    return counts;
+  }, {})).sort(([left], [right]) => left.localeCompare(right)));
+  return {
+    description: "distinct pairs the lexical guard rejected (wordform statistics from srLex/hrLex); top rows ranked by the summed frequency of the four forms; origin is the first stage that produced the pair",
+    thresholds: LEXICAL_GUARD,
+    generatedGuardThresholds: GENERATED_GUARD,
+    contextGatedPairs: Array.from(CONTEXT_GATED_PAIRS, (key) => key.split("\u0000").join(" > ")),
+    dropped: rows.length,
+    byReason: count((row) => row.reason),
+    byOrigin: count((row) => row.origins[0]),
+    top: rows.slice(0, top).map(({ weight, ...row }) => row),
+    generatedGuardPairs: rows
+      .filter((row) => GENERATED_GUARD_REASONS.includes(row.reason))
+      .map((row) => `${row.ekavian} > ${row.ijekavian} (${row.reason}; ${row.origins.join(", ")})`)
+      .sort((left, right) => left.localeCompare(right, "sr"))
+  };
+}
+
 export async function buildLexiconData(archives) {
   const blocked = await loadBlockedPairs(projectRoot);
-  const rsj = await loadRsjReference(projectRoot, blocked);
-  const lemmaRelations = await loadLemmaRelations(blocked, rsj);
+  const blockedLemmas = await loadBlockedLemmaPairs(projectRoot);
+  const rsj = await loadRsjReference(projectRoot, blockedLemmas);
+  const lemmaRelations = await loadLemmaRelations(blockedLemmas, rsj, blocked);
   const generatedEntries = generateRsjCandidates(rsj.entries);
   const candidateTargets = candidateForms(generatedEntries);
   const ekavianLemmas = new Set(lemmaRelations.pairs.map(([lemma]) => lemma));
@@ -977,20 +1205,22 @@ export async function buildLexiconData(archives) {
     reservedForms: new Set(aliasResult.rows.map(([alias]) => alias)),
     generated: { entries: generatedEntries, attested: { srLex: srLex.attested, hrLex: hrLex.attested } }
   };
-  // The homograph guard needs the frequency of every form a Tier A or B/C
-  // candidate names in both lexicons: a probe compile lists those forms, one
-  // more pass over the archives counts them, the real compile applies the guard.
+  // The guards need the wordform statistics of every form a pair or candidate
+  // names in both lexicons: a probe compile lists those forms, one more pass
+  // over the archives counts them, the real compile applies the guards.
   const probe = compilePairs(lemmaRelations, srLex, hrLex, blocked, rsjContext);
-  const [srFrequencies, hrFrequencies] = await Promise.all([
-    collectFrequencies(archives.srLex, probe.candidateForms),
-    collectFrequencies(archives.hrLex, probe.candidateForms)
+  const [srStatistics, hrStatistics] = await Promise.all([
+    collectFormStatistics(archives.srLex, probe.candidateForms),
+    collectFormStatistics(archives.hrLex, probe.candidateForms)
   ]);
   const compiled = {
     ...compilePairs(lemmaRelations, srLex, hrLex, blocked, {
       ...rsjContext,
-      frequencies: { srLex: srFrequencies, hrLex: hrFrequencies }
+      frequencies: { srLex: commonFrequencies(srStatistics), hrLex: commonFrequencies(hrStatistics) },
+      statistics: { srLex: srStatistics, hrLex: hrStatistics }
     })
   };
+  const lexicalGuardReport = reportLexicalGuard(compiled.lexicalGuardDrops, { srLex: srStatistics, hrLex: hrStatistics });
   assertAliasesDisjoint(aliasResult.rows, compiled);
   const mergedDialectData = await loadMergedDialectData(compiled.pairs);
   assertNoNewAmbiguity(legacyDialectData, mergedDialectData);
@@ -1069,6 +1299,7 @@ export async function buildLexiconData(archives) {
       sample30: evenSample(compiled.tierC.pairs, 30).map(([ekavian, ijekavian, , , lemma, page]) =>
         ({ ekavian, ijekavian, rsjLemma: lemma, rsjPage: page }))
     },
+    lexicalGuard: lexicalGuardReport,
     sizes,
     outputChangesVersusPreRsj: rsjChanges.changed,
     newlyConvertingForms: rsjChanges.gained
