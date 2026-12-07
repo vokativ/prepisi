@@ -36,9 +36,11 @@ or telemetry, and no network request is made while you browse.
 | Firefox (desktop and Android) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/prepisi-converter/) | 1.0.0 |
 | Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) | 1.0.0 |
 
-The source on `main` carries unreleased work after 1.0.0; see the
-[changelog](CHANGELOG.md). Store versions were last checked on
-2026-12-07 (see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)). Safari
+Version 1.1.0 was submitted to all three stores on 2026-12-08 and is in review;
+until it is approved the listings serve 1.0.0. 1.1.0 converts pages faster, uses
+less memory per tab and covers about 29,500 Ekavian/Ijekavian form pairs; see
+the [changelog](CHANGELOG.md). Store versions were last checked on
+2026-12-08 (see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)). Safari
 builds can be generated from the same source, but Prepiši is not on the App
 Store.
 
@@ -74,7 +76,11 @@ To run the current source instead, see [Quickstart for developers](#quickstart-f
   highlight marks only dialect changes using browser-native text ranges without
   rewriting page HTML.
 - **Remember on this site:** optionally reapply your choices after navigation,
-  for the exact host or a finite reviewed list of news-portal aliases.
+  for the exact host or a finite reviewed list of news-portal aliases. The popup
+  lists the exact hostnames before asking for access.
+- **Fast and light:** converts a long article in a fraction of a second, loads
+  the dialect vocabulary only when a pronunciation is chosen, and keeps no copy
+  of the converted text in memory.
 - **Privacy:** offline, no telemetry, no browsing-data storage, minimal
   permissions. See [`PRIVACY.md`](PRIVACY.md) and [`SECURITY.md`](SECURITY.md).
 
@@ -144,6 +150,7 @@ navigation has not yet passed in an unsigned temporary installation. See the
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): local setup, pull requests, and the safe review workflow for `jat-candidates.csv`.
 - [`docs/DIALECT_DATA.md`](docs/DIALECT_DATA.md): what each pronunciation choice means, evidence levels, source files, and how to add or reject a relation.
 - [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md): verified baseline, store status and next release work.
+- [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md): 1.1.0 release notes, memory and speed measurements, permission diff and store checklists.
 - [`docs/RELEASE_1.0.0.md`](docs/RELEASE_1.0.0.md): 1.0.0 release notes, permission diff and store checklists.
 - [`docs/RELEASE_COVERAGE.md`](docs/RELEASE_COVERAGE.md): release coverage notes.
 - [`docs/LOCAL_INSTALL.md`](docs/LOCAL_INSTALL.md): per-browser development installs.

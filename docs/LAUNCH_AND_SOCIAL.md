@@ -51,6 +51,13 @@ What each panel must show:
 - **Serbian portal:** two conversions of the same N1 headline — dialect
   (Ekavian → Ijekavian) and script (Latin → Cyrillic).
 
+The four store slides are framed from the `docs/images/live/` captures by
+`node scripts/render-store-screenshots.mjs` (headless Chrome, temporary
+profile). They were re-rendered for 1.1.0 on 2026-12-08: the vocabulary figure
+is now about 29,500 form pairs, the missing-glyph boxes are gone, and the N1
+slides show the article text large enough to read in store previews. 1.1.0
+produces the same output as the captures for their visible text.
+
 | File | Size | Use |
 | --- | --- | --- |
 | `docs/images/badges/badge-chrome.svg` | Vector SVG | README & web store badge (Chrome) |
