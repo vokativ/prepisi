@@ -14,7 +14,7 @@ test("manifest is a minimal-permission Chromium MV3 extension", () => {
   assert.equal(manifest.host_permissions, undefined);
   assert.deepEqual(manifest.optional_host_permissions, ["http://*/*", "https://*/*"]);
   assert.equal(manifest.content_scripts, undefined);
-  assert.equal(manifest.background, undefined);
+  assert.deepEqual(manifest.background, { service_worker: "src/chromium-background.js" });
 });
 
 test("manifest uses tokenized name and description with a complete default locale", () => {
@@ -65,7 +65,7 @@ test("extension source makes no network requests", () => {
   const sources = [
     "src/generated/company-names.js", "src/generated/comtext-pairs.js", "src/generated/lexicon-pairs.js",
     "src/generated/dialect-packed.js", "src/dialect-data.js", "src/capital-exonyms.js", "src/loanword-spellings.js", "src/platform/webext.js", "src/firefox-diagnostics.js", "src/ui-strings.js",
-    "src/converter.js", "src/content.js", "src/curated-portals.js", "src/firefox-background.js",
+    "src/converter.js", "src/content.js", "src/curated-portals.js", "src/firefox-background.js", "src/chromium-background.js",
     "src/site-persistence.js", "src/auto-apply.js",
     "src/popup/popup.js", "src/options/options.js"
   ].map((relativePath) => fs.readFileSync(path.join(root, relativePath), "utf8")).join("\n");

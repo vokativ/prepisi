@@ -143,8 +143,6 @@ Everything is compiled into the extension and never requested while a user brows
 ## Brand identity
 
 Toolbar icons are original raster `PRE` / `ПРЕ` lockups, independently rendered
-without Balkan Sans outlines. The popup wordmark (`assets/wordmark.png`) remains
-a Balkan Sans-derived raster from the project owner's Typotheque-licensed font.
-The OTF/ZIP font files are not included in this repository or extension package.
-Public distribution of that remaining wordmark stays subject to confirmation of
-the applicable Typotheque raster-output right or a replacement wordmark.
+without Balkan Sans outlines. The project owner confirmed the current popup
+wordmark (`assets/wordmark.png`) is cleared for redistribution. No Balkan Sans
+OTF or ZIP font files are included in the repository or extension package.

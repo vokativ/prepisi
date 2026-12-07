@@ -30,6 +30,10 @@
       highlightHelp: "Samo promene izgovora, ne pisma",
       rememberSite: "Zapamti na ovom sajtu",
       rememberSiteHelp: "Isti izbor se primenjuje posle otvaranja linka",
+      siteScopeExact: "Pristup obuhvata samo ovu tačnu adresu (http i https); poddomeni i drugi sajtovi nisu uključeni:",
+      siteScopeCatalog: "Pregledan portal: pristup obuhvata samo ove adrese (http i https), bez drugih poddomena:",
+      siteScopeFirefoxCatalog: "Pregledan portal: Firefox ove adrese već navodi u dozvolama dodatka; ako ih još nije odobrio, tražiće potvrdu:",
+      siteScopeNone: "Ova stranica nema adresu koju dodatak može da zapamti.",
       restore: "Vrati izvorni tekst",
       initialStatus: "Izbor se primenjuje odmah · tekst ostaje u tvom pregledaču.",
       settings: "Zaštićeni nazivi i podešavanja",
@@ -43,7 +47,7 @@
       restoredDone: "Vraćen je izvorni tekst ({count} delova).",
       restrictedPage: "Ova sistemska stranica ne dozvoljava rad dodataka. Otvori običnu web-stranicu i pokušaj ponovo.",
       applyFailed: "Nije uspelo: {message}",
-      siteRemembered: "Zapamćeno za {site}. Pristup važi samo za odobrene adrese tog sajta.",
+      siteRemembered: "Zapamćeno za {site}. Pristup obuhvata samo adrese navedene iznad.",
       siteForgotten: "Automatska primena je isključena za {site}.",
       sitePermissionDenied: "Bez dozvole za ovaj sajt izbor ostaje samo na trenutnoj stranici.",
       sitePersistenceUnsupported: "Ovaj pregledač ne podržava automatsku primenu posle navigacije.",
@@ -77,7 +81,7 @@
       savedLocally: "Sačuvano lokalno na ovom uređaju.",
       loadError: "Greška: {message}",
       privacyHeading: "Privatnost po dizajnu",
-      privacyBody: "Prepiši obrađuje tekst lokalno. Nema naloga, analitike ni servera; trajni pristup postoji samo za sajt koji izričito zapamtiš."
+      privacyBody: "Prepiši obrađuje tekst lokalno. Nema naloga, analitike ni servera. Trajni pristup sajtu traži se tek kada ga izričito zapamtiš, i to samo za adrese prikazane u prozoru dodatka; Firefox pregledane portale unapred navodi u dozvolama, ali na njima radi tek posle pamćenja."
     }),
     cyrillic: Object.freeze({
       popupTitle: "Препиши",
@@ -107,6 +111,10 @@
       highlightHelp: "Само промене изговора, не писма",
       rememberSite: "Запамти на овом сајту",
       rememberSiteHelp: "Исти избор се примењује после отварања линка",
+      siteScopeExact: "Приступ обухвата само ову тачну адресу (http и https); поддомени и други сајтови нису укључени:",
+      siteScopeCatalog: "Прегледан портал: приступ обухвата само ове адресе (http и https), без других поддомена:",
+      siteScopeFirefoxCatalog: "Прегледан портал: Firefox ове адресе већ наводи у дозволама додатка; ако их још није одобрио, тражиће потврду:",
+      siteScopeNone: "Ова страница нема адресу коју додатак може да запамти.",
       restore: "Врати изворни текст",
       initialStatus: "Избор се примењује одмах · текст остаје у твом прегледачу.",
       settings: "Заштићени називи и подешавања",
@@ -120,7 +128,7 @@
       restoredDone: "Враћен је изворни текст ({count} делова).",
       restrictedPage: "Ова системска страница не дозвољава рад додатака. Отвори обичну веб-страницу и покушај поново.",
       applyFailed: "Није успело: {message}",
-      siteRemembered: "Запамћено за {site}. Приступ важи само за одобрене адресе тог сајта.",
+      siteRemembered: "Запамћено за {site}. Приступ обухвата само адресе наведене изнад.",
       siteForgotten: "Аутоматска примена је искључена за {site}.",
       sitePermissionDenied: "Без дозволе за овај сајт избор остаје само на тренутној страници.",
       sitePersistenceUnsupported: "Овај прегледач не подржава аутоматску примену после навигације.",
@@ -154,7 +162,7 @@
       savedLocally: "Сачувано локално на овом уређају.",
       loadError: "Грешка: {message}",
       privacyHeading: "Приватност по дизајну",
-      privacyBody: "Препиши обрађује текст локално. Нема налога, аналитике ни сервера; трајни приступ постоји само за сајт који изричито запамтиш."
+      privacyBody: "Препиши обрађује текст локално. Нема налога, аналитике ни сервера. Трајни приступ сајту тражи се тек када га изричито запамтиш, и то само за адресе приказане у прозору додатка; Firefox прегледане портале унапред наводи у дозволама, али на њима ради тек после памћења."
     })
   });
 

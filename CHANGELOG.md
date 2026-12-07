@@ -11,9 +11,9 @@ and review state are tracked in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.m
 
 Source version 1.1.0 (`manifest.json`, `package.json`), prepared but **not
 submitted** to any store; `v1.0.0` remains the live version. Changes since the
-`v1.0.0` tag, including uncommitted work on `main`. No permission changes
-compared with 1.0.0: the generated Chromium, Edge, Firefox and Safari manifests
-differ only by `version` (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).
+`v1.0.0` tag. No permission changes compared with 1.0.0. Chrome and Edge
+restore remembered-site registrations after update without requesting new
+access (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).
 
 ### Added
 
@@ -83,8 +83,8 @@ differ only by `version` (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).
   Firefox 162 (median of three interleaved runs; the earlier research prototype
   measured up to 4–5× on larger pages). A 25,020-output comparison against the
   preceding packed build had no text or highlight-offset differences.
-- Package size: the Chromium/Edge zip is 199,377 bytes (1.0.0: 150,382) and
-  `build/chromium` is 732,916 bytes unpacked (1.0.0: 512,154). The raw lexicon
+- Package size: the Chromium/Edge zip is 201,774 bytes (1.0.0: 150,382) and
+  `build/chromium` is 739,357 bytes unpacked (1.0.0: 512,154). The raw lexicon
   rows (1.22 MB) stay in the repository as build input and are no longer
   packaged. Per-tab injection of a script-only page takes about 47 ms instead of
   76 ms.

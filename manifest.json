@@ -6,6 +6,9 @@
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "minimum_chrome_version": "105",
+  "background": {
+    "service_worker": "src/chromium-background.js"
+  },
   "permissions": [
     "activeTab",
     "scripting",

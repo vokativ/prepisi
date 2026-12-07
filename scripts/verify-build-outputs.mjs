@@ -97,6 +97,15 @@ for (const target of targets) {
       }
     }
 
+    if (target === "chromium" || target === "edge") {
+      if (manifest.background?.service_worker !== "src/chromium-background.js") {
+        throw new Error(`${target} manifest missing Chromium service worker`);
+      }
+      await fs.access(path.join(targetDir, manifest.background.service_worker));
+    } else if (target === "safari" && manifest.background) {
+      throw new Error("Safari manifest must not declare a background");
+    }
+
     console.log(`[PASS] Target build/${target}/manifest.json valid (v${manifest.version})`);
   } catch (e) {
     console.error(`[FAIL] Target build/${target}/manifest.json invalid: ${e.message}`);

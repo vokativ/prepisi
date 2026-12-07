@@ -84,9 +84,8 @@ last update 2026-12-04). Source `1.0.0` (commit `1f9c11d`, tag `v1.0.0`, pushed 
 - GitHub `vokativ/prepisi` is public. Privacy URL:
   `https://github.com/vokativ/prepisi/blob/main/PRIVACY.md`.
 - Toolbar icons shipped 2026-08-17 use the original `PRE` / `ПРЕ` lockup, not
-  Balkan Sans outlines. **The popup wordmark remains Balkan Sans-derived**;
-  confirm its raster-output right or replace it before treating the branding
-  release gate as closed. Apple Developer Program enrollment remains postponed.
+  Balkan Sans outlines. The owner confirmed the current popup wordmark is cleared
+  for redistribution. Apple Developer Program enrollment remains postponed.
 - Store status: Chrome Web Store item `lgcbhfgbbjdhglmomlgkbeikcngjhikb` is
   **Approved & Published** (live at
   `https://chromewebstore.google.com/detail/prepiši/lgcbhfgbbjdhglmomlgkbeikcngjhikb`);
@@ -119,8 +118,8 @@ commands documented in `CONTRIBUTING.md` and `docs/DIALECT_DATA.md`.
   signing keys, generated browser folders, or packaged extension ZIPs. The
   repository ignore rules enforce these boundaries.
 - The GitHub repository is public. Balkan Sans OTF/ZIP files stay uncommitted.
-  Toolbar icons are original, but the popup wordmark remains Balkan Sans-derived;
-  see `ATTRIBUTIONS.md` for the remaining distribution-rights gate.
+- Toolbar icons are original. The owner cleared the current popup wordmark for
+  redistribution; see `ATTRIBUTIONS.md`.
 - A future non-GPL integration can be discussed with maintainers, but would
   require author permission for affected data or replacement data.
 
@@ -132,10 +131,7 @@ text without changing the rest of the page; and let readers keep original
 loanword spellings (such as `summit`) independently of script conversion.
 Validate discoverability and touch interaction before adding controls.
 
-1. **Resolve the popup-wordmark rights gate.** Confirm Typotheque permits
-   distribution of the existing Balkan Sans-derived raster, or replace
-   `assets/wordmark.png` with independently sourced artwork. Do not call the
-   branding release gate closed before then.
+1. **Popup wordmark:** the owner confirmed redistribution is cleared for 1.1.0.
 2. **Watch the published store listings** for review follow-up and user
    feedback. Chrome, Firefox, and Edge are all live.
 3. **Retest the Mozilla-signed XPI** on Firefox desktop and Android remembered

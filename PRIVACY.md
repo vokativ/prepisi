@@ -11,7 +11,15 @@ browsing activity, settings, or identifiers to a server.
   remembered-site rules, and optional Firefox diagnostic settings locally.
 
 Chrome, Edge, and Safari request persistent website access only when the user
-turns on **Remember on this site**, and scope it to that exact hostname.
+turns on **Remember on this site**. The popup lists the exact hostnames before
+the switch is used. For a site outside the reviewed catalog, access covers only
+that one exact hostname (http and https); subdomains and other hosts are not
+included. For a reviewed editorial portal, access covers only that portal's
+finite, explicitly listed aliases (for example an apex and `www` host), never a
+registrable-domain wildcard or other subdomains. Their manifests declare
+optional website access only as the ceiling for those later requests; nothing
+is granted at installation. After an extension update, Chrome and Edge
+re-register only the remembered rules whose access is still granted.
 
 Firefox desktop and Android predeclare access to a reviewed catalog of editorial
 portals to support automatic application after navigation and browser restarts.

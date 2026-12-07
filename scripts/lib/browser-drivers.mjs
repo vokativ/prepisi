@@ -89,6 +89,18 @@ export function findFirefox() {
     ]);
 }
 
+// Microsoft Edge is the same CDP/extension engine as Chrome; only the binary differs.
+export function findEdge() {
+  if (process.env.PREPISI_EDGE) {
+    return fs.existsSync(process.env.PREPISI_EDGE) ? process.env.PREPISI_EDGE : null;
+  }
+  return onPath(["microsoft-edge", "microsoft-edge-stable", "microsoft-edge-beta", "microsoft-edge-dev", "msedge"]) ||
+    firstExisting([
+      "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+      ...windowsProgramDirs().map((dir) => path.join(dir, "Microsoft", "Edge", "Application", "msedge.exe"))
+    ]);
+}
+
 export function findBrowser(name) {
   return name === "chrome" ? findChrome() : name === "firefox" ? findFirefox() : null;
 }
@@ -208,8 +220,8 @@ class ChromePage extends BasePage {
 }
 
 class ChromeBrowser {
-  constructor(process_, profileDir, pipeOut, pipeIn) {
-    this.name = "chrome";
+  constructor(process_, profileDir, pipeOut, pipeIn, name = "chrome") {
+    this.name = name;
     this.process = process_;
     this.profileDir = profileDir;
     this.pipeIn = pipeIn;
@@ -284,9 +296,10 @@ class ChromeBrowser {
   }
 }
 
-export async function launchChrome({ headless = true } = {}) {
-  const binary = findChrome();
-  if (!binary) throw new Error("Chrome not found (install it or set PREPISI_CHROME).");
+// `binary` and `name` let other Chromium-based browsers (Edge) reuse the same
+// profile, pipe and extension plumbing; the default is Chrome/Chromium.
+export async function launchChromium({ headless = true, binary = findChrome(), name = "chrome" } = {}) {
+  if (!binary) throw new Error(`${name} not found (install it or set PREPISI_${name.toUpperCase()}).`);
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), "prepisi-chrome-"));
   const args = [
     ...(headless ? ["--headless=new"] : []),
@@ -307,7 +320,7 @@ export async function launchChrome({ headless = true } = {}) {
   }
   const child = spawn(binary, args, { stdio: ["ignore", "ignore", "pipe", "pipe", "pipe"] });
   const managed = new ManagedProcess(child);
-  const browser = new ChromeBrowser(managed, profileDir, child.stdio[4], child.stdio[3]);
+  const browser = new ChromeBrowser(managed, profileDir, child.stdio[4], child.stdio[3], name);
   try {
     const version = await browser.send("Browser.getVersion");
     browser.version = version.product;
@@ -316,6 +329,10 @@ export async function launchChrome({ headless = true } = {}) {
     await browser.close();
     throw new Error(`${error.message}\n${managed.log}`);
   }
+}
+
+export function launchChrome(options = {}) {
+  return launchChromium(options);
 }
 
 // --- Firefox (WebDriver BiDi over WebSocket) --------------------------------

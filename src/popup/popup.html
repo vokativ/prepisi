@@ -48,10 +48,14 @@
           <span><b data-i18n="highlightWords">Istakni promenjene reči</b><small data-i18n="highlightHelp">Samo promene izgovora, ne pisma</small></span>
         </label>
         <label class="site-toggle" for="remember-site">
-          <input id="remember-site" type="checkbox">
+          <input id="remember-site" type="checkbox" aria-describedby="site-scope-intro site-hosts">
           <span class="switch" aria-hidden="true"></span>
           <span><b data-i18n="rememberSite">Zapamti na ovom sajtu</b><small data-i18n="rememberSiteHelp">Isti izbor se primenjuje posle otvaranja linka</small></span>
         </label>
+        <div id="site-scope" class="site-scope" hidden>
+          <p id="site-scope-intro"></p>
+          <ul id="site-hosts" role="list" dir="ltr"></ul>
+        </div>
       </section>
 
       <button id="restore" class="secondary" type="button" data-i18n="restore">Vrati izvorni tekst</button>

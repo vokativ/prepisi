@@ -321,7 +321,7 @@ function popupHarness({
   preloaded = [], registered = {}, autoRule, form = {}
 } = {}) {
   const state = {
-    injections: [], registrations: { ...registered }, appliedSettings: [],
+    injections: [], registrations: { ...registered }, appliedSettings: [], permissionRequests: [],
     cssInserts: [], cssRemoves: [],
     store: { siteRules: JSON.parse(JSON.stringify(rules)) },
     form: { targetScript: "original", targetDialect: "original", ...form }
@@ -363,13 +363,16 @@ function popupHarness({
   const elements = new Map();
   const stub = (name) => {
     if (!elements.has(name)) {
-      elements.set(name, { listeners: {}, checked: false, disabled: false, dataset: {}, textContent: "", className: "",
+      elements.set(name, { listeners: {}, checked: false, disabled: false, hidden: false, dataset: {},
+        textContent: "", className: "", children: [],
+        replaceChildren(...items) { this.children = items; },
         addEventListener(type, listener) { this.listeners[type] = listener; } });
     }
     return elements.get(name);
   };
   const controls = [stub("control-a"), stub("control-b")];
   const document = {
+    createElement: (tag) => ({ tag, textContent: "" }),
     querySelector(selector) {
       const checked = /^input\[name='(\w+)'\]:checked$/u.exec(selector);
       if (checked) return { value: state.form[checked[1]] };
@@ -420,7 +423,14 @@ function popupHarness({
       set: async (values) => Object.assign(state.store, JSON.parse(JSON.stringify(values)))
     } },
     tabs: { query: async () => [{ id: 1, url }] },
-    permissions: { contains: async () => true, request: async () => true, remove: async () => true },
+    permissions: {
+      contains: async () => true,
+      request: async (request) => {
+        state.permissionRequests.push(JSON.parse(JSON.stringify(request)));
+        return true;
+      },
+      remove: async () => true
+    },
     scripting
   };
   const context = vm.createContext({
@@ -444,6 +454,13 @@ function popupHarness({
     registeredJs: () => state.registrations[site.id]?.js,
     storedRule: () => state.store.siteRules[site.key],
     remember: () => stub("#remember-site"),
+    // What the popup shows under the Remember switch, read from the fake DOM.
+    scope: () => ({
+      key: stub("#site-scope-intro").textContent,
+      hosts: stub("#site-hosts").children.map((item) => item.textContent),
+      hostsHidden: stub("#site-hosts").hidden,
+      hidden: stub("#site-scope").hidden
+    }),
     async opened() { await settle(); },
     async choose(values) {
       const { highlightDialectChanges, ...modes } = values;
@@ -619,4 +636,54 @@ test("enabling remember on a dialect choice registers the dialect files; Firefox
   assert.equal(firefox.storedRule().targetScript, "cyrillic");
   await firefox.choose({ targetDialect: "ijekavian" });
   assert.equal(firefox.storedRule().targetDialect, "ijekavian");
+});
+
+const hostOf = (origin) => new URL(origin.replace("*", "")).hostname;
+
+test("popup shows the exact host before Remember and requests precisely those origins", async () => {
+  for (const url of ["https://example.com/article", "https://www.example.com/a?b=1"]) {
+    const hostname = new URL(url).hostname;
+    const popup = popupHarness({ url });
+    await popup.opened();
+    // Visible on open, before the switch is touched, and no permission asked yet.
+    assert.deepEqual(popup.scope(), {
+      key: "siteScopeExact", hosts: [hostname], hostsHidden: false, hidden: false
+    });
+    assert.deepEqual(popup.state.permissionRequests, []);
+    await popup.rememberToggle(true);
+    assert.deepEqual(popup.state.permissionRequests, [{
+      origins: [`http://${hostname}/*`, `https://${hostname}/*`]
+    }]);
+  }
+});
+
+test("popup lists a reviewed portal's finite aliases and requests exactly that list", async () => {
+  const aliases = Array.from(curated.portalForHostname("www.rts.rs").hosts);
+  assert.ok(aliases.length > 2);
+  for (const firefox of [false, true]) {
+    const popup = popupHarness({ url: "https://oko.rts.rs/story", firefox });
+    await popup.opened();
+    assert.deepEqual(popup.scope(), {
+      key: firefox ? "siteScopeFirefoxCatalog" : "siteScopeCatalog",
+      hosts: aliases, hostsHidden: false, hidden: false
+    });
+    assert.deepEqual(popup.state.permissionRequests, []);
+    // The request must start synchronously inside the change event so Firefox
+    // still sees a user gesture.
+    const checkbox = popup.remember();
+    checkbox.checked = true;
+    checkbox.listeners.change();
+    assert.equal(popup.state.permissionRequests.length, 1);
+    await settle();
+    const [request] = popup.state.permissionRequests;
+    assert.deepEqual(request.origins.map(hostOf), aliases.flatMap((host) => [host, host]));
+    assert.deepEqual(new Set(request.origins.map(hostOf)), new Set(popup.scope().hosts));
+    assert.ok(!request.origins.some((origin) => /\*\./u.test(origin) || origin === "<all_urls>"));
+  }
+});
+
+test("popup on a page with no rememberable address shows no host list", async () => {
+  const popup = popupHarness({ url: "chrome://extensions/" });
+  await popup.opened();
+  assert.deepEqual(popup.scope(), { key: "siteScopeNone", hosts: [], hostsHidden: true, hidden: false });
 });

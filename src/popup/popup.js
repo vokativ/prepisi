@@ -33,6 +33,9 @@
   const highlightDialect = document.querySelector("#highlight-dialect");
   const rememberSite = document.querySelector("#remember-site");
   const status = document.querySelector("#status");
+  const siteScope = document.querySelector("#site-scope");
+  const siteScopeIntro = document.querySelector("#site-scope-intro");
+  const siteHosts = document.querySelector("#site-hosts");
   const instantControls = Array.from(document.querySelectorAll(
     "input[name='targetScript'], input[name='targetDialect'], #highlight-dialect"
   ));
@@ -61,10 +64,39 @@
     renderStatus();
   }
 
+  // The reviewed host list is shown before the switch is used, so a reader sees
+  // exactly which hostnames the browser would be asked about without an extra
+  // click. Unknown sites are one exact hostname; reviewed portals are a finite,
+  // explicit alias list. Text-only DOM updates keep the popup CSP-safe.
+  function renderSiteScope() {
+    if (!currentSite) {
+      siteScope.hidden = false;
+      siteScopeIntro.textContent = t("siteScopeNone");
+      siteHosts.replaceChildren();
+      siteHosts.hidden = true;
+      return;
+    }
+    if (!supportsSitePersistence()) {
+      siteScope.hidden = true;
+      return;
+    }
+    const key = !currentSite.curated ? "siteScopeExact"
+      : firefoxBuild ? "siteScopeFirefoxCatalog" : "siteScopeCatalog";
+    siteScopeIntro.textContent = t(key);
+    siteHosts.replaceChildren(...currentSite.hosts.map((host) => {
+      const item = document.createElement("li");
+      item.textContent = host;
+      return item;
+    }));
+    siteHosts.hidden = false;
+    siteScope.hidden = false;
+  }
+
   function renderInterface() {
     globalThis.PrepisiUI.applyStaticText(document, uiScript);
     uiScriptToggle.textContent = uiScript === "cyrillic" ? "L" : "Ћ";
     renderStatus();
+    if (currentTab) renderSiteScope();
   }
 
   function setBusy(busy) {
@@ -185,6 +217,7 @@
     ]);
     currentTab = tab;
     currentSite = persistence.descriptorForUrl(tab.url);
+    renderSiteScope();
     let rememberedRule = currentSite
       ? persistence.ruleForSite(preferences[persistence.STORAGE_KEY], currentSite) : null;
     let isRemembered = false;

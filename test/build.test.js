@@ -63,6 +63,12 @@ test("browser builds share one runtime and contain target-specific manifests", (
     assert.equal(manifests[target].host_permissions, undefined);
     assert.equal(manifests[target].content_scripts, undefined);
   }
+  for (const target of ["chromium", "edge"]) {
+    assert.deepEqual(manifests[target].background, { service_worker: "src/chromium-background.js" });
+    assert.deepEqual(manifests[target].permissions, ["activeTab", "scripting", "storage"]);
+    assert.equal(fs.existsSync(path.join(root, "build", target, "src", "chromium-background.js")), true);
+  }
+  assert.equal(manifests.safari.background, undefined);
   assert.equal(manifests.firefox.manifest_version, 3);
   assert.equal(manifests.firefox.action.default_popup, "src/popup/popup.html");
   assert.equal(manifests.firefox.browser_action, undefined);

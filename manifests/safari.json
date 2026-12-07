@@ -1,6 +1,7 @@
 {
   "remove": [
-    "minimum_chrome_version"
+    "minimum_chrome_version",
+    "background"
   ],
   "manifest": {
     "browser_specific_settings": {

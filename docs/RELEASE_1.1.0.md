@@ -3,10 +3,8 @@
 Status (2026-12-07): **prepared, not submitted.** Source version is 1.1.0
 (`package.json` and `manifest.json`; `scripts/build-extension.mjs` and
 `scripts/package.mjs` read them, so `dist/prepisi-1.1.0-*.zip` is what
-`npm run package` produces). The performance and stylesheet work is uncommitted
-on `main`; there is no
-`v1.1.0` tag yet. The live version on Chrome Web Store, Microsoft Edge Add-ons and
-Firefox AMO is 1.0.0 (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)).
+`npm run package` produces). See the submission checklist below. The previous
+published version, 1.0.0, is documented in [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md).
 
 ## What changed since 1.0.0
 
@@ -78,10 +76,10 @@ Package (`npm run package` output, verified 2026-12-07 in a temporary build root
 
 | | 1.0.0 | 1.1.0 |
 |---|---:|---:|
-| Chromium / Edge zip | 150,382 B | 199,377 B |
-| Firefox zip | 153,165 B | 202,161 B |
-| Unpacked Chromium build | 512,154 B | 732,916 B |
-| Unpacked Firefox build | 531,720 B | 752,482 B |
+| Chromium / Edge zip | 150,382 B | 201,774 B |
+| Firefox zip | 153,165 B | 204,517 B |
+| Unpacked Chromium build | 512,154 B | 739,357 B |
+| Unpacked Firefox build | 531,720 B | 758,849 B |
 
 The raw lexicon rows (`src/generated/comtext-pairs.js`, `lexicon-pairs.js`, 1.22 MB)
 are build input only and are no longer packaged; the extension ships
@@ -95,28 +93,14 @@ Method (2026-12-07, re-run after the memory work): `git archive v1.0.0` extracte
 working tree (uncommitted 1.1.0), then `diff` of the four generated
 `manifest.json` files and of the file lists.
 
-- Chromium, Edge, Firefox and Safari manifests: **identical except for `version`**
-  (`1.0.0` → `1.1.0`); the generated file list of every target differs by one
-  entry: `src/generated/comtext-pairs.js` and `src/generated/lexicon-pairs.js` are
-  replaced by `src/generated/dialect-packed.js`.
-- Chromium/Edge/Safari: `activeTab`, `scripting`, `storage` plus
-  `optional_host_permissions` `http://*/*`, `https://*/*` (unchanged). Firefox adds
-  `webNavigation` and 600 generated `host_permissions` patterns (unchanged).
-- `git diff v1.0.0 --stat -- manifests src/curated-portals.js` is empty;
-  `scripts/build-extension.mjs` changed only to leave the two raw data files out of
-  the package (manifest generation is untouched). The `src/` files that differ are
-  `converter.js`, `dialect-data.js`, `content.js`, `site-persistence.js`,
-  `popup/popup.js`, `firefox-background.js`, `options/options.html` (script tags
-  only) and the generated data files; they change which files are injected and what
-  stays in memory, not what the extension may access. The new
-  `src/generated/dialect-packed.js` is the only added shipped file.
-- The shipped `src/` files contain no `fetch`, `XMLHttpRequest`, `WebSocket`,
-  `sendBeacon`, `importScripts`, `eval` or `new Function` (checked with `grep` on
-  `dialect-packed.js`, `dialect-data.js`, `converter.js`, `content.js`,
-  `popup.js` and `site-persistence.js`), and `dialect-packed.js` and `dialect-data.js`
-  contain no URL.
-- Unpacked size of the Chromium package: 512,154 B (1.0.0) to 732,916 B (1.1.0);
-  Firefox 531,720 B to 752,482 B.
+- The permissions and host patterns are unchanged. Chrome and Edge add
+  an update-only background worker to restore remembered registrations
+  that still have permission. Firefox keeps its event page and its existing
+  600 explicit host patterns. Safari source does not use the new worker.
+- The popup lists the exact reviewed aliases before requesting website
+  access; the privacy policy describes the same scope. Non-catalog sites
+  remain exact-host only. The worker uses only bundled scripts and never
+  requests additional access.
 
 Re-run the method on the final committed tree if `manifests/`,
 `scripts/build-extension.mjs` or `src/curated-portals.js` change before submission.
@@ -125,34 +109,34 @@ Re-run the method on the final committed tree if `manifests/`,
 
 ### Firefox AMO — "Release notes" (≤500 characters)
 
-English (480 characters):
+English:
 
 ```text
-Ijekavian/Ekavian conversion now covers about 29,500 word-form pairs (up from about 3,800), checked against the Matica srpska dictionary (2011). Words that are the same in both dialects stay unchanged (nego, podne, sedam, comparative veće); video, leti, sveta, svetom and veće (council) convert only in context, and names such as Vera, Levi and Bela keep their spelling. Fixes 1.0.0 mistakes such as nego → njego. Less memory per tab than 1.0.0. No new permissions; fully offline.
+Faster page conversion, lower memory use per tab, and better Ekavian and Ijekavian coverage. No new permissions. Works fully offline.
 ```
 
-Serbian, Latin (479 characters):
+Serbian, Latin:
 
 ```text
-Ijekavska i ekavska konverzija sada obuhvata oko 29.600 parova oblika (ranije oko 3.800), proverenih prema rečniku Matice srpske (2011). Reči iste u oba izgovora ostaju neizmenjene (nego, podne, sedam, veće kao komparativ); video, leti, sveta, svetom i veće (savet) menjaju se samo prema kontekstu, a imena poput Vera, Levi i Bela zadržavaju pisanje. Ispravljene greške iz 1.0.0, na primer nego → njego. Manje memorije po kartici nego u 1.0.0. Bez novih dozvola, potpuno offline.
+Brža konverzija stranica, manja potrošnja memorije po kartici i bolja pokrivenost ekavskih i ijekavskih oblika. Bez novih dozvola. Radi potpuno oflajn.
 ```
 
-Serbian, Cyrillic (473 characters):
+Serbian, Cyrillic:
 
 ```text
-Ијекавска и екавска конверзија сада обухвата око 29.600 парова облика (раније око 3.800), проверених према речнику Матице српске (2011). Речи исте у оба изговора остају неизмењене (nego, podne, sedam, веће као компаратив); video, leti, sveta, svetom и веће (савет) мењају се само према контексту, а имена попут Vera, Levi и Bela задржавају писање. Исправљене грешке из 1.0.0, на пример nego → njego. Мање меморије по картици него у 1.0.0. Без нових дозвола, потпуно офлајн.
+Бржа конверзија страница, мања потрошња меморије по картици и боља покривеност екавских и ијекавских облика. Без нових дозвола. Ради потпуно офлајн.
 ```
 
-Croatian (489 characters):
+Croatian:
 
 ```text
-Ijekavska i ekavska pretvorba sada obuhvaća oko 29.600 parova oblika (prije oko 3.800), provjerenih prema rječniku Matice srpske (2011). Riječi iste u oba izgovora ostaju nepromijenjene (nego, podne, sedam, veće kao komparativ); video, leti, sveta, svetom i veće (vijeće) mijenjaju se samo prema kontekstu, a imena poput Vera, Levi i Bela zadržavaju pisanje. Ispravljene greške iz 1.0.0, npr. nego → njego. Manje memorije po kartici nego u 1.0.0. Bez novih dopuštenja, potpuno izvanmrežno.
+Brža pretvorba stranica, manja potrošnja memorije po kartici i bolja pokrivenost ekavskih i ijekavskih oblika. Bez novih dopuštenja. Radi u potpunosti izvanmrežno.
 ```
 
-### Microsoft Edge — "Notes for certification" (1147 characters, limit 2,000)
+### Microsoft Edge — "Notes for certification"
 
 ```text
-No new permissions or host permissions vs 1.0.0: the Chromium and Edge manifests differ from 1.0.0 only by "version". Fully offline: no network requests, telemetry or remote code; all data is bundled static JS. Changes: (1) the Ekavian/Ijekavian/Ikavian word list grows from about 3,800 to about 29,500 form pairs and is shipped as one packed static table, src/generated/dialect-packed.js (package 199 KB zipped, 0.73 MB unpacked; 1.0.0: 150 KB and 0.51 MB); (2) a few ambiguous words convert only from context, and names such as Vera, Levi and Bela keep their spelling; (3) lower memory per tab than 1.0.0: the content script keeps less data and script-only (Latin/Cyrillic) tabs do not load the dialect data. Test: open any page and use the popup. Dialect: Ijekavian. "Video sam film. Gradsko veće je odlučilo. Ovog leta putujemo. Putuje svetom." becomes "Vidio sam film. Gradsko vijeće je odlučilo. Ovog ljeta putujemo. Putuje svijetom." Unchanged on purpose: "Bolje nego juče, u podne. Imamo veće iskustvo. Pogledajte video. Avion leti. Sveta Gora. Vera Jovanović." Restore returns the original text exactly. Source: github.com/vokativ/prepisi
+Prepiši 1.1.0 speeds up page conversion, uses less memory per tab, and improves Ekavian and Ijekavian coverage. It remains fully offline, with no new permissions or data collection. To test, select Ijekavian on a page containing ‘Gradsko veće je odlučilo.’ It becomes ‘Gradsko vijeće je odlučilo.’ Enable dialect highlighting to mark the changed word, then use Restore to return the original.
 ```
 
 ### Chrome Web Store
@@ -162,7 +146,7 @@ Privacy tab: keep the 1.0.0 answers (no data collected, no remote code, same
 permission justifications). Reviewer note:
 
 ```text
-Version 1.1.0 has no new permissions or host permissions compared with 1.0.0; the manifest differs only by "version". 100% offline: no network requests, no remote code, no telemetry. The change is bundled static data: the Ekavian/Ijekavian word list grows from about 3,800 to about 29,500 form pairs, packed into src/generated/dialect-packed.js (replaces the two raw data files of the earlier build; package 199 KB zipped), and src/converter.js adds context rules for a few ambiguous words and names. The content script also keeps less data in memory, and script-only tabs do not load the dialect table. To test: open any page, popup > Ijekavian: "Video sam film. Gradsko veće je odlučilo." becomes "Vidio sam film. Gradsko vijeće je odlučilo."; "Bolje nego juče, u podne. Pogledajte video. Vera Jovanović." stays unchanged. Source: github.com/vokativ/prepisi
+Prepiši 1.1.0 speeds up page conversion, uses less memory per tab, and improves Ekavian and Ijekavian coverage. It remains fully offline, with no new permissions or data collection. To test, select Ijekavian on a page containing ‘Gradsko veće je odlučilo.’ It becomes ‘Gradsko vijeće je odlučilo.’ Restore returns the original.
 ```
 
 ## Packaging commands
@@ -175,9 +159,8 @@ node scripts/verify-build-outputs.mjs
 npx web-ext lint --source-dir build/firefox
 ```
 
-`npm run check` and `web-ext lint` have not been run for this preparation; run
-them on the final committed tree. `build/` and `dist/` are git-ignored; never
-commit them.
+Run these checks on the final committed tree. `build/` and `dist/` are
+git-ignored; never commit them.
 
 AMO source-code archive (the package contains generated data), built from the
 committed tag after `v1.1.0` exists:
@@ -186,11 +169,10 @@ committed tag after `v1.1.0` exists:
 git archive --format=zip --prefix=prepisi-1.1.0-source/ -o dist/prepisi-1.1.0-source.zip v1.1.0
 ```
 
-Build notes for the reviewer are the same as for 1.0.0: Node.js, no dependencies
-to reproduce the package; `npm run build:firefox` (or `npm run package`) and compare
-`build/firefox` with the submitted zip. `npm run build:data` regenerates the
-data only when the uncommitted large local inputs (`research/cache/`, srLex/hrLex
-archives) are supplied; the generated files are committed.
+AMO source build: using Node.js 22 (no dependencies), run
+`npm run build:packed` and `npm run build:firefox`. Compare `build/firefox`
+with the submitted ZIP. The source archive includes the raw row modules;
+regenerating those modules from the upstream corpora is not needed.
 
 ## Pre-submission checklist
 
