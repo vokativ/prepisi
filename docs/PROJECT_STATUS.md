@@ -126,6 +126,12 @@ commands documented in `CONTRIBUTING.md` and `docs/DIALECT_DATA.md`.
 
 ## Next release work
 
+Reader ideas for later, not part of 1.1.0: show the original of a converted
+word and let readers keep it for just that occurrence; convert highlighted
+text without changing the rest of the page; and let readers keep original
+loanword spellings (such as `summit`) independently of script conversion.
+Validate discoverability and touch interaction before adding controls.
+
 1. **Resolve the popup-wordmark rights gate.** Confirm Typotheque permits
    distribution of the existing Balkan Sans-derived raster, or replace
    `assets/wordmark.png` with independently sourced artwork. Do not call the
