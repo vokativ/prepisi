@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -23,6 +25,12 @@ const root = path.resolve(__dirname, "..");
 //     it. Its radio buttons and Restore button are clicked, so the popup's own
 //     injection + `__PREPISI__.apply` code path runs unmodified.
 //
+// Injection flow (script-only tabs and rules load no dialect files, dialect
+// choices do): the content-script world of the test tab is inspected with the
+// popup page's own `scripting.executeScript`, the same API the popup uses, and
+// Chrome's registered content scripts are read back with
+// `scripting.getRegisteredContentScripts`.
+//
 // Automation compromises (headless cannot press the toolbar button):
 //   * Chrome: the build only has optional host permissions, so the popup could
 //     not touch the page. CDP `Extensions.triggerAction` clicks the toolbar
@@ -31,6 +39,13 @@ const root = path.resolve(__dirname, "..");
 //     permissions for curated portals, so the test page is served from
 //     http://n1info.rs:<port>/ (the name resolves to 127.0.0.1 through the
 //     profile pref network.dns.localDomains; the port is ignored by match patterns).
+//   * Chrome remembered-site steps: headless Chrome cannot answer the optional
+//     host permission prompt, so those steps run a temp copy of the build whose
+//     manifest already lists the test host in host_permissions (separate
+//     extension id; code under test unchanged).
+//   * Firefox remembered-site steps: the popup's "Remember" toggle calls
+//     permissions.request, which needs trusted input, so it is clicked with
+//     WebDriver pointer actions instead of element.click().
 //   * Firefox only: the moz-extension:// UUID is read from the profile's prefs.js,
 //     and navigating to extension pages needs MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1.
 
@@ -51,6 +66,14 @@ const TARGETS = {
 
 const EXPECTED_CAPITALS_ON = ["Вашингтон", "Брисел", "Вашингтону", "самит", "Москва", "џез"];
 const PROTECTED = ["Chris Rock", "https://example.com/vijesti/summit"];
+// Ekavian words only the full reviewed table converts (the converter's built-in
+// fallback leaves them alone): svetlost -> svjetlost, pesnik -> pjesnik.
+const SCRIPT_ONLY_CYRILLIC = ["Песник је описао светлост."];
+const IJEKAVIAN_CYRILLIC = ["Пјесник је описао свјетлост."];
+const IJEKAVIAN_LATIN = ["Pjesnik je opisao svjetlost."];
+const DIALECT_FILES = ["src/generated/dialect-packed.js", "src/dialect-data.js"];
+const WORLD_WITHOUT_DIALECT = { packed: "undefined", data: "undefined", converter: "object" };
+const WORLD_WITH_DIALECT = { packed: "object", data: "object", converter: "object" };
 
 class Checks {
   constructor() {
@@ -102,6 +125,8 @@ async function smokeBrowser(name, server, checks) {
   let page;
   let options;
   let popup;
+  let rememberExtension = null;
+  let hostGrantedBuild = null;
   let original = "";
 
   const click = (extensionPage, selector) => extensionPage.evaluate(
@@ -119,11 +144,55 @@ async function smokeBrowser(name, server, checks) {
   };
   const pageHas = (needles) => needles.map((needle) => `document.body.innerText.includes(${JSON.stringify(needle)})`).join(" && ");
   const chooseCyrillic = async () => {
+    await popupIdle();
     await click(popup, "input[name=targetScript][value=cyrillic]");
   };
+  // Controls are disabled while the popup applies a choice and saves a site rule.
+  const popupIdle = () => popup.waitFor("!document.querySelector('#restore').disabled", { timeout: 10000 });
+  const choose = async (group, value) => {
+    await popupIdle();
+    await click(popup, `input[name=${group}][value=${value}]`);
+    await popupIdle();
+  };
+  // Which converter inputs the test tab's content-script world holds, read with
+  // the popup's own scripting API (typeof, so a missing global is not an error).
+  const inspectWorld = () => popup.evaluate(`(async () => {
+    const [tab] = await ${target.api}.tabs.query({ active: true, currentWindow: true });
+    const [injection] = await ${target.api}.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: () => ({
+        packed: typeof globalThis.PrepisiPackedDialect,
+        data: typeof globalThis.PrepisiDialectData,
+        converter: typeof globalThis.PrepisiConverter
+      })
+    });
+    return injection.result;
+  })()`);
+  const assertWorld = async (expected, label) => {
+    const actual = await inspectWorld();
+    const same = Object.keys(expected).every((key) => actual?.[key] === expected[key]);
+    assert(same, `${label}: content-script world is ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`);
+  };
+  const storedRules = () => popup.evaluate(
+    `${target.api}.storage.local.get({ siteRules: {} }).then((value) => Object.values(value.siteRules))`
+  );
+  const waitForRule = (dialect, script) => popup.waitFor(
+    `${target.api}.storage.local.get({ siteRules: {} }).then((value) => Object.values(value.siteRules)
+      .some((rule) => rule.targetDialect === ${JSON.stringify(dialect)} && rule.targetScript === ${JSON.stringify(script)}))`,
+    { timeout: 10000 }
+  );
+  // Chrome only: the file list of the persistent registration made for the site.
+  const registeredScripts = () => popup.evaluate(
+    `chrome.scripting.getRegisteredContentScripts().then((list) => list.flatMap((entry) => entry.js))`
+  );
+  const reloadTest = async () => {
+    await page.navigate(pageUrl);
+  };
   const restoreViaPopup = async (label) => {
+    await popupIdle();
     await click(popup, "#restore");
     await waitForPage(`document.body.innerText === ${JSON.stringify(original)}`, label);
+    await popupIdle();
   };
 
   try {
@@ -168,6 +237,20 @@ async function smokeBrowser(name, server, checks) {
     await checks.step("popup: Chris Rock and the https URL stay unchanged", async () => {
       assertIncludes(await bodyText(page), PROTECTED, "protected text");
     });
+    await checks.step("script-only Cyrillic: no dialect files in the tab, converter loaded", async () => {
+      assertIncludes(await bodyText(page), SCRIPT_ONLY_CYRILLIC, "script-only Cyrillic");
+      await assertWorld(WORLD_WITHOUT_DIALECT, "script-only Cyrillic");
+    });
+    await checks.step("popup: switching to Ijekavian loads the dialect files and uses the full table (свјетлост, Пјесник)", async () => {
+      await choose("targetDialect", "ijekavian");
+      await waitForPage(pageHas(["Пјесник", "свјетлост"]), "Ijekavian");
+      assertIncludes(await bodyText(page), [...IJEKAVIAN_CYRILLIC, ...EXPECTED_CAPITALS_ON], "Cyrillic Ijekavian");
+      await assertWorld(WORLD_WITH_DIALECT, "after Ijekavian");
+    });
+    await checks.step("popup: Restore after Ijekavian returns the exact original text", async () => {
+      await restoreViaPopup("restore after Ijekavian");
+      assert((await bodyText(page)) === original, "restored text differs from the original");
+    });
     await checks.step("popup: Restore returns the exact original text (capitals on)", async () => {
       await restoreViaPopup("restore after capitals on");
       assert((await bodyText(page)) === original, "restored text differs from the original");
@@ -197,10 +280,92 @@ async function smokeBrowser(name, server, checks) {
       await restoreViaPopup("restore after capitals off");
       assert((await bodyText(page)) === original, "restored text differs from the original");
     });
+
+    // Chrome only: the same build with the test host moved into host_permissions,
+    // so "Remember this site" needs no permission prompt. The injection code under
+    // test is unchanged; only the manifest grant differs.
+    if (target.api === "chrome") {
+      await checks.step("install a copy of the build with the test host pre-granted (Chrome remembered-site runs)", async () => {
+        hostGrantedBuild = fs.mkdtempSync(path.join(os.tmpdir(), "prepisi-smoke-ext-"));
+        fs.cpSync(buildDir, hostGrantedBuild, { recursive: true });
+        const manifestFile = path.join(hostGrantedBuild, "manifest.json");
+        const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+        manifest.host_permissions = [`http://${target.pageHost}/*`, `https://${target.pageHost}/*`];
+        fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));
+        rememberExtension = await browser.installExtension(hostGrantedBuild);
+        assert(rememberExtension.id && rememberExtension.id !== extension.id, "no separate extension id returned");
+      });
+      if (!rememberExtension) return;
+    }
+
+    // Remembered site: the stored rule decides which files the next load gets
+    // (Chrome: persistent registered content scripts; Firefox: the event page's
+    // webNavigation listener).
+    await checks.step("remember site with Latin + Ijekavian: stored, applied now; Chrome registers the dialect files", async () => {
+      // A fresh popup for the remembering extension. Headless Chrome cannot
+      // answer the optional-host-permission prompt that "Remember" raises, so
+      // its copy of the build (below) already holds the test host; Firefox
+      // already ships the portal host, so it reuses the same add-on.
+      const remembering = rememberExtension || extension;
+      await popup.close();
+      popup = await browser.newPage(`${remembering.origin}/src/popup/popup.html`, { background: true });
+      await popup.waitFor(
+        "document.querySelector('#status').textContent !== PrepisiUI.translate(PrepisiUI.DEFAULT_SCRIPT, 'initialStatus')",
+        { timeout: 8000 }
+      ).catch(() => {});
+      await choose("targetScript", "latin");
+      await choose("targetDialect", "ijekavian");
+      await waitForPage(pageHas(["Pjesnik", "svjetlost"]), "Latin Ijekavian");
+      await popupIdle();
+      // The remember toggle's change handler calls permissions.request, which
+      // Firefox only allows from trusted input; Chrome accepts the script click.
+      if (popup.trustedClick) await popup.trustedClick("#remember-site");
+      else await click(popup, "#remember-site");
+      await waitForRule("ijekavian", "latin").catch(async () => {
+        throw new Error(`rule was not stored; popup status: "${await popupStatus()}"`);
+      });
+      await popupIdle();
+      const rules = await storedRules();
+      assert(rules.length === 1, `expected one stored rule, got ${JSON.stringify(rules)}`);
+      if (target.api === "chrome") {
+        const files = await registeredScripts();
+        for (const file of DIALECT_FILES) assert(files.includes(file), `registration lacks ${file}: ${files.join(", ")}`);
+      }
+    });
+    await checks.step("remembered Ijekavian site auto-applies on reload with the full table and dialect files", async () => {
+      await reloadTest();
+      await page.waitFor(pageHas(IJEKAVIAN_LATIN), { timeout: 15000 }).catch(async () => {
+        throw new Error(`reload never applied the rule; page: "${(await bodyText(page)).replace(/\s+/g, " ")}"; popup status: "${await popupStatus()}"`);
+      });
+      assertIncludes(await bodyText(page), IJEKAVIAN_LATIN, "reload with Ijekavian rule");
+      await assertWorld(WORLD_WITH_DIALECT, "reload with Ijekavian rule");
+    });
+    await checks.step("remembered rule switched to script-only Cyrillic: Chrome registration drops the dialect files", async () => {
+      await choose("targetScript", "cyrillic");
+      await choose("targetDialect", "original");
+      await waitForRule("original", "cyrillic");
+      await popupIdle();
+      assert((await storedRules()).length === 1, "expected exactly one stored rule");
+      if (target.api === "chrome") {
+        const files = await registeredScripts();
+        assert(files.includes("src/converter.js"), `site is no longer registered: ${files.join(", ")}`);
+        for (const file of DIALECT_FILES) assert(!files.includes(file), `script-only registration still lists ${file}`);
+      }
+    });
+    await checks.step("remembered script-only site auto-applies on reload and injects no dialect files", async () => {
+      await reloadTest();
+      await page.waitFor(pageHas(SCRIPT_ONLY_CYRILLIC), { timeout: 15000 }).catch(async () => {
+        throw new Error(`reload never applied the rule; page: "${(await bodyText(page)).replace(/\s+/g, " ")}"; popup status: "${await popupStatus()}"`);
+      });
+      assertIncludes(await bodyText(page), SCRIPT_ONLY_CYRILLIC, "reload with script-only rule");
+      assertExcludes(await bodyText(page), ["Пјесник", "свјетлост"], "reload with script-only rule");
+      await assertWorld(WORLD_WITHOUT_DIALECT, "reload with script-only rule");
+    });
   } catch (error) {
     checks.rows.push({ name: "unexpected error", pass: false, detail: String(error.stack || error.message).split("\n").slice(0, 3).join(" | ") });
   } finally {
     if (browser) await browser.close();
+    if (hostGrantedBuild) fs.rmSync(hostGrantedBuild, { recursive: true, force: true });
   }
 }
 

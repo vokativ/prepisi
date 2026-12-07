@@ -16,6 +16,17 @@
     targetDialect: "original",
     highlightDialectChanges: false
   });
+  // Marker global each converter input defines, so the popup can inject only
+  // what the tab lacks. Load guards make re-injection harmless, not free.
+  const PAGE_SCRIPT_GLOBALS = Object.freeze({
+    "/src/generated/company-names.js": "PrepisiCompanyNames",
+    "/src/generated/dialect-packed.js": "PrepisiPackedDialect",
+    "/src/dialect-data.js": "PrepisiDialectData",
+    "/src/capital-exonyms.js": "PrepisiCapitalExonyms",
+    "/src/loanword-spellings.js": "PrepisiLoanwords",
+    "/src/converter.js": "PrepisiConverter"
+  });
+  const CONTROLLER_SCRIPT = "/src/content.js";
 
   const restoreButton = document.querySelector("#restore");
   const uiScriptToggle = document.querySelector("#ui-script-toggle");
@@ -87,12 +98,29 @@
     return tab;
   }
 
-  async function pageStatus(tab) {
+  // One round trip answers both questions: what the page controller reports,
+  // and which converter inputs this tab's isolated world already holds.
+  async function inspectPage(tab) {
     const results = await webext.scripting.executeScript({
       target: { tabId: tab.id },
-      func: () => globalThis.__PREPISI__?.getStatus?.() || null
+      func: (globalNames) => ({
+        status: globalThis.__PREPISI__?.getStatus?.() || null,
+        loaded: Object.fromEntries(globalNames.map((name) => [name, Boolean(globalThis[name])]))
+      }),
+      args: [Object.values(PAGE_SCRIPT_GLOBALS)]
     });
-    return results[0]?.result || null;
+    return results[0]?.result || { status: null, loaded: {} };
+  }
+
+  // Files the tab still lacks for these settings, in load order. The
+  // controller always runs: it replaces an older controller version and
+  // returns at once when the current one is already installed.
+  function missingPageScripts(settings, loaded) {
+    // Extension-root paths with a leading slash: Firefox resolves relative
+    // ones against the popup page.
+    return persistence.contentScriptsFor(settings).map((file) => `/${file}`)
+      .filter((file) => file === CONTROLLER_SCRIPT ||
+        (file in PAGE_SCRIPT_GLOBALS && !loaded[PAGE_SCRIPT_GLOBALS[file]]));
   }
 
   function supportsSitePersistence() {
@@ -115,24 +143,25 @@
     }
   }
 
-  async function registerSite(site) {
+  async function registerSite(site, rule) {
     if (!supportsSitePersistence()) throw new Error(t("sitePersistenceUnsupported"));
     if (firefoxBuild) return;
     await unregisterSite(site);
-    await webext.scripting.registerContentScripts([persistence.registrationFor(site)]);
+    await webext.scripting.registerContentScripts([persistence.registrationFor(site, rule)]);
   }
 
+  // The registered file list depends on the rule (script-only sites skip the
+  // dialect files), so every stored change is registered again.
   async function saveSiteRule(settings) {
     if (!currentSite || !rememberSite.checked) return;
     const stored = await webext.storage.local.get({ [persistence.STORAGE_KEY]: {} });
     const rules = { ...stored[persistence.STORAGE_KEY] };
     for (const key of currentSite.legacyKeys) delete rules[key];
+    const rule = persistence.targetSettings(settings);
     await webext.storage.local.set({
-      [persistence.STORAGE_KEY]: {
-        ...rules,
-        [currentSite.key]: persistence.targetSettings(settings)
-      }
+      [persistence.STORAGE_KEY]: { ...rules, [currentSite.key]: rule }
     });
+    await registerSite(currentSite, rule);
   }
 
   async function forgetSite(site) {
@@ -164,7 +193,7 @@
       isRemembered = await webext.permissions.contains({ origins: Array.from(currentSite.matches) });
       if (isRemembered) {
         rememberSite.checked = true;
-        await registerSite(currentSite);
+        await registerSite(currentSite, rememberedRule);
       } else {
         await forgetSite(currentSite);
         rememberedRule = null;
@@ -172,7 +201,7 @@
     }
     let current = null;
     try {
-      current = await pageStatus(tab);
+      current = (await inspectPage(tab)).status;
     } catch (_) {
       // Restricted browser pages cannot be inspected. They still show the
       // neutral controls instead of leaking the choice from another tab.
@@ -200,6 +229,7 @@
 
   async function applyToPage(settings) {
     const tab = await activeTab();
+    const { loaded } = await inspectPage(tab);
     try {
       await webext.scripting.removeCSS({ target: { tabId: tab.id }, files: ["/src/highlight.css"] });
     } catch (_) {
@@ -208,11 +238,7 @@
     await webext.scripting.insertCSS({ target: { tabId: tab.id }, files: ["/src/highlight.css"] });
     await webext.scripting.executeScript({
       target: { tabId: tab.id },
-      files: [
-        "/src/generated/company-names.js",
-        "/src/generated/comtext-pairs.js", "/src/generated/lexicon-pairs.js",
-        "/src/dialect-data.js", "/src/capital-exonyms.js", "/src/loanword-spellings.js", "/src/converter.js", "/src/content.js"
-      ]
+      files: missingPageScripts(settings, loaded)
     });
     const results = await webext.scripting.executeScript({
       target: { tabId: tab.id },
@@ -289,7 +315,6 @@
       }
       const settings = await settingsFromForm();
       await saveSiteRule(settings);
-      await registerSite(currentSite);
       await runApply(settings);
       setStatus("siteRemembered", { site: currentSite.hostname }, "success");
     }).catch(async (error) => {

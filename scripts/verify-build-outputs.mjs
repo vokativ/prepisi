@@ -5,7 +5,14 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const buildRoot = path.join(root, "build");
 const targets = ["chromium", "edge", "firefox", "safari"];
-const requiredEntries = ["manifest.json", "src", "assets", "PRIVACY.md", "ATTRIBUTIONS.md", "LICENSE"];
+const requiredEntries = [
+  "manifest.json", "src", "assets", "PRIVACY.md", "ATTRIBUTIONS.md", "LICENSE",
+  path.join("src", "generated", "dialect-packed.js")
+];
+// The packed table replaces the raw rows in the shipped extension.
+const absentEntries = [
+  path.join("src", "generated", "comtext-pairs.js"), path.join("src", "generated", "lexicon-pairs.js")
+];
 const packageVersion = JSON.parse(
   await fs.readFile(path.join(root, "package.json"), "utf8")
 ).version;
@@ -38,6 +45,16 @@ for (const target of targets) {
     } catch (e) {
       console.error(`[FAIL] Target build/${target} missing entry: ${entry}`);
       errors++;
+    }
+  }
+
+  for (const entry of absentEntries) {
+    const present = await fs.access(path.join(targetDir, entry)).then(() => true, () => false);
+    if (present) {
+      console.error(`[FAIL] Target build/${target} ships the raw dialect rows: ${entry}`);
+      errors++;
+    } else {
+      totalChecked++;
     }
   }
 

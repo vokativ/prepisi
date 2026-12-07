@@ -50,10 +50,34 @@ differ only by `version` (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).
 - `data/jat-discovery/blocked.json` grows from 1 to 180 reviewed rejections and
   now applies to every generated source, with an optional `scope: "surface"`
   that rejects one inflected row but keeps its lemma relation.
-- Per-tab memory of a converted page is higher than in 1.0.0 because of the
-  larger lexicon (about 4 MB more with a dialect target, about 1.3 MB more for
-  script-only conversion, measured on a 205 KB test page). Reduction options are
-  ranked in [`research/MEMORY_FOOTPRINT.md`](research/MEMORY_FOOTPRINT.md).
+- Memory per converted tab is lower than in 1.0.0 although the lexicon is about
+  eight times larger (Chrome 158, 205 KB test page, retained V8 heap after
+  apply, median of 5 runs): script-only 3.51 to 1.04 MB, Ijekavian 2.83 to
+  1.67 MB, Cyrillic plus Ijekavian 3.48 to 1.92 MB (dialect figures include
+  0.30 MB of typed arrays). The same page with the 1.1.0 data but without these
+  changes needed 5.65, 6.86 and 7.95 MB. Firefox JS zone after apply (measured
+  with caveats): 2.44 to 1.58 MB script-only, 1.97 to 1.08 MB Ijekavian. Method
+  and tables in [`research/MEMORY_FOOTPRINT.md`](research/MEMORY_FOOTPRINT.md).
+  How:
+  - The content script no longer keeps the converted text of every node (a
+    32-bit fingerprint is enough to recognise its own output) and no longer
+    holds a strong list of converted nodes. Appending and removing 2,000
+    paragraphs on a dynamic page used to leave 4,041 detached nodes and 6.4 MB
+    behind; it now leaves 0.11 MB and no nodes. Restore walks the live document
+    instead.
+  - The dialect data ships as a compact packed table
+    (`src/generated/dialect-packed.js`, front-coded forms and delta-coded group
+    rows, about 370 KB) built by `npm run build:packed` and checked by
+    `test/dialect-packed.test.js`, instead of the raw lexicon rows.
+  - Script-only (Latin/Cyrillic) tabs do not load the dialect data at all. The
+    popup injects only the files that are missing in the tab, and both the
+    remembered-site registration and the Firefox background injection follow the
+    stored rule, so a script-only rule never loads dialect data.
+- Package size: the Chromium/Edge zip is 197,971 bytes (1.0.0: 150,382) and
+  `build/chromium` is 729,059 bytes unpacked (1.0.0: 512,154). The raw lexicon
+  rows (1.22 MB) stay in the repository as build input and are no longer
+  packaged. Per-tab injection of a script-only page takes about 47 ms instead of
+  76 ms.
 
 ### Fixed
 
@@ -62,6 +86,14 @@ differ only by `version` (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).
   vijeće iskustvo` and `Pogledajte video` became `Pogledajte vidio`. `nego`,
   `podne` and the comparative `veće` now stay, the council `veće` and `video`
   convert only in their marked reading (context rules above).
+- Names that are also common words keep their spelling: `Vera`, `Levi` and `Bela`
+  (and the other forms of `vera`/`bela`), written with a capital mid-sentence or
+  followed by a capitalised surname, no longer become `Vjera`, `Lijevi` or
+  `Bijela` (`Vera Jovanović`, `Primo Levi`, `Bela Bartok`); lower-case use and
+  `Bela kuća` still convert. `mesni`, `mesna` and the other forms stay "of
+  meat" (`mesne prerađevine`) and become `mjesni`/`mjesna` only before a
+  local-administration noun (`mesna zajednica` becomes `mjesna zajednica`).
+  Rules in `docs/DIALECT_DATA.md`.
 - Reviewed blocks keep the larger 1.1.0 lexicon from rewriting other words: the
   numeral `sedam`, `veče`, `test` (`testa`, `testu`, `testom`, `testima`), `uvreda`
   (`uvrede`, `uvredi`), `plesni`, `svete` and the pronoun `njega` (`nega`); the

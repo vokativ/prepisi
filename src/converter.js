@@ -31,10 +31,17 @@
     "š": "ш", "t": "т", "u": "у", "v": "в", "z": "з", "ź": "з́", "ž": "ж"
   });
 
-  let dialectData = root.PrepisiDialectData;
-  if (!dialectData && typeof module !== "undefined" && module.exports) {
-    // Node-based checks load the same browser data file without bundling.
-    dialectData = require("./dialect-data.js");
+  // Resolved at use time, not load time: script-only tabs do not load the
+  // dialect files, and the popup may inject them after this file ran.
+  let dialectData = null;
+  function resolveDialectData() {
+    if (dialectData) return dialectData;
+    dialectData = root.PrepisiDialectData || null;
+    if (!dialectData && typeof module !== "undefined" && module.exports) {
+      // Node-based checks load the same browser data file without bundling.
+      dialectData = require("./dialect-data.js");
+    }
+    return dialectData;
   }
 
   let companyData = root.PrepisiCompanyNames;
@@ -141,35 +148,31 @@
 
   const DIALECTS = Object.freeze(["ekavian", "ijekavian", "ikavian"]);
 
-  // Built on the first conversion that targets a dialect (or first read of the
-  // exported DIALECT_* data): script-only use never pays for it. With the
-  // reviewed data file the index is the one dialect-data.js already built and
-  // validated; the legacy fallback builds its own.
-  let dialectState = null;
-  function getDialectState() {
-    if (dialectState) return dialectState;
-    if (dialectData) {
-      dialectState = {
-        groups: dialectData.GROUPS,
-        index: dialectData.INDEX,
-        // Input-only Ijekavian spellings (alias -> group index) validated by
-        // dialect-data.js. They are read like an Ijekavian form but never emitted.
-        aliases: new Map(dialectData.INPUT_ALIASES)
-      };
-      return dialectState;
-    }
-    const index = Object.fromEntries(DIALECTS.map((dialect) => [dialect, new Map()]));
-    LEGACY_DIALECT_GROUPS.forEach((forms, groupIndex) => {
-      forms.forEach((form, dialectIndex) => {
-        if (!form) return;
-        const map = index[DIALECTS[dialectIndex]];
-        const current = map.get(form);
-        if (current === undefined || current === groupIndex) map.set(form, groupIndex);
-        else map.set(form, null);
+  // The reviewed data file (dialect-data.js) resolves the word in its own,
+  // lazily built table: script-only use never pays for it. Its input aliases
+  // read like Ijekavian forms but are never emitted. Only the legacy fallback
+  // (no data file) builds an index here.
+  let legacyIndex = null;
+  function lookupDialectForm(lower, dialectIndex) {
+    const data = resolveDialectData();
+    if (data) return data.lookup(lower, dialectIndex);
+    if (!legacyIndex) {
+      legacyIndex = Object.fromEntries(DIALECTS.map((dialect) => [dialect, new Map()]));
+      LEGACY_DIALECT_GROUPS.forEach((forms, groupIndex) => {
+        forms.forEach((form, column) => {
+          if (!form) return;
+          const map = legacyIndex[DIALECTS[column]];
+          const current = map.get(form);
+          if (current === undefined || current === groupIndex) map.set(form, groupIndex);
+          else map.set(form, null);
+        });
       });
-    });
-    dialectState = { groups: LEGACY_DIALECT_GROUPS, index, aliases: new Map() };
-    return dialectState;
+    }
+    for (const dialect of DIALECTS) {
+      const candidate = legacyIndex[dialect].get(lower);
+      if (candidate !== undefined && candidate !== null) return LEGACY_DIALECT_GROUPS[candidate][dialectIndex] || null;
+    }
+    return null;
   }
 
   const DEFAULT_PROTECTED_TERMS = Object.freeze([
@@ -647,24 +650,9 @@
   }
 
   function convertDialectLatin(word, targetDialect) {
-    if (!DIALECTS.includes(targetDialect)) return word;
-    const { groups, index, aliases } = getDialectState();
-    const lower = word.toLocaleLowerCase("sr");
-    let groupIndex;
-    for (const dialect of DIALECTS) {
-      const candidate = index[dialect].get(lower);
-      if (candidate !== undefined && candidate !== null) {
-        groupIndex = candidate;
-        break;
-      }
-    }
-    if (groupIndex === undefined) {
-      groupIndex = aliases.get(lower);
-      // An alias is already Ijekavian; it is left alone rather than rewritten
-      // to the group's canonical spelling.
-      if (groupIndex === undefined || targetDialect === "ijekavian") return word;
-    }
-    const target = groups[groupIndex][DIALECTS.indexOf(targetDialect)];
+    const dialectIndex = DIALECTS.indexOf(targetDialect);
+    if (dialectIndex < 0) return word;
+    const target = lookupDialectForm(word.toLocaleLowerCase("sr"), dialectIndex);
     return target ? applyCase(word, target) : word;
   }
 
@@ -1099,6 +1087,67 @@
     return verb !== undefined && COUNCIL_VERB_RE.test(verb);
   }
 
+  // Given names and surnames that spell like an Ekavian common word: Vera
+  // (vjera), Levi (lijevi), Bela (bijela). Lower-case and ALL CAPS forms are the
+  // common word. A capitalised form is a name when it is mid-sentence, or opens
+  // a sentence and a capitalised word (the surname) follows: "Primo Levi",
+  // "Vera Jovanović", "Levi Strauss", "Bela Bartok". "Vera je došla." and
+  // "Levi bok boli." open a sentence with the common word and still convert.
+  function decideGivenName(context) {
+    if (!/^\p{Lu}\p{Ll}/u.test(context.word)) return true;
+    if (!context.sentenceStart) return false;
+    return !/^\p{Lu}/u.test(context.rawAfter[0] ?? "");
+  }
+
+  // Nouns that make a capitalised Bela/Beli/... the adjective "white" even
+  // when the phrase is written with capitals (Bela kuća, Bela garda, Bela knjiga).
+  const WHITE_NOUN_RE = /^(?:kuć|kuci|kući|gard|armij|knjig|rusij)/u;
+
+  // Bela is the Hungarian first name; its oblique forms (Bele, Belu, Beli,
+  // Belom) are also common adjectives, so they stay only before a capitalised
+  // word ("Bele Bartoka", "Belom Lugosiju"), never after the common nouns
+  // above or on their own.
+  function decideBelaName(context) {
+    if (!/^\p{Lu}\p{Ll}/u.test(context.word)) return true;
+    if (WHITE_NOUN_RE.test(context.after[0] ?? "")) return true;
+    if (/^\p{Lu}/u.test(context.rawAfter[0] ?? "")) return false;
+    return toLatinLower(context.word) !== "bela" || context.sentenceStart;
+  }
+
+  // mesni/mesna/... is "of meat" (mesne prerađevine, mesni narezak) in Serbian
+  // and "local" (mjesni) only before an administrative noun: mesna zajednica,
+  // mesni odbor, mesni narodni odbor, mesna samouprava, ...
+  const LOCAL_NOUN_RE = new RegExp(
+    "^(?:zajednic\\p{L}*|odbor\\p{L}*|kancelarij\\p{L}*|ured(?:a|u|om|i|e|ima)?|"
+    + "sud(?:a|u|om|ovi|ova|ove|ovima)?|groblj\\p{L}*|organizacij\\p{L}*|samouprav\\p{L}*|"
+    + "vlast|vlasti|vlašću|vlastima|stanovništv\\p{L}*|prilik(?:e|a|u|i|ama)|crkv\\p{L}*)$", "u");
+  // Adjectives and conjunctions that may stand between "mesni" and the noun.
+  const LOCAL_FILLER_RE = new RegExp(
+    "^(?:i|ili|te|narodn\\p{L}*|opštinsk\\p{L}*|općinsk\\p{L}*|gradsk\\p{L}*|seosk\\p{L}*|"
+    + "sresk\\p{L}*|okružn\\p{L}*|republičk\\p{L}*|pokrajinsk\\p{L}*|regionaln\\p{L}*|"
+    + "partijsk\\p{L}*|sindikaln\\p{L}*|izvršn\\p{L}*|upravn\\p{L}*|vojn\\p{L}*|sudsk\\p{L}*)$", "u");
+
+  function decideLocalMesni(context) {
+    for (const word of context.after.slice(0, 3)) {
+      if (LOCAL_NOUN_RE.test(word)) return true;
+      if (!LOCAL_FILLER_RE.test(word)) return false;
+    }
+    return false;
+  }
+
+  for (const form of ["vera", "vere", "veri", "veru", "verom", "vero", "levi"]) {
+    HOMOGRAPH_CONTEXT_RULES.set(form, Object.freeze({ decide: decideGivenName }));
+  }
+  for (const form of ["bela", "bele", "beli", "belu", "belom"]) {
+    HOMOGRAPH_CONTEXT_RULES.set(form, Object.freeze({ decide: decideBelaName }));
+  }
+  for (const form of [
+    "mesni", "mesna", "mesne", "mesnih", "mesnim", "mesnima", "mesnoj", "mesnu", "mesnog",
+    "mesnoga", "mesnom", "mesnome", "mesnomu", "mesno"
+  ]) {
+    HOMOGRAPH_CONTEXT_RULES.set(form, Object.freeze({ decide: decideLocalMesni }));
+  }
+
   // The words of the same clause around a span (nearest first), lowercase Latin
   // in `before`/`after` and as written in `rawBefore`/`rawAfter`.
   function clauseNeighbours(text, start, end, count) {
@@ -1252,9 +1301,9 @@
     normaliseOptions,
     DEFAULT_PROTECTED_TERMS,
     DEFAULT_CASE_SENSITIVE_TERMS,
-    get DIALECT_GROUPS() { return getDialectState().groups; },
-    get DIALECT_FAMILIES() { return dialectData?.FAMILIES || Object.freeze([]); },
-    get DIALECT_SOURCES() { return dialectData?.SOURCES || Object.freeze({}); }
+    get DIALECT_GROUPS() { return resolveDialectData()?.GROUPS || LEGACY_DIALECT_GROUPS; },
+    get DIALECT_FAMILIES() { return resolveDialectData()?.FAMILIES || Object.freeze([]); },
+    get DIALECT_SOURCES() { return resolveDialectData()?.SOURCES || Object.freeze({}); }
   });
 
   root.PrepisiConverter = api;

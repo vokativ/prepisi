@@ -310,13 +310,34 @@
   const DIALECT_NAMES = ["ekavian", "ijekavian", "ikavian"];
 
   // The merged groups, their lookup index and the validation results are
-  // built once, on first access to GROUPS, INPUT_ALIASES, SOURCES or INDEX.
-  // Script-only conversion never touches them, so the page does not pay for
-  // the ~30,000 lexicon pairs. In Node the generated data files are required
-  // here too, so loading this module stays cheap.
+  // built once, on first access to GROUPS, INPUT_ALIASES, SOURCES, INDEX or
+  // lookup(). Script-only conversion never touches them, so the page does not
+  // pay for the ~30,000 lexicon pairs. In Node the generated data files are
+  // required here too, so loading this module stays cheap.
+  //
+  // In the browser the extension ships generated/dialect-packed.js instead of
+  // the raw rows. When root.PrepisiPackedDialect is present it is used as is:
+  // the merge in buildRaw() was done at build time (scripts/build-dialect-packed.mjs
+  // runs it in Node) and lookups read the packed table. In Node the raw rows
+  // are used when they exist next to this file; a packaged extension tree
+  // ships only the packed table, which is then required instead.
   let built = null;
   function build() {
     if (built) return built;
+    let packed = root.PrepisiPackedDialect;
+    if (!packed && !root.PrepisiLexiconData && typeof module !== "undefined" && module.exports) {
+      try {
+        require.resolve("./generated/lexicon-pairs.js");
+      } catch (error) {
+        if (error.code !== "MODULE_NOT_FOUND") throw error;
+        packed = require("./generated/dialect-packed.js");
+      }
+    }
+    built = packed ? buildPacked(packed) : buildRaw();
+    return built;
+  }
+
+  function buildRaw() {
     let comtextData = root.PrepisiComtextData;
     if (!comtextData && typeof module !== "undefined" && module.exports) {
       comtextData = require("./generated/comtext-pairs.js");
@@ -456,18 +477,237 @@
         addedPairs: lexiconGroups.length
       }) : null
     });
-    built = { GROUPS, INDEX, INPUT_ALIASES, SOURCES };
-    return built;
+
+    // Target form of the group that `lower` names in dialect column
+    // `dialectIndex`, or null. The first dialect column that names exactly one
+    // group wins; an input alias is read as Ijekavian, so it resolves to its
+    // group for the other dialects and is never rewritten for Ijekavian.
+    function lookup(lower, dialectIndex) {
+      let groupIndex;
+      for (let column = 0; column < 3; column += 1) {
+        const candidate = INDEX[DIALECT_NAMES[column]].get(lower);
+        if (candidate !== undefined && candidate !== null) {
+          groupIndex = candidate;
+          break;
+        }
+      }
+      if (groupIndex === undefined) {
+        groupIndex = resolvedAliases.get(lower);
+        if (groupIndex === undefined || dialectIndex === 1) return null;
+      }
+      return GROUPS[groupIndex][dialectIndex] || null;
+    }
+
+    return { GROUPS, INDEX, INPUT_ALIASES, SOURCES, lookup };
+  }
+
+  // The packed table (src/generated/dialect-packed.js) holds, instead of the
+  // merged rows: a blob of every distinct form, sorted by code unit and
+  // front-coded in blocks of 2 ** blockShift forms, with the letters č ć š ž đ
+  // stored as the unused Latin-1 letters ç æ ß þ ð so that the string stays
+  // one-byte. A record is a prefix-length character (code 60 + the number of
+  // leading characters shared with the previous form; 0 for the first form of
+  // a block), the rest of the form, and "," (or ";" after the last record of a
+  // block); blockStart[block] is where a block starts. gid[i] is the group
+  // that form i names (0xFFFF: none, which includes forms that are ambiguous in
+  // every column); groupForms[group * 3 + column] the form id of the group's
+  // form in that column (0xFFFF: no such form); aliases the [alias, group]
+  // input aliases. scripts/build-dialect-packed.mjs writes the layout.
+  const NONE = 0xffff;
+  const PREFIX_BASE = 60;
+  const RECORD_END = 44; // ","
+  const BLOCK_END = 59; // ";"
+  const UNPACK_LETTERS = Object.freeze([[0xe7, 0x10d], [0xe6, 0x107], [0xdf, 0x161], [0xfe, 0x17e], [0xf0, 0x111]]);
+
+  // The lower-case word in the table's encoding, or null when it holds a
+  // letter that no packed form can contain.
+  function packKey(lower) {
+    let out = null;
+    for (let i = 0; i < lower.length; i += 1) {
+      const code = lower.charCodeAt(i);
+      if (code < 128) {
+        if (out !== null) out += lower[i];
+        continue;
+      }
+      let packed;
+      switch (code) {
+        case 0x10d: packed = "\u00e7"; break;
+        case 0x107: packed = "\u00e6"; break;
+        case 0x161: packed = "\u00df"; break;
+        case 0x17e: packed = "\u00fe"; break;
+        case 0x111: packed = "\u00f0"; break;
+        default: return null;
+      }
+      if (out === null) out = lower.slice(0, i);
+      out += packed;
+    }
+    return out === null ? lower : out;
+  }
+
+  function buildPacked(packed) {
+    const { blob, blockShift, blockStart, gid, groupForms } = packed;
+    const aliasMap = new Map(packed.aliases);
+    const blockSize = 1 << blockShift;
+    const blockCount = blockStart.length;
+    const unpackCode = new Uint16Array(256);
+    for (let code = 0; code < 256; code += 1) unpackCode[code] = code;
+    for (const [from, to] of UNPACK_LETTERS) unpackCode[from] = to;
+    const scratch = new Uint16Array(packed.maxFormLength);
+
+    // The id of the form equal to `key` (in the table's encoding), or -1.
+    // Binary search over the first form of each block, then one pass through
+    // the block that can hold the key. Nothing is allocated: the pass compares
+    // the key with the records in place. `matched` is how many leading
+    // characters the key shares with the record just read, and every record
+    // read so far is smaller than the key. A record sharing more than
+    // `matched` characters with its predecessor therefore still differs from
+    // the key at `matched`, in the same direction; one sharing fewer is larger
+    // than the key, which ends the search.
+    function findForm(key) {
+      const keyLength = key.length;
+      if (keyLength === 0) return -1;
+      let low = 0;
+      let high = blockCount - 1;
+      let block = -1;
+      while (low <= high) {
+        const middle = (low + high) >>> 1;
+        const head = blockStart[middle] + 1;
+        let order = 0;
+        let i = 0;
+        for (; i < keyLength; i += 1) {
+          const code = blob.charCodeAt(head + i);
+          if (code === RECORD_END || code === BLOCK_END) {
+            order = -1; // the first form is a proper prefix of the key
+            break;
+          }
+          order = code - key.charCodeAt(i);
+          if (order !== 0) break;
+        }
+        if (i === keyLength && order === 0) {
+          const code = blob.charCodeAt(head + i);
+          if (code === RECORD_END || code === BLOCK_END) return middle << blockShift;
+          order = 1; // the key is a proper prefix of the first form
+        }
+        if (order < 0) {
+          block = middle;
+          low = middle + 1;
+        } else {
+          high = middle - 1;
+        }
+      }
+      if (block < 0) return -1;
+
+      let position = blockStart[block];
+      let id = block << blockShift;
+      const end = Math.min(id + blockSize, packed.count);
+      let matched = 0;
+      for (; id < end; id += 1) {
+        const shared = blob.charCodeAt(position) - PREFIX_BASE;
+        position += 1;
+        if (shared === matched) {
+          for (;;) {
+            const code = blob.charCodeAt(position);
+            if (code === RECORD_END || code === BLOCK_END) {
+              if (matched === keyLength) return id;
+              break; // the record is a proper prefix of the key: smaller
+            }
+            if (matched === keyLength) return -1; // the key is a proper prefix of the record
+            const order = code - key.charCodeAt(matched);
+            if (order > 0) return -1;
+            if (order < 0) break; // smaller; the rest of the record does not matter
+            matched += 1;
+            position += 1;
+          }
+        } else if (shared < matched) {
+          return -1;
+        }
+        for (let code = blob.charCodeAt(position); code !== RECORD_END && code !== BLOCK_END; code = blob.charCodeAt(position)) position += 1;
+        position += 1;
+      }
+      return -1;
+    }
+
+    // The form with the given id, in the dialect's own letters.
+    function formAt(id) {
+      let position = blockStart[id >>> blockShift];
+      let skip = id & (blockSize - 1);
+      let length = 0;
+      for (;;) {
+        length = blob.charCodeAt(position) - PREFIX_BASE;
+        position += 1;
+        for (let code = blob.charCodeAt(position); code !== RECORD_END && code !== BLOCK_END; code = blob.charCodeAt(position)) {
+          scratch[length] = code;
+          length += 1;
+          position += 1;
+        }
+        position += 1;
+        if (skip === 0) break;
+        skip -= 1;
+      }
+      for (let i = 0; i < length; i += 1) scratch[i] = unpackCode[scratch[i]];
+      return String.fromCharCode.apply(null, scratch.subarray(0, length));
+    }
+
+    function lookup(lower, dialectIndex) {
+      let groupIndex = NONE;
+      const key = packKey(lower);
+      if (key !== null) {
+        const id = findForm(key);
+        if (id >= 0) groupIndex = gid[id];
+      }
+      if (groupIndex === NONE) {
+        const aliased = aliasMap.get(lower);
+        if (aliased === undefined || dialectIndex === 1) return null;
+        groupIndex = aliased;
+      }
+      const targetId = groupForms[groupIndex * 3 + dialectIndex];
+      return targetId === NONE ? null : formAt(targetId);
+    }
+
+    // Rebuilt on demand only: the converter never needs the rows.
+    let groups = null;
+    const sources = Object.freeze({
+      curatedFamilies: FAMILIES.length,
+      inputAliases: Object.freeze({ resolved: aliasMap.size, unresolved: Object.freeze([]) }),
+      packed: Object.freeze({ forms: packed.count, groups: packed.groups, sourceHash: packed.sourceHash })
+    });
+    return {
+      get GROUPS() {
+        if (!groups) {
+          const rows = new Array(packed.groups);
+          for (let group = 0; group < rows.length; group += 1) {
+            const row = new Array(3);
+            for (let column = 0; column < 3; column += 1) {
+              const id = groupForms[group * 3 + column];
+              row[column] = id === NONE ? null : formAt(id);
+            }
+            rows[group] = Object.freeze(row);
+          }
+          groups = Object.freeze(rows);
+        }
+        return groups;
+      },
+      get INDEX() {
+        throw new Error("The per-dialect form index is not available from the packed dialect table");
+      },
+      INPUT_ALIASES: Object.freeze(Array.from(aliasMap, ([alias, group]) => Object.freeze([alias, group]))),
+      SOURCES: sources,
+      lookup
+    };
   }
 
   const api = Object.freeze({
     version: "0.9.1",
     FAMILIES,
     get GROUPS() { return build().GROUPS; },
-    // form -> group index (null when ambiguous) per dialect, shared with the converter.
+    // form -> group index (null when ambiguous) per dialect. Not available
+    // when the packed table is in use.
     get INDEX() { return build().INDEX; },
     get INPUT_ALIASES() { return build().INPUT_ALIASES; },
-    get SOURCES() { return build().SOURCES; }
+    get SOURCES() { return build().SOURCES; },
+    // lookup(lowerCaseWord, 0 | 1 | 2): the word's form in the target dialect
+    // column (ekavian, ijekavian, ikavian), or null when it has none.
+    lookup(lower, dialectIndex) { return build().lookup(lower, dialectIndex); }
   });
 
   root.PrepisiDialectData = api;

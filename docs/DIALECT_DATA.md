@@ -57,6 +57,7 @@ exposes jat on the surface.
 | `research/generated/country-demonym-audit.json` | Full srLex/hrLex evidence report | Exact paradigms, frequency, POS, compatible slots, and explicit corpus gaps |
 | `src/generated/comtext-pairs.js` | Generated aligned-corpus observations | Secondary evidence; not a closed dictionary |
 | `src/generated/lexicon-pairs.js` | Generated inflected runtime rows and input aliases | Derived from relation inputs plus srLex/hrLex morphology |
+| `src/generated/dialect-packed.js` | The merged groups and input aliases packed for the browser: front-coded form blob plus delta-coded group rows (about 370 KB, 68 KB gzipped) | Derived from the two files above by `npm run build:packed`; the extension ships it instead of both raw row files |
 | `data/rsj-2011/lemmas.json` | RSJ 2011 reference list: 3,469 lemma pairs with the RSJ page of the head line and the printed grammatical hints | Cited reference, no dictionary text; every pair was confirmed or generated from open sources. Feeds Tier A and Tier B below |
 | `research/generated/rsj-tiers.json` | Build report for the RSJ tiers | Per-tier counts and drop reasons, Tier C sizing and 30 sample pairs, module sizes; rewritten by `npm run build:lexicons` |
 | `research/generated/*.csv` | Reproducible worklists and reports | Not durable decisions except for designated review columns before import |
@@ -249,8 +250,14 @@ Then run:
 
 ```text
 npm run build:lexicons
+npm run build:packed
 npm run check
 ```
+
+`build:packed` regenerates `src/generated/dialect-packed.js` from `src/dialect-data.js`, so it
+must follow every `build:lexicons` or `build:comtext` run (`npm run build:data` does both).
+It is deterministic, fails if a form or group no longer fits the 16-bit ids, and
+`test/dialect-packed.test.js` fails while the file is stale or differs from the raw rows.
 
 The builder matches equal morphosyntactic descriptions in srLex and hrLex. A slot
 with one form on each side, or one unique jat-compatible pair, is paired directly.
@@ -314,6 +321,27 @@ that sees the clause neighbours, the surrounding text and the casing:
   `nadzornim`, ...) or noun (`član veća`, `sednica veća`), mid-sentence `Veće`, or
   before a council verb (`Veće je odlučilo`). The comparative (`veće iskustvo`, `sve
   veće`, `veću kuću`) is the same word in every dialect and stays.
+
+Names and one more common word are gated the same way:
+
+- `Vera` (`Vjera`), `Levi` (`Lijevi`) and `Bela` (`Bijela`) are also first names and
+  surnames (`Vera Jovanović`, `Primo Levi`, `Levi Strauss`, `Bela Bartok`). The forms
+  `vera`, `vere`, `veri`, `veru`, `verom`, `vero`, `levi`, `bela` stay as written when
+  they are capitalised and mid-sentence, or open a sentence and a capitalised word
+  follows. Lower-case and ALL CAPS forms are the common word and convert (`moja
+  vera`, `levi bok`, `Vera je velika.`). The oblique forms `Bele`, `Belu`, `Beli`,
+  `Belom` are common adjectives and stay only before a capitalised word (`Koncert
+  Bele Bartoka`, `Beli Manastir`). A capitalised `Bela` before `kuća`, `garda`,
+  `armija`, `knjiga` or `Rusija` is still "white" and converts (`Bela kuća` →
+  `Bijela kuća`). Place names such as `Bela Crkva` and `Bela Palanka` therefore stay
+  unchanged, which is accepted because they are proper names.
+- `mesni`, `mesna`, `mesne`, `mesnih`, ... (14 forms) mean "of meat" in Serbian
+  (`mesne prerađevine`, `mesni narezak`, `mesna industrija`) and stay unchanged.
+  They become `mjesni`, ... only when a local-administration noun follows, directly
+  or after an adjective or `i`/`ili` (`mesni narodni odbor`, `mesni i opštinski
+  odbori`): `zajednica`, `odbor`, `kancelarija`, `ured`, `sud`, `groblje`,
+  `organizacija`, `samouprava`, `vlast`, `stanovništvo`, `prilike`, `crkva`, in any
+  case. The word before is not consulted (`zajednica mesnih prerađivača`).
 
 The opposite direction is unaffected: `vijeće`, `ljeti` and `svijetom` are not
 homographs and always convert to `veće`, `leti` and `svetom`. The per-form rules

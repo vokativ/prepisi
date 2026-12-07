@@ -74,7 +74,7 @@ test("Firefox MV3 event page injects ordered scripts only for a remembered rule"
     target: { tabId: 7 }, files: ["src/highlight.css"]
   }]);
   assert.deepEqual(JSON.parse(JSON.stringify(remembered.calls.scripts[0].files)),
-    Array.from(persistence.CONTENT_SCRIPTS));
+    Array.from(persistence.BASE_CONTENT_SCRIPTS));
   assert.deepEqual(remembered.calls.diagnostics.map((entry) => entry.stage), [
     "background-start", "navigation-completed", "permission-checked",
     "css-inserted", "scripts-executed"
@@ -93,4 +93,21 @@ test("Firefox MV3 event page injects ordered scripts only for a remembered rule"
   assert.deepEqual(forgotten.calls.diagnostics.map((entry) => entry.stage), [
     "background-start", "navigation-completed", "rule-missing"
   ]);
+});
+
+test("Firefox event page picks the file list from the stored rule at injection time", async () => {
+  const files = async (rule) => {
+    const background = backgroundWithRules({ "rts.rs": rule });
+    await background.listener({ tabId: 3, frameId: 0, url: "https://www.rts.rs/lat/vesti.html" });
+    return JSON.parse(JSON.stringify(background.calls.scripts[0].files));
+  };
+  const dialectFiles = ["src/generated/dialect-packed.js", "src/dialect-data.js"];
+  const scriptOnly = await files({ targetScript: "latin", targetDialect: "original" });
+  const ijekavian = await files({ targetScript: "latin", targetDialect: "ijekavian" });
+  for (const file of dialectFiles) {
+    assert.equal(scriptOnly.includes(file), false, file);
+    assert.ok(ijekavian.indexOf(file) > -1 && ijekavian.indexOf(file) < ijekavian.indexOf("src/converter.js"), file);
+  }
+  assert.deepEqual(ijekavian, persistence.contentScriptsFor({ targetDialect: "ijekavian" }));
+  assert.deepEqual(scriptOnly, Array.from(persistence.BASE_CONTENT_SCRIPTS));
 });

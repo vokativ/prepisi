@@ -13,6 +13,12 @@ const runtimeEntries = Object.freeze([
   "src", "assets", "_locales", "PRIVACY.md", "ATTRIBUTIONS.md", "LICENSE"
 ]);
 
+// The extension loads src/generated/dialect-packed.js instead of the raw rows
+// (see scripts/build-dialect-packed.mjs), so the raw rows are not shipped.
+const sourceOnlyFiles = Object.freeze([
+  "src/generated/comtext-pairs.js", "src/generated/lexicon-pairs.js"
+].map((file) => path.join(root, ...file.split("/"))));
+
 function merge(base, overlay) {
   const result = structuredClone(base);
   for (const [key, value] of Object.entries(overlay)) {
@@ -54,7 +60,10 @@ async function build(target) {
   await fs.mkdir(output, { recursive: true });
 
   for (const entry of runtimeEntries) {
-    await fs.cp(path.join(root, entry), path.join(output, entry), { recursive: true });
+    await fs.cp(path.join(root, entry), path.join(output, entry), {
+      recursive: true,
+      filter: (source) => !sourceOnlyFiles.includes(source)
+    });
   }
   await fs.writeFile(path.join(output, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
   console.log(`${target}: ${path.relative(root, output)} (${manifest.version})`);

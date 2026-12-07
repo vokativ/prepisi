@@ -365,6 +365,30 @@ class FirefoxPage extends BasePage {
     return deserialize(result.result);
   }
 
+  // A trusted pointer click on the element (WebDriver actions, not element.click()):
+  // Firefox only lets permissions.request run from real input, not from a script click.
+  async trustedClick(selector) {
+    const point = await this.evaluate(`(() => {
+      const element = document.querySelector(${JSON.stringify(selector)});
+      element.scrollIntoView({ block: "center" });
+      const box = element.getBoundingClientRect();
+      return { x: Math.round(box.left + box.width / 2), y: Math.round(box.top + box.height / 2) };
+    })()`);
+    await this.browser.send("input.performActions", {
+      context: this.context,
+      actions: [{
+        type: "pointer",
+        id: "mouse",
+        parameters: { pointerType: "mouse" },
+        actions: [
+          { type: "pointerMove", x: point.x, y: point.y, origin: "viewport" },
+          { type: "pointerDown", button: 0 },
+          { type: "pointerUp", button: 0 }
+        ]
+      }]
+    });
+  }
+
   async close() {
     await this.browser.send("browsingContext.close", { context: this.context }).catch(() => {});
   }

@@ -23,7 +23,8 @@
       respectForeignLanguageSpans: true,
       localizeCapitals: true
     });
-    if (!persistence.ruleForSite(stored[persistence.STORAGE_KEY], site)) {
+    const rule = persistence.ruleForSite(stored[persistence.STORAGE_KEY], site);
+    if (!rule) {
       await diagnostics?.record("rule-missing", { host: site.key, tabId });
       return;
     }
@@ -39,7 +40,7 @@
     await diagnostics?.record("css-inserted", { host: site.key, tabId });
     const injectionResults = await webext.scripting.executeScript({
       target: { tabId },
-      files: Array.from(persistence.CONTENT_SCRIPTS)
+      files: persistence.contentScriptsFor(rule)
     });
     const acknowledgement = injectionResults?.[0]?.result;
     await diagnostics?.record("scripts-executed", {

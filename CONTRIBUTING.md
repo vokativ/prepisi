@@ -162,8 +162,13 @@ remain self-contained. Regenerate only the part relevant to a change:
   `scripts/build-comtext-data.mjs`, drops pairs listed in
   `data/jat-discovery/blocked.json`, and rewrites `src/generated/comtext-pairs.js`;
 - `npm run build:lexicons` rewrites `src/generated/lexicon-pairs.js`;
+- `npm run build:packed` rewrites `src/generated/dialect-packed.js`, the merged and
+  packed dialect table (front-coded forms, delta-coded group rows) that the extension
+  loads instead of the two raw row files (which are not shipped). Run it after any change to `src/dialect-data.js`,
+  `comtext-pairs.js` or `lexicon-pairs.js`; `test/dialect-packed.test.js` fails while
+  it is stale, and `npm run build:packed -- --check` reports the same without writing;
 - `npm run build:data` imports reviews, refreshes COMtext, repeats jat discovery,
-  and rebuilds the lexicon output;
+  rebuilds the lexicon output and then the packed table;
 - `npm run build:all` creates unpacked Chromium, Firefox, and Safari source trees
   under ignored `build/` directories on any Node-supported platform;
 - `npm run package` creates Chromium and Firefox ZIPs plus a Safari source ZIP on

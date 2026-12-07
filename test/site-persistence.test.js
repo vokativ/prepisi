@@ -159,29 +159,6 @@ test("sports and betting-linked editorial portals retain verified exact hosts", 
   assert.equal(curated.portalForHostname("sportklub.n1info.com"), null);
 });
 
-test("registered site scripts are ordered, local, persistent, and top-frame only", () => {
-  const registration = persistence.registrationFor(
-    persistence.descriptorForUrl("https://www.index.hr/chill/article")
-  );
-  assert.equal(registration.persistAcrossSessions, true);
-  assert.equal(registration.allFrames, undefined);
-  assert.equal(registration.runAt, "document_idle");
-  assert.deepEqual(registration.css, ["src/highlight.css"]);
-  assert.ok(registration.js.indexOf("src/converter.js") < registration.js.indexOf("src/content.js"));
-  assert.ok(registration.js.indexOf("src/content.js") < registration.js.indexOf("src/auto-apply.js"));
-  for (const file of registration.js) {
-    assert.equal(fs.existsSync(path.join(root, file)), true, file);
-    assert.doesNotMatch(file, /^(?:https?:|\/)/u);
-  }
-});
-
-test("registration uses one canonical ID for every explicit alias match", () => {
-  const site = persistence.descriptorForUrl("https://www.rts.rs/lat/");
-  const registration = persistence.registrationFor(site);
-  assert.equal(registration.id, persistence.descriptorForUrl("https://rts.rs/").id);
-  assert.deepEqual(registration.matches, Array.from(site.matches));
-});
-
 test("automatic content script applies only a stored rule for the current hostname", async () => {
   const calls = [];
   const context = vm.createContext({
@@ -234,4 +211,301 @@ test("automatic content script passes localizeCapitals, defaulting to true when 
   const siteRules = { "www.nspm.rs": { targetScript: "cyrillic", targetDialect: "ijekavian" } };
   assert.equal(await run({ siteRules }), true);
   assert.equal(await run({ siteRules, localizeCapitals: false }), false);
+});
+
+// Content-script file lists depend on the rule: script-only sites never load
+// the dialect table.
+test("registered site scripts are ordered, local, persistent, and top-frame only", () => {
+  const site = persistence.descriptorForUrl("https://www.index.hr/chill/article");
+  for (const rule of [
+    { targetScript: "cyrillic", targetDialect: "original" },
+    { targetScript: "latin", targetDialect: "ijekavian" }
+  ]) {
+    const registration = persistence.registrationFor(site, rule);
+    assert.equal(registration.persistAcrossSessions, true);
+    assert.equal(registration.allFrames, undefined);
+    assert.equal(registration.runAt, "document_idle");
+    assert.deepEqual(registration.css, ["src/highlight.css"]);
+    assert.ok(registration.js.indexOf("src/converter.js") < registration.js.indexOf("src/content.js"));
+    assert.ok(registration.js.indexOf("src/content.js") < registration.js.indexOf("src/auto-apply.js"));
+    for (const file of registration.js) {
+      assert.equal(fs.existsSync(path.join(root, file)), true, file);
+      assert.doesNotMatch(file, /^(?:https?:|\/)/u);
+    }
+  }
+});
+
+test("registration uses one canonical ID for every explicit alias match", () => {
+  const site = persistence.descriptorForUrl("https://www.rts.rs/lat/");
+  const registration = persistence.registrationFor(site, { targetDialect: "original" });
+  assert.equal(registration.id, persistence.descriptorForUrl("https://rts.rs/").id);
+  assert.deepEqual(registration.matches, Array.from(site.matches));
+});
+
+test("script-only rules register no dialect files; dialect rules add them before the converter", () => {
+  const site = persistence.descriptorForUrl("https://example.com/");
+  const dialectFiles = ["src/generated/dialect-packed.js", "src/dialect-data.js"];
+  const scriptOnly = persistence.registrationFor(site, {
+    targetScript: "cyrillic", targetDialect: "original"
+  }).js;
+  assert.deepEqual(scriptOnly, Array.from(persistence.BASE_CONTENT_SCRIPTS));
+  for (const file of dialectFiles) assert.equal(scriptOnly.includes(file), false, file);
+  for (const file of ["src/generated/lexicon-pairs.js", "src/generated/comtext-pairs.js"]) {
+    assert.equal(scriptOnly.includes(file), false, file);
+  }
+  for (const dialect of ["ekavian", "ijekavian", "ikavian"]) {
+    const js = persistence.registrationFor(site, { targetScript: "latin", targetDialect: dialect }).js;
+    assert.deepEqual(js.filter((file) => !dialectFiles.includes(file)), scriptOnly);
+    for (const file of dialectFiles) {
+      assert.ok(js.indexOf(file) > -1 && js.indexOf(file) < js.indexOf("src/converter.js"), file);
+    }
+    assert.ok(js.indexOf("src/generated/dialect-packed.js") < js.indexOf("src/dialect-data.js"));
+  }
+});
+
+test("converter resolves dialect data at use time, so files may load after it", () => {
+  const context = vm.createContext({ atob });
+  context.globalThis = context;
+  const load = (file) => vm.runInContext(
+    fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file }
+  );
+  load("src/generated/company-names.js");
+  load("src/converter.js");
+  const options = { targetScript: "latin", targetDialect: "ekavian" };
+  // No dialect files yet: no throw; script conversion still works.
+  assert.equal(context.PrepisiConverter.convertText("svjetlost", options), "svjetlost");
+  assert.equal(context.PrepisiConverter.convertText("Ђак", { targetScript: "latin" }), "Đak");
+  load("src/generated/dialect-packed.js");
+  load("src/dialect-data.js");
+  assert.equal(context.PrepisiConverter.convertText("svjetlost", options), "svetlost");
+  assert.equal(context.PrepisiConverter.convertText("pjesnik", { ...options, targetDialect: "ijekavian" }), "pjesnik");
+});
+
+// Popup harness: the real popup.js against fake DOM, storage, scripting and a
+// per-tab page world that records which files were injected.
+const PAGE_MARKERS = {
+  "src/generated/company-names.js": "PrepisiCompanyNames",
+  "src/generated/dialect-packed.js": "PrepisiPackedDialect",
+  "src/dialect-data.js": "PrepisiDialectData",
+  "src/capital-exonyms.js": "PrepisiCapitalExonyms",
+  "src/loanword-spellings.js": "PrepisiLoanwords",
+  "src/converter.js": "PrepisiConverter",
+  "src/content.js": "__PREPISI__"
+};
+
+async function settle() {
+  for (let index = 0; index < 30; index += 1) await new Promise((resolve) => setImmediate(resolve));
+}
+
+function popupHarness({
+  url = "https://example.com/article", rules = {}, firefox = false,
+  preloaded = [], registered = {}, form = {}
+} = {}) {
+  const state = {
+    injections: [], registrations: { ...registered }, appliedSettings: [],
+    store: { siteRules: JSON.parse(JSON.stringify(rules)) },
+    form: { targetScript: "original", targetDialect: "original", ...form }
+  };
+  const page = vm.createContext({});
+  page.globalThis = page;
+  function installMarker(suppliedFile) {
+    const file = suppliedFile.replace(/^\//u, "");
+    if (file === "src/content.js") {
+      page.__PREPISI__ = {
+        version: "test",
+        getStatus: () => ({ active: state.appliedSettings.length > 0, options: state.appliedSettings.at(-1) || null }),
+        apply: (settings) => {
+          state.appliedSettings.push(settings);
+          return { active: settings.targetScript !== "original" || settings.targetDialect !== "original", changedTextNodes: 1 };
+        }
+      };
+    } else if (PAGE_MARKERS[file]) {
+      page[PAGE_MARKERS[file]] = {};
+    }
+  }
+  for (const file of preloaded) installMarker(file);
+
+  const elements = new Map();
+  const stub = (name) => {
+    if (!elements.has(name)) {
+      elements.set(name, { listeners: {}, checked: false, disabled: false, dataset: {}, textContent: "", className: "",
+        addEventListener(type, listener) { this.listeners[type] = listener; } });
+    }
+    return elements.get(name);
+  };
+  const controls = [stub("control-a"), stub("control-b")];
+  const document = {
+    querySelector(selector) {
+      const checked = /^input\[name='(\w+)'\]:checked$/u.exec(selector);
+      if (checked) return { value: state.form[checked[1]] };
+      const valued = /^input\[name='(\w+)'\]\[value='(.*)'\]$/u.exec(selector);
+      if (valued) return { set checked(on) { if (on) state.form[valued[1]] = valued[2]; } };
+      return stub(selector);
+    },
+    querySelectorAll: () => controls
+  };
+  const scripting = {
+    insertCSS: async () => undefined,
+    removeCSS: async () => undefined,
+    async executeScript({ files, func, args }) {
+      if (files) {
+        state.injections.push(Array.from(files));
+        for (const file of files) installMarker(file);
+        return [{ result: undefined }];
+      }
+      const run = vm.runInContext(`(${func.toString()})`, page);
+      return [{ result: await run(...(args || [])) }];
+    }
+  };
+  if (!firefox) {
+    scripting.registerContentScripts = async (list) => {
+      for (const entry of list) {
+        if (state.registrations[entry.id]) throw new Error(`duplicate ${entry.id}`);
+        state.registrations[entry.id] = entry;
+      }
+    };
+    scripting.unregisterContentScripts = async ({ ids }) => {
+      for (const id of ids) {
+        if (!state.registrations[id]) throw new Error("not registered");
+        delete state.registrations[id];
+      }
+    };
+  }
+  const webext = {
+    runtime: {
+      getManifest: () => (firefox ? { browser_specific_settings: { gecko: {} } } : {}),
+      openOptionsPage() {}
+    },
+    storage: { local: {
+      get: async (defaults) => ({ ...defaults, ...JSON.parse(JSON.stringify(state.store)) }),
+      set: async (values) => Object.assign(state.store, JSON.parse(JSON.stringify(values)))
+    } },
+    tabs: { query: async () => [{ id: 1, url }] },
+    permissions: { contains: async () => true, request: async () => true, remove: async () => true },
+    scripting
+  };
+  const context = vm.createContext({
+    document,
+    PrepisiWebExt: webext,
+    PrepisiSitePersistence: persistence,
+    PrepisiUI: {
+      DEFAULT_SCRIPT: "latin",
+      translate: (script, key) => key,
+      applyStaticText() {},
+      normaliseScript: (script) => script || "latin"
+    }
+  });
+  context.globalThis = context;
+  vm.runInContext(fs.readFileSync(path.join(root, "src/popup/popup.js"), "utf8"), context);
+  const site = persistence.descriptorForUrl(url);
+  return {
+    state,
+    page,
+    site,
+    registeredJs: () => state.registrations[site.id]?.js,
+    storedRule: () => state.store.siteRules[site.key],
+    remember: () => stub("#remember-site"),
+    async opened() { await settle(); },
+    async choose(values) {
+      Object.assign(state.form, values);
+      controls[0].listeners.change();
+      await settle();
+    },
+    async rememberToggle(on) {
+      const checkbox = stub("#remember-site");
+      checkbox.checked = on;
+      checkbox.listeners.change();
+      await settle();
+    }
+  };
+}
+
+// Popup injections use extension-root paths with a leading slash (Firefox
+// resolves relative paths against the popup page).
+const slashed = (files) => files.map((file) => `/${file}`);
+const DIALECT_FILES = ["/src/generated/dialect-packed.js", "/src/dialect-data.js"];
+
+test("popup on a fresh tab injects dialect files only for a dialect, once, and never webext/auto-apply", async () => {
+  const popup = popupHarness();
+  await popup.opened();
+  await popup.choose({ targetScript: "latin", targetDialect: "ijekavian" });
+  assert.deepEqual(popup.state.injections, [[
+    "/src/generated/company-names.js", ...DIALECT_FILES, "/src/capital-exonyms.js",
+    "/src/loanword-spellings.js", "/src/converter.js", "/src/content.js"
+  ]]);
+  // Switching to Cyrillic: everything is loaded; only the controller guard runs.
+  await popup.choose({ targetScript: "cyrillic", targetDialect: "original" });
+  assert.deepEqual(popup.state.injections[1], ["/src/content.js"]);
+  assert.equal(popup.state.appliedSettings.at(-1).targetScript, "cyrillic");
+});
+
+test("popup on a script-only tab loads no dialect files until a dialect is chosen", async () => {
+  const popup = popupHarness();
+  await popup.opened();
+  await popup.choose({ targetScript: "cyrillic" });
+  assert.deepEqual(popup.state.injections, [[
+    "/src/generated/company-names.js", "/src/capital-exonyms.js",
+    "/src/loanword-spellings.js", "/src/converter.js", "/src/content.js"
+  ]]);
+  assert.equal(popup.page.PrepisiDialectData, undefined);
+  await popup.choose({ targetDialect: "ijekavian" });
+  assert.deepEqual(popup.state.injections[1], [...DIALECT_FILES, "/src/content.js"]);
+  assert.ok(popup.page.PrepisiDialectData);
+  assert.equal(popup.state.appliedSettings.at(-1).targetDialect, "ijekavian");
+});
+
+test("popup injects only what a registered script-only tab is missing", async () => {
+  const base = persistence.contentScriptsFor({ targetDialect: "original" });
+  const popup = popupHarness({ preloaded: base });
+  await popup.opened();
+  await popup.choose({ targetScript: "latin", targetDialect: "ekavian" });
+  assert.deepEqual(popup.state.injections, [[...DIALECT_FILES, "/src/content.js"]]);
+});
+
+test("remembered script-only site later switched to a dialect is re-registered with dialect files", async () => {
+  const site = persistence.descriptorForUrl("https://example.com/");
+  // Registration written by 1.0.0/1.1.0: the full list, whatever the rule.
+  const legacyRegistration = {
+    id: site.id, matches: Array.from(site.matches),
+    js: [...persistence.contentScriptsFor({ targetDialect: "ijekavian" }), "src/generated/lexicon-pairs.js"]
+  };
+  const popup = popupHarness({
+    rules: { "example.com": { targetScript: "cyrillic", targetDialect: "original", highlightDialectChanges: false } },
+    registered: { [site.id]: legacyRegistration }
+  });
+  await popup.opened();
+  // Opening the popup on the remembered site migrates the old registration.
+  assert.equal(popup.remember().checked, true);
+  assert.deepEqual(popup.registeredJs(), Array.from(persistence.BASE_CONTENT_SCRIPTS));
+
+  await popup.choose({ targetScript: "latin", targetDialect: "ijekavian" });
+  assert.deepEqual(popup.storedRule(), {
+    targetScript: "latin", targetDialect: "ijekavian", highlightDialectChanges: false
+  });
+  assert.deepEqual(popup.registeredJs(), persistence.contentScriptsFor({ targetDialect: "ijekavian" }));
+  // The tab itself works immediately: dialect files arrived, then apply ran.
+  assert.ok(popup.page.PrepisiDialectData);
+  assert.equal(popup.state.appliedSettings.at(-1).targetDialect, "ijekavian");
+
+  await popup.choose({ targetScript: "cyrillic", targetDialect: "original" });
+  assert.deepEqual(popup.registeredJs(), Array.from(persistence.BASE_CONTENT_SCRIPTS));
+  assert.equal(Object.keys(popup.state.registrations).length, 1);
+});
+
+test("enabling remember on a dialect choice registers the dialect files; Firefox never registers", async () => {
+  const chrome = popupHarness();
+  await chrome.opened();
+  await chrome.choose({ targetScript: "latin", targetDialect: "ikavian" });
+  await chrome.rememberToggle(true);
+  assert.deepEqual(chrome.registeredJs(), persistence.contentScriptsFor({ targetDialect: "ikavian" }));
+  assert.equal(chrome.storedRule().targetDialect, "ikavian");
+
+  const firefox = popupHarness({ firefox: true });
+  await firefox.opened();
+  await firefox.choose({ targetScript: "cyrillic" });
+  await firefox.rememberToggle(true);
+  assert.deepEqual(firefox.state.registrations, {});
+  assert.equal(firefox.storedRule().targetScript, "cyrillic");
+  await firefox.choose({ targetDialect: "ijekavian" });
+  assert.equal(firefox.storedRule().targetDialect, "ijekavian");
 });

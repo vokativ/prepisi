@@ -1,5 +1,158 @@
 # Memory footprint of a converted tab
 
+## Implemented (2026-12-07): re-measurement
+
+Options 1, 2, 3, 4 and 6 below are now in the working tree for 1.1.0 (script-only tabs do not load
+the dialect files; no `lastOutput`; no `trackedNodes`, Restore walks the document; the dialect
+table is the front-coded `src/generated/dialect-packed.js` plus `src/dialect-data.js`; popup
+injects only what is missing). The analysis further down was written before that work and is left
+as it was. This section re-measures three builds with the same harness.
+
+### Setup
+
+- Builds: **v1.0.0** (tag, `git worktree` under `/tmp`, `build:chromium`), **d8a05c7** (HEAD before
+  these changes, same way), **current** (a copy of `build/chromium` made at measurement time,
+  byte-identical to the working-tree sources of `content.js`, `converter.js`, `dialect-data.js`,
+  `dialect-packed.js`). Worktrees and copies were removed afterwards.
+- Chrome 158.0.8127.107 headless, temporary profile (`scripts/lib/browser-drivers.mjs`), same
+  205 KB / 605-text-node page. One browser session per build and protocol; **5 measured runs per cell after
+  1 discarded warm-up, each in a fresh tab**. Cells are the **median [min-max]**. `usedSize`
+  moves in steps of about 0.18 MB (page granularity), so spreads of 0.18 are one step, not noise.
+- Files injected per scenario mirror what the build injects on a real tab: v1.0.0 and d8a05c7
+  always load the five generated and dialect files; current loads
+  `company-names, capital-exonyms, loanword-spellings, converter, content` for Cyrillic only and
+  adds `dialect-packed, dialect-data` when a dialect is chosen. `platform/webext.js`,
+  `curated-portals.js`, `site-persistence.js`, `auto-apply.js` are left out in all three (as in the
+  earlier runs). Scenario "Ekavian" runs on `page-ijek.html`, the same page converted to
+  Ijekavian with the current converter (606 text segments, 199 changed), so Ekavian has work to do.
+- Metric: as in Method (GC'd `Runtime.getHeapUsage` `usedSize` minus the blank tab), plus
+  `ArrayBuffer` backing stores, read from a heap snapshot (nodes named `JSArrayBufferData`) taken
+  once per scenario (last run) before injection and after apply. Result: 5 buffers, **0.30 MB** in
+  every current-build dialect scenario (earlier prototype: 0.51 MB, before front-coding); 0 in
+  v1.0.0, d8a05c7 and the current Cyrillic tab. "Total" = heap + buffers.
+- **Protocol matters by about 0.6-0.9 MB.** Protocol A (used below): two forced GCs after
+  injection, apply, two forced GCs, measure (this is `stage.mjs`, which produced the 5.84 / 7.25 of
+  the analysis). Protocol B: no forced GC between injection and the first apply (the readiness
+  review's way; it reproduces its 4.5 / 3.4 for v1.0.0). A GC before the first apply lowers the
+  retained number; extra GCs after apply do not (current Cyrillic: A 1.05, B 1.83, B with six GCs
+  1.83-2.02; v1.0.0 Cyrillic: A 3.53, B 4.29-4.48). Cause not investigated. Both are given; the
+  ranking is identical in both.
+
+### Chrome: retained heap after apply (MB, protocol A, 5 runs)
+
+| Scenario | v1.0.0 | d8a05c7 | current (heap) | current + ArrayBuffers |
+|---|---:|---:|---:|---:|
+| Cyrillic only | 3.51 [3.51-3.69] | 5.65 [5.65-5.84] | **1.04** [1.04-1.05] | **1.04** |
+| Ijekavian | 2.83 [2.83-2.85] | 6.86 [6.86-7.04] | **1.37** [1.37-1.37] | **1.67** |
+| Cyrillic + Ijekavian | 3.48 [3.48-3.67] | 7.95 [7.79-7.95] | **1.62** [1.43-1.62] | **1.92** |
+| Ekavian (on the Ijekavian page) | 3.12 [3.12-3.31] | 7.39 [7.38-7.57] | **1.37** [1.37-1.56] | **1.67** |
+| *after Restore*, Cyrillic | 1.70 | 3.85 | 1.02 | 1.02 |
+| *after Restore*, Ijekavian | 1.68 | 5.94 | 1.35 | 1.65 |
+| *after Restore*, Cyrillic + Ijekavian | 1.72 | 6.16 | 1.59 | 1.89 |
+| *after Restore*, Ekavian | 1.67 | 5.94 | 1.35 | 1.65 |
+| loaded, before apply (Cyrillic / Ijekavian) | 1.15 / 1.15 | 3.29 / 3.29 | 0.48 / 0.74 | 0.48 / 1.04 |
+
+Protocol B (no GC between load and first apply), heap only, same runs structure:
+
+| Scenario | v1.0.0 | d8a05c7 | current (heap) |
+|---|---:|---:|---:|
+| Cyrillic only | 4.30 [4.30-4.48] | 6.44 [6.44-6.62] | 1.84 [1.83-1.84] |
+| Ijekavian | 3.18 [3.18-3.36] | 7.20 [7.20-7.39] | 1.90 [1.72-1.90] (+0.30 buffers) |
+| Cyrillic + Ijekavian | 4.27 [4.27-4.45] | 8.56 [8.56-8.56] | 2.22 [2.22-2.40] (+0.30) |
+| Ekavian (on the Ijekavian page) | 3.46 [3.46-3.47] | 7.73 [7.73-7.91] | 1.72 [1.72-1.72] (+0.30) |
+| after Restore, Cyrillic | 2.49 | 4.63 | 1.81 |
+
+Reading it:
+
+- Against d8a05c7 (what 1.1.0 would have shipped): Cyrillic 5.65 -> 1.04 (-82 %), Ijekavian
+  6.86 -> 1.67 (-76 %), Cyrillic + Ijekavian 7.95 -> 1.92 (-76 %), all with buffers counted. Ten
+  script-only tabs: about 56 MB -> 10 MB.
+- Against v1.0.0 every scenario is lower too: Cyrillic 3.51 -> 1.04, Ijekavian 2.83 -> 1.67,
+  Cyrillic + Ijekavian 3.48 -> 1.92 (protocol B: 4.30 -> 1.84, 3.18 -> 2.20, 4.27 -> 2.52).
+- The analysis predicted 1.19 (Cyrillic) and 2.33 / 2.38 (Ijekavian / both, with 0.51 MB of
+  buffers); measured 1.04, 1.67, 1.92. The difference is option 6 (front-coding shrank the buffers
+  0.51 -> 0.30) and the extra GC in protocol A; in protocol B Cyrillic is 1.84.
+- Restore frees almost nothing now (current Cyrillic 1.04 -> 1.02): nothing proportional to the
+  page is retained any more. d8a05c7 and v1.0.0 give back 1.8-1.9 MB (`lastOutput`).
+- Things the new floor is made of: converter and content code and Maps, the executed-path residue,
+  `originalText`, and in dialect tabs the packed blob (370 KB file, one-byte string) plus 0.30 MB of
+  typed arrays. The dialect load adds 0.26 MB heap + 0.30 MB buffers to a Cyrillic tab (A, loaded rows).
+
+### Chrome: churn test (2,000 paragraphs appended then removed, 40 x 50, observer active)
+
+Protocol A, 5 runs, V8 heap growth after forced GC and DOM nodes left over.
+
+| Build | Cyrillic | Ijekavian |
+|---|---:|---:|
+| v1.0.0 | 6.40 [6.40-6.40] MB, +4,041 nodes | 5.39 [5.39-5.39] MB, +4,041 nodes |
+| d8a05c7 | 6.39 [6.39-6.39] MB, +4,041 nodes | 5.38 [5.38-5.38] MB, +4,041 nodes |
+| current | **0.11 [0.11-0.13] MB, +1 node** | **0.11 [0.11-0.11] MB, +1 node** |
+
+The leak is gone: the one remaining node is the container `div` the test adds.
+
+### Chrome: injection and first-apply time (protocol A runs, median [min-max] ms)
+
+Injection is `executeScript` of all files, round trip from the options page; first apply is
+`__PREPISI__.apply` on the 205 KB page, inside the tab. Other agents were using the machine, so
+absolute values move by tens of percent between sessions (the protocol B session differed by up to
+40 %, in both directions); current injecting faster than d8a05c7 held in both.
+
+| Scenario | inject v1.0.0 | inject d8a05c7 | inject current | first apply v1.0.0 | first apply d8a05c7 | first apply current |
+|---|---:|---:|---:|---:|---:|---:|
+| Cyrillic only | 76 [68-88] | 133 [120-147] | **47** [39-47] | 724 [682-766] | 753 [703-809] | 735 [715-752] |
+| Ijekavian | 73 [69-90] | 126 [122-140] | 62 [57-76] | 364 [342-388] | 405 [393-425] | 386 [377-393] |
+| Cyrillic + Ijekavian | 85 [72-90] | 117 [110-136] | 70 [60-77] | 812 [758-884] | 868 [809-909] | 796 [764-873] |
+| Ekavian (Ijekavian page) | 70 [68-88] | 125 [117-144] | 67 [65-68] | 381 [337-410] | 450 [410-470] | 383 [376-426] |
+
+Injection: script-only tabs inject in 47 ms instead of 133 ms (d8a05c7) and 76 ms (v1.0.0);
+dialect tabs 62-70 ms instead of 117-133 ms. First apply is the same within noise in all three
+builds (it is dominated by writing 605 text nodes and the resulting layout; the lazy GROUPS/INDEX
+build that d8a05c7 did at the first dialect conversion is not visible beyond noise: 405 vs 386 ms). The number of changed nodes
+differs between releases because the dialect data differs (Ijekavian: 274 in v1.0.0, 199 in the
+later two), so Ijekavian first-apply times are not like for like with v1.0.0.
+
+### Package size
+
+`npm run package` (`scripts/package.mjs`), deterministic DEFLATE zips:
+
+| | v1.0.0 | d8a05c7 | current |
+|---|---:|---:|---:|
+| chromium / edge zip | 150,382 B (35 files) | 318,810 B (35 files) | **197,971 B** (34 files) |
+| firefox zip | 153,165 B | 321,594 B | 200,755 B |
+| unpacked `build/chromium` | 512,154 B | 1,601,342 B | 729,059 B |
+
+The 1.1.0 data (29,869 groups vs 3,845 rows) costs 47 KB of zip over v1.0.0, not 168 KB.
+
+### Firefox (Firefox 162, headless snap, temporary profile): measured, with caveats
+
+Method: Marionette in chrome context, `nsIMemoryReporterManager.minimizeMemoryUsage()` then
+`getReports()`, sum of `explicit/window-objects/top(<page>)/js-zone(...)` for the tab, minus the same
+tab before injection (the DOM and layout reports are in the raw output but small: layout +0.02-0.03,
+DOM within +/-0.3 MB). 5 runs plus a warm-up, same page, same files as Chrome. **Not the extension's
+content-script sandbox**: the scripts are evaluated as `<script>` elements in the page's own global
+(removed after running) because the driver in this repo cannot trigger `activeTab` in Firefox, so the
+number is the JS zone of the tab, not the extension's compartment alone. Same code, but expect
+SpiderMonkey's allocation of a content-script sandbox to differ a little. Ekavian and the churn test
+were not run in Firefox.
+
+| JS zone MB, after load -> after apply | v1.0.0 | d8a05c7 | current |
+|---|---:|---:|---:|
+| Cyrillic only | 1.08 -> 2.44 | 4.38 -> 3.69 | **0.54 -> 1.58** |
+| Ijekavian | 1.08 -> 1.97 [1.97-1.98] | 4.38 -> 3.11 | **1.33 -> 1.08** [1.08-1.09] |
+| Cyrillic + Ijekavian | 1.08 -> 2.44 [2.44-2.45] | 4.38 -> 3.67 | **1.33 -> 1.64** [1.63-1.64] |
+
+Spreads are at most 0.02 MB. After apply, current is 2.3x lower than d8a05c7 for Cyrillic (3.69 ->
+1.58), 2.9x for Ijekavian (3.11 -> 1.08), and below v1.0.0 in every case. SpiderMonkey frees part of
+the load-time data during the first conversion (d8a05c7, Ijekavian: 4.38 -> 3.11; current:
+1.33 -> 1.08), so "after load" is not a floor there [INFERENCE: GC of parse-time garbage and lazily
+discarded scripts; not investigated]. Typed-array storage is not separated out in these reports.
+First apply in Firefox: Cyrillic 627 ms (current) vs 612 (d8a05c7) / 704 (v1.0.0); Ijekavian
+433 / 517 / 394 (v1.0.0 changes fewer nodes, see above).
+
+Scratch: `research/cache/ram/h/` (`measure.mjs` Chrome A/B + churn, `gcsens.mjs` GC sensitivity,
+`ffmem.mjs` Firefox, `result-*.json` raw runs) and `research/cache/ram/page-ijek.html`.
+
+
 Question: once a page has been converted, how much RAM does the content script
 keep in that tab, and how can it be cut? No file under `src/` was changed; every
 number below comes from prototypes in a scratch directory (`research/cache/ram/`,

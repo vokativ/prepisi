@@ -19,7 +19,7 @@
   const originalText = new WeakMap();
   const lastOutput = new WeakMap();
   const nodeHighlightRanges = new WeakMap();
-  const trackedNodes = new Set();
+  // Weak on purpose: nothing here may keep a node the page removed alive.
   const HIGHLIGHT_NAME = "prepisi-dialect-change";
   let dialectHighlight = null;
   let active = false;
@@ -52,10 +52,22 @@
   }
 
   function remember(node) {
-    if (!originalText.has(node)) {
-      originalText.set(node, node.nodeValue);
-      trackedNodes.add(node);
+    if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+  }
+
+  // 32-bit FNV-1a over the UTF-16 code units, packed with the length (mod 2^21)
+  // into one safe-integer number. Stands in for the converted string, which
+  // would otherwise stay in memory for every text node. Used only to tell
+  // "the page wrote our own output back" from "the page wrote something new".
+  // A collision (same length and same 32-bit hash, about 2^-32 per pair of
+  // different strings) would make the observer treat a genuinely new page text
+  // as our own output, leaving that one node unconverted until its next change.
+  function fingerprint(text) {
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < text.length; i += 1) {
+      hash = Math.imul(hash ^ text.charCodeAt(i), 0x01000193);
     }
+    return (text.length % 0x200000) * 0x100000000 + (hash >>> 0);
   }
 
   function canHighlight() {
@@ -103,7 +115,7 @@
     const original = originalText.get(node);
     const converted = root.PrepisiConverter.convertTextDetailed(original, currentOptions);
     clearNodeHighlights(node);
-    lastOutput.set(node, converted.text);
+    lastOutput.set(node, fingerprint(converted.text));
     stats.visitedTextNodes += 1;
     if (node.nodeValue !== converted.text) {
       node.nodeValue = converted.text;
@@ -127,17 +139,24 @@
   function restoreOriginal() {
     let restoredTextNodes = 0;
     observer.disconnect();
-    for (const node of trackedNodes) {
-      clearNodeHighlights(node);
-      if (!node.isConnected) {
-        trackedNodes.delete(node);
-        continue;
-      }
+    // No strong list of converted nodes is kept (it would pin every node the
+    // page later removes). A node was converted exactly when originalText has
+    // it, so walk the live document, the superset of everything walk() visits,
+    // and restore those. Detached nodes are unreachable here and simply die
+    // with the page's own references; moved nodes are found at their new place.
+    const walker = document.createTreeWalker(document, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
       const original = originalText.get(node);
-      if (typeof original === "string" && node.nodeValue !== original) {
+      if (original === undefined) continue;
+      clearNodeHighlights(node);
+      if (node.nodeValue !== original) {
         node.nodeValue = original;
         restoredTextNodes += 1;
       }
+      // Forget the node: a later apply must capture whatever text the page
+      // holds then, not this stale original.
+      originalText.delete(node);
       lastOutput.delete(node);
     }
     if (dialectHighlight) dialectHighlight.clear();
@@ -157,7 +176,7 @@
     for (const mutation of mutations) {
       if (mutation.type === "characterData") {
         const node = mutation.target;
-        if (node.nodeValue !== lastOutput.get(node)) originalText.set(node, node.nodeValue);
+        if (fingerprint(node.nodeValue) !== lastOutput.get(node)) originalText.set(node, node.nodeValue);
         renderNode(node, stats);
       }
       for (const addedNode of mutation.addedNodes || []) walk(addedNode, stats);
@@ -191,7 +210,7 @@
   }
 
   function getStatus() {
-    return { active, options: currentOptions, trackedTextNodes: trackedNodes.size };
+    return { active, options: currentOptions };
   }
 
   root.__PREPISI__ = Object.freeze({ version: CONTROLLER_VERSION, apply, getStatus });

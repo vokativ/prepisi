@@ -1136,3 +1136,74 @@ test("Ijekavian vijeće, ljeti and svijetom still convert to the Ekavian forms",
   ], dialect("ekavian"));
   assert.equal(converter.convertText("Veće iskustvo je veće od vijeća.", dialect("ekavian")), "Veće iskustvo je veće od veća.");
 });
+
+test("Ekavian Vera, Levi and Bela stay as names; the common words still convert", () => {
+  assertContextRows([
+    ["Vera Jovanović je došla.", "Vera Jovanović je došla."],
+    ["Primo Levi je pisac.", "Primo Levi je pisac."],
+    ["Levi Strauss je osnovao firmu.", "Levi Strauss je osnovao firmu."],
+    ["Bela Bartok je komponovao.", "Bela Bartok je komponovao."],
+    ["Bela Lugosi je glumio Drakulu.", "Bela Lugosi je glumio Drakulu."],
+    ["Bela Tarr je režirao film.", "Bela Tarr je režirao film."],
+    ["Juče sam sreo Veru Jovanović.", "Juče sam sreo Veru Jovanović."],
+    ["Marija i Vera su došle.", "Marija i Vera su došle."],
+    ["Pričao sam sa Verom.", "Pričao sam sa Verom."],
+    ["Koncert Bele Bartoka.", "Koncert Bele Bartoka."],
+    ["Vera je velika.", "Vjera je velika."],
+    ["Moja vera u Boga.", "Moja vjera u Boga."],
+    ["Vera, nada i ljubav.", "Vjera, nada i ljubav."],
+    ["Daj mi veru.", "Daj mi vjeru."],
+    ["Levi bok me boli.", "Lijevi bok me boli."],
+    ["Skrenuo je levi.", "Skrenuo je lijevi."],
+    ["Bela boja i beli luk.", "Bijela boja i bijeli luk."],
+    ["Bela kuća je saopštila.", "Bijela kuća je saopštila."],
+    ["Izjavila je Bela kuća.", "Izjavila je Bijela kuća."],
+    ["Pila je belu kafu.", "Pila je bijelu kafu."],
+    ["Вера Јовановић је дошла.", "Вера Јовановић је дошла."],
+    ["Примо Леви је писац.", "Примо Леви је писац."],
+    ["Бела Барток је компоновао.", "Бела Барток је компоновао."],
+    ["Моја вера и леви бок.", "Моја вјера и лијеви бок."],
+    ["Бела боја.", "Бијела боја."]
+  ]);
+  // Place names written with capitals stay as written.
+  assertContextRows([
+    ["Bela Crkva je grad.", "Bela Crkva je grad."],
+    ["Beli Manastir.", "Beli Manastir."]
+  ]);
+});
+
+test("Vjera, lijevi and bijela convert to the Ekavian forms regardless of the name rule", () => {
+  assertContextRows([
+    ["Vjera Jovanović je došla.", "Vera Jovanović je došla."],
+    ["Moja vjera.", "Moja vera."],
+    ["Lijevi bok.", "Levi bok."],
+    ["Bijela boja.", "Bela boja."],
+    ["Primo Levi i lijevi bok.", "Primo Levi i levi bok."],
+    ["Вјера и лијеви.", "Вера и леви."]
+  ], dialect("ekavian"));
+});
+
+test("Ekavian mesni/mesna stays 'of meat' and becomes mjesni only for local administration", () => {
+  assertContextRows([
+    ["Mesna zajednica Zvezdara.", "Mjesna zajednica Zvjezdara."],
+    ["Predsednik mesnog odbora.", "Predsjednik mjesnog odbora."],
+    ["Mesni narodni odbor je zasedao.", "Mjesni narodni odbor je zasjedao."],
+    ["Mesni i opštinski odbori.", "Mjesni i opštinski odbori."],
+    ["Mesna samouprava i mesna kancelarija.", "Mjesna samouprava i mjesna kancelarija."],
+    ["Pokopan je na mesnom groblju.", "Pokopan je na mjesnom groblju."],
+    ["U mesnim zajednicama.", "U mjesnim zajednicama."],
+    ["Mesna vlast.", "Mjesna vlast."],
+    ["Месна заједница.", "Мјесна заједница."],
+    ["Мјесни одбор.", "Мјесни одбор."],
+    ["Mesne prerađevine su skupe.", "Mesne prerađevine su skupe."],
+    ["Mesni narezak i mesna industrija.", "Mesni narezak i mesna industrija."],
+    ["Radi u mesnoj industriji.", "Radi u mesnoj industriji."],
+    ["Ne jede mesno jelo.", "Ne jede mesno jelo."],
+    ["Mesnih proizvoda nema.", "Mesnih proizvoda nema."],
+    ["Месне прерађевине.", "Месне прерађевине."]
+  ]);
+  assertContextRows([
+    ["Mjesna zajednica i mjesni odbor.", "Mesna zajednica i mesni odbor."],
+    ["Мјесни одбор.", "Месни одбор."]
+  ], dialect("ekavian"));
+});

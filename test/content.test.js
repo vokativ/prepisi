@@ -158,8 +158,8 @@ function createController(document, { highlights = false } = {}) {
   }
   const root = path.resolve(__dirname, "..");
   vm.runInContext(fs.readFileSync(path.join(root, "src/generated/company-names.js"), "utf8"), context);
-  vm.runInContext(fs.readFileSync(path.join(root, "src/generated/comtext-pairs.js"), "utf8"), context);
-  vm.runInContext(fs.readFileSync(path.join(root, "src/generated/lexicon-pairs.js"), "utf8"), context);
+  // The extension ships the packed dialect table, not the raw rows.
+  vm.runInContext(fs.readFileSync(path.join(root, "src/generated/dialect-packed.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(root, "src/dialect-data.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(root, "src/capital-exonyms.js"), "utf8"), context);
   vm.runInContext(fs.readFileSync(path.join(root, "src/loanword-spellings.js"), "utf8"), context);
@@ -276,4 +276,142 @@ test("page controller highlights dialect changes without wrapping page content",
   assert.equal(highlight.size, 0);
   assert.equal(paragraph.text.nodeValue, "Vetar i lepo mesto.");
   assert.equal(controller.getStatus().options.highlightDialectChanges, true);
+});
+
+function detach(node) {
+  node.parentNode.children = node.parentNode.children.filter((child) => child !== node);
+  node.parentNode = null;
+}
+
+const TO_CYRILLIC = { targetScript: "cyrillic", targetDialect: "ijekavian" };
+const RESTORE = { targetScript: "original", targetDialect: "original" };
+
+test("a page write into a converted node is converted again and becomes the new original", () => {
+  const document = new FakeDocument();
+  const paragraph = element("p", "Mleko je lepo.");
+  document.body.append(paragraph.node);
+  const { controller, observer } = createController(document);
+  controller.apply(TO_CYRILLIC);
+
+  paragraph.text.nodeValue = "Dete pije mleko.";
+  observer.emit([{ type: "characterData", target: paragraph.text, addedNodes: [] }]);
+  assert.equal(paragraph.text.nodeValue, "Дијете пије млијеко.");
+
+  assert.equal(controller.apply(RESTORE).restoredTextNodes, 1);
+  assert.equal(paragraph.text.nodeValue, "Dete pije mleko.");
+});
+
+test("the page writing our own output back is not taken for new original text", () => {
+  const document = new FakeDocument();
+  const paragraph = element("p", "Mleko je lepo.");
+  document.body.append(paragraph.node);
+  const { controller, observer } = createController(document);
+  controller.apply(TO_CYRILLIC);
+  const output = paragraph.text.nodeValue;
+  assert.notEqual(output, "Mleko je lepo.");
+
+  // A framework re-renders the converted string it read back from the DOM.
+  paragraph.text.nodeValue = output;
+  observer.emit([{ type: "characterData", target: paragraph.text, addedNodes: [] }]);
+  assert.equal(paragraph.text.nodeValue, output);
+
+  // A different string of the same length must not be mistaken for our output.
+  const sameLength = "Dete pije mleko.".padEnd(output.length, "!").slice(0, output.length);
+  paragraph.text.nodeValue = sameLength;
+  observer.emit([{ type: "characterData", target: paragraph.text, addedNodes: [] }]);
+  assert.notEqual(paragraph.text.nodeValue, output);
+
+  const secondOutput = paragraph.text.nodeValue;
+  paragraph.text.nodeValue = secondOutput;
+  observer.emit([{ type: "characterData", target: paragraph.text, addedNodes: [] }]);
+  controller.apply(RESTORE);
+  // Restore returns the last genuine page text, never our output.
+  assert.equal(paragraph.text.nodeValue, sameLength);
+});
+
+test("two page writes to one node in a single observer batch keep the last as original", () => {
+  const document = new FakeDocument();
+  const paragraph = element("p", "Mleko je lepo.");
+  document.body.append(paragraph.node);
+  const { controller, observer } = createController(document);
+  controller.apply(TO_CYRILLIC);
+
+  paragraph.text.nodeValue = "Prvo mleko.";
+  paragraph.text.nodeValue = "Dete pije mleko.";
+  const record = { type: "characterData", target: paragraph.text, addedNodes: [] };
+  observer.emit([record, record]);
+  assert.equal(paragraph.text.nodeValue, "Дијете пије млијеко.");
+
+  controller.apply(RESTORE);
+  assert.equal(paragraph.text.nodeValue, "Dete pije mleko.");
+});
+
+test("a moved text node stays converted and is still restored", () => {
+  const document = new FakeDocument();
+  const paragraph = element("p", "Mleko je lepo.");
+  const target = new FakeElement("div");
+  document.body.append(paragraph.node, target);
+  const { controller, observer } = createController(document);
+  controller.apply(TO_CYRILLIC);
+  const converted = paragraph.text.nodeValue;
+
+  detach(paragraph.node);
+  target.append(paragraph.node);
+  observer.emit([{ type: "childList", addedNodes: [paragraph.node] }]);
+  assert.equal(paragraph.text.nodeValue, converted);
+
+  assert.equal(controller.apply(RESTORE).restoredTextNodes, 1);
+  assert.equal(paragraph.text.nodeValue, "Mleko je lepo.");
+});
+
+test("Restore reaches every converted node, including ones added later, and leaves others alone", () => {
+  const document = new FakeDocument();
+  const first = element("p", "Mleko je lepo.");
+  const code = element("code", "mleko = vrijeme");
+  document.body.append(first.node, code.node);
+  const { controller, observer } = createController(document);
+  controller.apply(TO_CYRILLIC);
+
+  const later = element("p", "Novo mesto i vreme.");
+  document.body.append(later.node);
+  observer.emit([{ type: "childList", addedNodes: [later.node] }]);
+  assert.equal(later.text.nodeValue, "Ново мјесто и вријеме.");
+
+  const result = controller.apply(RESTORE);
+  assert.equal(result.restoredTextNodes, 2);
+  assert.equal(first.text.nodeValue, "Mleko je lepo.");
+  assert.equal(later.text.nodeValue, "Novo mesto i vreme.");
+  assert.equal(code.text.nodeValue, "mleko = vrijeme");
+  assert.equal(controller.apply(RESTORE).restoredTextNodes, 0);
+});
+
+test("a node the page removed does not block Restore of the others", () => {
+  const document = new FakeDocument();
+  const kept = element("p", "Mleko je lepo.");
+  const removed = element("p", "Novo mesto i vreme.");
+  document.body.append(kept.node, removed.node);
+  const { controller, observer } = createController(document);
+  controller.apply(TO_CYRILLIC);
+
+  detach(removed.node);
+  observer.emit([{ type: "childList", addedNodes: [], removedNodes: [removed.node] }]);
+
+  assert.equal(controller.apply(RESTORE).restoredTextNodes, 1);
+  assert.equal(kept.text.nodeValue, "Mleko je lepo.");
+  assert.equal(removed.text.nodeValue, "Ново мјесто и вријеме.");
+});
+
+test("text the page writes while Restore is active is the original of the next apply", () => {
+  const document = new FakeDocument();
+  const paragraph = element("p", "Mleko je lepo.");
+  document.body.append(paragraph.node);
+  const { controller } = createController(document);
+  controller.apply(TO_CYRILLIC);
+  controller.apply(RESTORE);
+
+  paragraph.text.nodeValue = "Dete pije mleko.";
+  controller.apply(TO_CYRILLIC);
+  assert.equal(paragraph.text.nodeValue, "Дијете пије млијеко.");
+  controller.apply(RESTORE);
+  assert.equal(paragraph.text.nodeValue, "Dete pije mleko.");
 });

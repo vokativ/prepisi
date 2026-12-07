@@ -10,20 +10,40 @@
   const TARGET_KEYS = Object.freeze([
     "targetScript", "targetDialect", "highlightDialectChanges"
   ]);
-  const CONTENT_SCRIPTS = Object.freeze([
+  // Script-only (Latin <-> Cyrillic) pages never read a dialect row, so the
+  // dialect table is not loaded into their isolated world. The converter
+  // resolves PrepisiDialectData when it first needs it, so these files may
+  // arrive before or after converter.js.
+  const BASE_CONTENT_SCRIPTS = Object.freeze([
     "src/platform/webext.js",
     "src/curated-portals.js",
     "src/site-persistence.js",
     "src/generated/company-names.js",
-    "src/generated/comtext-pairs.js",
-    "src/generated/lexicon-pairs.js",
-    "src/dialect-data.js",
     "src/capital-exonyms.js",
     "src/loanword-spellings.js",
     "src/converter.js",
     "src/content.js",
     "src/auto-apply.js"
   ]);
+  const DIALECT_CONTENT_SCRIPTS = Object.freeze([
+    "src/generated/dialect-packed.js",
+    "src/dialect-data.js"
+  ]);
+
+  function needsDialectData(rule) {
+    const dialect = rule?.targetDialect;
+    return Boolean(dialect) && dialect !== "original";
+  }
+
+  // Ordered file list for a stored (or about to be applied) rule. The dialect
+  // files sit directly before the other converter inputs.
+  function contentScriptsFor(rule) {
+    const scripts = Array.from(BASE_CONTENT_SCRIPTS);
+    if (needsDialectData(rule)) {
+      scripts.splice(scripts.indexOf("src/capital-exonyms.js"), 0, ...DIALECT_CONTENT_SCRIPTS);
+    }
+    return scripts;
+  }
 
   function hash(value) {
     let result = 2166136261;
@@ -75,11 +95,11 @@
     return rules[site.key] || site.legacyKeys.map((key) => rules[key]).find(Boolean) || null;
   }
 
-  function registrationFor(site) {
+  function registrationFor(site, rule) {
     return Object.freeze({
       id: site.id,
       matches: Array.from(site.matches),
-      js: Array.from(CONTENT_SCRIPTS),
+      js: contentScriptsFor(rule),
       css: ["src/highlight.css"],
       runAt: "document_idle",
       persistAcrossSessions: true
@@ -89,7 +109,10 @@
   const api = Object.freeze({
     STORAGE_KEY,
     TARGET_KEYS,
-    CONTENT_SCRIPTS,
+    BASE_CONTENT_SCRIPTS,
+    DIALECT_CONTENT_SCRIPTS,
+    needsDialectData,
+    contentScriptsFor,
     descriptorForUrl,
     ruleForSite,
     targetSettings,
