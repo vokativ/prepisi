@@ -6,6 +6,11 @@ Firefox AMO **1.0.0** (API `current_version`, add-on last updated
 2026-12-04T02:01:46Z), and Microsoft Edge **1.0.0** (public listing endpoint,
 last update 2026-12-04). Source `1.0.0` (commit `1f9c11d`, tag `v1.0.0`, pushed to origin) was submitted 2026-12-04 and is **approved and live on all three stores**; 0.9.3 is superseded (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)).
 
+1.1.0 is tagged at `7f7f152`. On 2026-12-08 the Chrome dashboard showed
+**Pending review** with automatic publishing enabled, and AMO showed
+**Awaiting Review** for desktop and Android with source attached. The Edge
+Partner Center session expired before upload. See [`RELEASE_1.1.0.md`](RELEASE_1.1.0.md).
+
 ## Current state
 
 - Chromium, Edge, Firefox, and Safari-source builds are generated from one

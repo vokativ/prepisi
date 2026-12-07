@@ -7,10 +7,10 @@ and review state are tracked in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.m
 
 ## [Unreleased]
 
-## [1.1.0] - unreleased
+## [1.1.0] - in review
 
-Source version 1.1.0 (`manifest.json`, `package.json`), prepared but **not
-submitted** to any store; `v1.0.0` remains the live version. Changes since the
+Submitted to Chrome Web Store and Firefox Add-ons; Edge Add-ons is pending
+submission. `v1.0.0` remains the published version at the time of submission. Changes since the
 `v1.0.0` tag. No permission changes compared with 1.0.0. Chrome and Edge
 restore remembered-site registrations after update without requesting new
 access (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).

@@ -1,6 +1,8 @@
 # Prepiši 1.1.0 — release preparation
 
-Status (2026-12-07): **prepared, not submitted.** Source version is 1.1.0
+Status (2026-12-08): Chrome **Pending review** (automatic publishing enabled);
+Firefox desktop/Android **Awaiting Review** (tagged source attached); Edge
+**not submitted** (Partner Center requires sign-in). Source version is 1.1.0
 (`package.json` and `manifest.json`; `scripts/build-extension.mjs` and
 `scripts/package.mjs` read them, so `dist/prepisi-1.1.0-*.zip` is what
 `npm run package` produces). See the submission checklist below. The previous
@@ -178,21 +180,21 @@ regenerating those modules from the upstream corpora is not needed.
 
 Common (all stores):
 
-- [ ] Working tree committed, tagged `v1.1.0` and pushed (the store notes link to
+- [x] Working tree committed, tagged `v1.1.0` and pushed (the store notes link to
       the public repository; the CHANGELOG compare links expect the tag).
-- [ ] CHANGELOG `[1.1.0] - unreleased` replaced by the submission date and
-      `docs/PROJECT_STATUS.md` updated.
-- [ ] `npm run check` passes; `npm run build:all` and `npm run package` produce
+- [x] Record observed submission status in `CHANGELOG.md` and
+      `docs/PROJECT_STATUS.md`.
+- [x] `npm run check` passes; `npm run build:all` and `npm run package` produce
       1.1.0 artifacts; manifest `version` reads `1.1.0` in every target.
-- [ ] Permission diff re-run against the final tree if `manifests/`,
+- [x] Permission diff re-run against the final tree if `manifests/`,
       `scripts/build-extension.mjs`, `src/curated-portals.js` or
       `src/registered-highlight.js` changed.
 - [ ] Manual smoke test below passed on at least Chrome and Firefox desktop.
 
 Chrome Web Store (dashboard, automatic publishing as for 1.0.0):
 
-- [ ] Upload `dist/prepisi-1.1.0-chromium.zip`.
-- [ ] Privacy tab unchanged; add the reviewer note above.
+- [x] Uploaded `dist/prepisi-1.1.0-chromium.zip` and submitted for review.
+- [x] Privacy tab unchanged; saved the approved reviewer note above.
 
 Microsoft Edge Add-ons (Partner Center):
 
@@ -201,11 +203,11 @@ Microsoft Edge Add-ons (Partner Center):
 
 Firefox AMO (desktop and Android):
 
-- [ ] `web-ext lint` reports 0 errors/warnings.
-- [ ] Upload `dist/prepisi-1.1.0-firefox.zip`.
-- [ ] Upload the source-code archive (command above).
-- [ ] Paste the release notes (en, and sr-Latn, sr-Cyrl, hr where the listing
-      has those locales); no data-collection change.
+- [x] `web-ext lint` reports 0 errors/warnings.
+- [x] Uploaded `dist/prepisi-1.1.0-firefox.zip` and submitted for desktop and Android.
+- [x] Uploaded the source-code archive (command above).
+- [x] Saved the English, Serbian Cyrillic and Croatian notes. AMO offers no
+      separate Serbian Latin locale for version notes.
 
 Safari: **postponed** (Apple Developer Program not enrolled); the
 `safari-source` zip is generated for the future wrapper only.
@@ -253,8 +255,7 @@ Run on Chrome and Firefox desktop with the built 1.1.0 package
 
 ## Owner actions
 
-- Decide when to submit; nothing has been uploaded to any dashboard.
-- Commit, tag `v1.1.0`, push, create the AMO source archive.
+- Sign back into Edge Partner Center so the prepared update can be submitted.
 - Re-check live store versions after approval and before announcing.
 - Still open from earlier releases: retest the Mozilla-signed XPI on Firefox
   desktop and Android (remembered navigation); optional Edge desktop/mobile smoke
