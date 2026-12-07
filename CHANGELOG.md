@@ -73,8 +73,18 @@ differ only by `version` (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).
     popup injects only the files that are missing in the tab, and both the
     remembered-site registration and the Firefox background injection follow the
     stored rule, so a script-only rule never loads dialect data.
-- Package size: the Chromium/Edge zip is 197,971 bytes (1.0.0: 150,382) and
-  `build/chromium` is 729,059 bytes unpacked (1.0.0: 512,154). The raw lexicon
+- The same conversion is faster without changing its output. Repeated regular
+  expressions and locale operations are prepared once, and a parent element's
+  eligibility is reused within one conversion pass. Highlight styling is loaded
+  only when dialect highlighting is actually on, for both the popup and
+  remembered sites. On the final packed build, an installed-extension popup
+  click over a 180 KB mixed article took 507 to 151 ms for Cyrillic and 326 to
+  146 ms for Ijekavian in Chrome 158, and 351 to 129 ms and 289 to 129 ms in
+  Firefox 162 (median of three interleaved runs; the earlier research prototype
+  measured up to 4–5× on larger pages). A 25,020-output comparison against the
+  preceding packed build had no text or highlight-offset differences.
+- Package size: the Chromium/Edge zip is 199,377 bytes (1.0.0: 150,382) and
+  `build/chromium` is 732,916 bytes unpacked (1.0.0: 512,154). The raw lexicon
   rows (1.22 MB) stay in the repository as build input and are no longer
   packaged. Per-tab injection of a script-only page takes about 47 ms instead of
   76 ms.

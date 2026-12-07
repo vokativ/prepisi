@@ -10,6 +10,8 @@
   const TARGET_KEYS = Object.freeze([
     "targetScript", "targetDialect", "highlightDialectChanges"
   ]);
+  const HIGHLIGHT_CSS = "src/highlight.css";
+  const PROGRAMMATIC_HIGHLIGHT_MARKER = "__PREPISI_PROGRAMMATIC_HIGHLIGHT_CSS__";
   // Script-only (Latin <-> Cyrillic) pages never read a dialect row, so the
   // dialect table is not loaded into their isolated world. The converter
   // resolves PrepisiDialectData when it first needs it, so these files may
@@ -33,6 +35,16 @@
   function needsDialectData(rule) {
     const dialect = rule?.targetDialect;
     return Boolean(dialect) && dialect !== "original";
+  }
+
+  function needsHighlightCss(rule) {
+    return needsDialectData(rule) && rule.highlightDialectChanges === true;
+  }
+
+  function highlightCssInjection(tabId) {
+    // Both programmatic callers use the extension-root file and default
+    // AUTHOR origin, including when the popup removes the event page's CSS.
+    return { target: { tabId }, files: [`/${HIGHLIGHT_CSS}`] };
   }
 
   // Ordered file list for a stored (or about to be applied) rule. The dialect
@@ -96,11 +108,14 @@
   }
 
   function registrationFor(site, rule) {
+    const js = contentScriptsFor(rule);
+    const highlight = needsHighlightCss(rule);
+    if (highlight) js.unshift("src/registered-highlight.js");
     return Object.freeze({
       id: site.id,
       matches: Array.from(site.matches),
-      js: contentScriptsFor(rule),
-      css: ["src/highlight.css"],
+      js,
+      ...(highlight ? { css: [HIGHLIGHT_CSS] } : {}),
       runAt: "document_idle",
       persistAcrossSessions: true
     });
@@ -112,6 +127,9 @@
     BASE_CONTENT_SCRIPTS,
     DIALECT_CONTENT_SCRIPTS,
     needsDialectData,
+    needsHighlightCss,
+    highlightCssInjection,
+    PROGRAMMATIC_HIGHLIGHT_MARKER,
     contentScriptsFor,
     descriptorForUrl,
     ruleForSite,

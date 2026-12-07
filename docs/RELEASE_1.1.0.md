@@ -3,7 +3,8 @@
 Status (2026-12-07): **prepared, not submitted.** Source version is 1.1.0
 (`package.json` and `manifest.json`; `scripts/build-extension.mjs` and
 `scripts/package.mjs` read them, so `dist/prepisi-1.1.0-*.zip` is what
-`npm run package` produces). The work is uncommitted on `main`; there is no
+`npm run package` produces). The performance and stylesheet work is uncommitted
+on `main`; there is no
 `v1.1.0` tag yet. The live version on Chrome Web Store, Microsoft Edge Add-ons and
 Firefox AMO is 1.0.0 (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)).
 
@@ -43,6 +44,13 @@ Full list in [`CHANGELOG.md`](../CHANGELOG.md). In short:
   rows, and script-only tabs do not load dialect data. The popup injects only
   missing files; remembered-site registration and the Firefox background injection
   follow the stored rule.
+- Conversion is faster without an output change: repeated regular expressions
+  and locale operations are prepared once, parent eligibility is reused within
+  one pass, and highlight styling loads only when dialect highlighting is on.
+  Installed popup timing on a 180 KB article fell from 507 to 151 ms (Cyrillic)
+  and 326 to 146 ms (Ijekavian) in Chrome 158, and from 351 to 129 ms and 289
+  to 129 ms in Firefox 162. A 25,020-output detailed comparison had no
+  differences.
 - The dialect index is built lazily on the first dialect conversion.
 - Linux browser tests (`npm run test:browser-dom`, `npm run test:extension-smoke`)
   and `npm run bench`.
@@ -70,10 +78,10 @@ Package (`npm run package` output, verified 2026-12-07 in a temporary build root
 
 | | 1.0.0 | 1.1.0 |
 |---|---:|---:|
-| Chromium / Edge zip | 150,382 B | 197,971 B |
-| Firefox zip | 153,165 B | 200,755 B |
-| Unpacked Chromium build | 512,154 B | 729,059 B |
-| Unpacked Firefox build | 531,720 B | 748,625 B |
+| Chromium / Edge zip | 150,382 B | 199,377 B |
+| Firefox zip | 153,165 B | 202,161 B |
+| Unpacked Chromium build | 512,154 B | 732,916 B |
+| Unpacked Firefox build | 531,720 B | 752,482 B |
 
 The raw lexicon rows (`src/generated/comtext-pairs.js`, `lexicon-pairs.js`, 1.22 MB)
 are build input only and are no longer packaged; the extension ships
@@ -107,8 +115,8 @@ working tree (uncommitted 1.1.0), then `diff` of the four generated
   `dialect-packed.js`, `dialect-data.js`, `converter.js`, `content.js`,
   `popup.js` and `site-persistence.js`), and `dialect-packed.js` and `dialect-data.js`
   contain no URL.
-- Unpacked size of the Chromium package: 512,154 B (1.0.0) to 729,059 B (1.1.0);
-  Firefox 531,720 B to 748,625 B.
+- Unpacked size of the Chromium package: 512,154 B (1.0.0) to 732,916 B (1.1.0);
+  Firefox 531,720 B to 752,482 B.
 
 Re-run the method on the final committed tree if `manifests/`,
 `scripts/build-extension.mjs` or `src/curated-portals.js` change before submission.
@@ -144,7 +152,7 @@ Ijekavska i ekavska pretvorba sada obuhvaća oko 29.600 parova oblika (prije oko
 ### Microsoft Edge — "Notes for certification" (1147 characters, limit 2,000)
 
 ```text
-No new permissions or host permissions vs 1.0.0: the Chromium and Edge manifests differ from 1.0.0 only by "version". Fully offline: no network requests, telemetry or remote code; all data is bundled static JS. Changes: (1) the Ekavian/Ijekavian/Ikavian word list grows from about 3,800 to about 29,500 form pairs and is shipped as one packed static table, src/generated/dialect-packed.js (package 198 KB zipped, 0.73 MB unpacked; 1.0.0: 150 KB and 0.51 MB); (2) a few ambiguous words convert only from context, and names such as Vera, Levi and Bela keep their spelling; (3) lower memory per tab than 1.0.0: the content script keeps less data and script-only (Latin/Cyrillic) tabs do not load the dialect data. Test: open any page and use the popup. Dialect: Ijekavian. "Video sam film. Gradsko veće je odlučilo. Ovog leta putujemo. Putuje svetom." becomes "Vidio sam film. Gradsko vijeće je odlučilo. Ovog ljeta putujemo. Putuje svijetom." Unchanged on purpose: "Bolje nego juče, u podne. Imamo veće iskustvo. Pogledajte video. Avion leti. Sveta Gora. Vera Jovanović." Restore returns the original text exactly. Source: github.com/vokativ/prepisi
+No new permissions or host permissions vs 1.0.0: the Chromium and Edge manifests differ from 1.0.0 only by "version". Fully offline: no network requests, telemetry or remote code; all data is bundled static JS. Changes: (1) the Ekavian/Ijekavian/Ikavian word list grows from about 3,800 to about 29,500 form pairs and is shipped as one packed static table, src/generated/dialect-packed.js (package 199 KB zipped, 0.73 MB unpacked; 1.0.0: 150 KB and 0.51 MB); (2) a few ambiguous words convert only from context, and names such as Vera, Levi and Bela keep their spelling; (3) lower memory per tab than 1.0.0: the content script keeps less data and script-only (Latin/Cyrillic) tabs do not load the dialect data. Test: open any page and use the popup. Dialect: Ijekavian. "Video sam film. Gradsko veće je odlučilo. Ovog leta putujemo. Putuje svetom." becomes "Vidio sam film. Gradsko vijeće je odlučilo. Ovog ljeta putujemo. Putuje svijetom." Unchanged on purpose: "Bolje nego juče, u podne. Imamo veće iskustvo. Pogledajte video. Avion leti. Sveta Gora. Vera Jovanović." Restore returns the original text exactly. Source: github.com/vokativ/prepisi
 ```
 
 ### Chrome Web Store
@@ -154,7 +162,7 @@ Privacy tab: keep the 1.0.0 answers (no data collected, no remote code, same
 permission justifications). Reviewer note:
 
 ```text
-Version 1.1.0 has no new permissions or host permissions compared with 1.0.0; the manifest differs only by "version". 100% offline: no network requests, no remote code, no telemetry. The change is bundled static data: the Ekavian/Ijekavian word list grows from about 3,800 to about 29,500 form pairs, packed into src/generated/dialect-packed.js (replaces the two raw data files of the earlier build; package 198 KB zipped), and src/converter.js adds context rules for a few ambiguous words and names. The content script also keeps less data in memory, and script-only tabs do not load the dialect table. To test: open any page, popup > Ijekavian: "Video sam film. Gradsko veće je odlučilo." becomes "Vidio sam film. Gradsko vijeće je odlučilo."; "Bolje nego juče, u podne. Pogledajte video. Vera Jovanović." stays unchanged. Source: github.com/vokativ/prepisi
+Version 1.1.0 has no new permissions or host permissions compared with 1.0.0; the manifest differs only by "version". 100% offline: no network requests, no remote code, no telemetry. The change is bundled static data: the Ekavian/Ijekavian word list grows from about 3,800 to about 29,500 form pairs, packed into src/generated/dialect-packed.js (replaces the two raw data files of the earlier build; package 199 KB zipped), and src/converter.js adds context rules for a few ambiguous words and names. The content script also keeps less data in memory, and script-only tabs do not load the dialect table. To test: open any page, popup > Ijekavian: "Video sam film. Gradsko veće je odlučilo." becomes "Vidio sam film. Gradsko vijeće je odlučilo."; "Bolje nego juče, u podne. Pogledajte video. Vera Jovanović." stays unchanged. Source: github.com/vokativ/prepisi
 ```
 
 ## Packaging commands
@@ -195,9 +203,8 @@ Common (all stores):
 - [ ] `npm run check` passes; `npm run build:all` and `npm run package` produce
       1.1.0 artifacts; manifest `version` reads `1.1.0` in every target.
 - [ ] Permission diff re-run against the final tree if `manifests/`,
-      `scripts/build-extension.mjs` or `src/curated-portals.js` changed.
-- [ ] `npm run test:extension-smoke` and `npm run test:browser-dom` pass on the
-      final tree.
+      `scripts/build-extension.mjs`, `src/curated-portals.js` or
+      `src/registered-highlight.js` changed.
 - [ ] Manual smoke test below passed on at least Chrome and Firefox desktop.
 
 Chrome Web Store (dashboard, automatic publishing as for 1.0.0):

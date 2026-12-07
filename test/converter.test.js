@@ -14,6 +14,13 @@ test("converts Serbian Latin text to Cyrillic, including digraphs", () => {
   );
 });
 
+test("normalizes decomposed letters before converting or separating digraphs", () => {
+  assert.equal(
+    converter.convertText("Dz\u030cem i nadz\u030civeti.", script("cyrillic")),
+    "Џем и надживети."
+  );
+});
+
 test("converts Cyrillic to Latin with title-case and all-caps digraphs", () => {
   assert.equal(converter.convertText("Љубљана и Његош", script("latin")), "Ljubljana i Njegoš");
   assert.equal(converter.convertText("ЉУБЉАНА И ЊЕГОШ", script("latin")), "LJUBLJANA I NJEGOŠ");
@@ -421,6 +428,19 @@ test("preserves custom names as whole terms", () => {
   );
 });
 
+test("protected terms follow in-place edits even when the lists join to the same string", () => {
+  const customProtectedTerms = ["mesto\u0000grad", " VETAR "];
+  const options = { ...script("cyrillic"), customProtectedTerms };
+  const source = "mesto i vetar";
+  assert.equal(converter.convertText(source, options), "место и vetar");
+
+  customProtectedTerms.splice(0, 2, "mesto", "grad\u0000VETAR");
+  assert.equal(converter.convertText(source, options), "mesto и ветар");
+
+  customProtectedTerms.length = 0;
+  assert.equal(converter.convertText(source, options), "место и ветар");
+});
+
 test("preserves stylized and foreign multiword names without freezing local names", () => {
   const source = "OpenAI i N1 prate Harry Kanea u Luštica Bay, a Crna Gora čita vesti.";
   assert.equal(
@@ -449,6 +469,14 @@ test("preserves letter-number and camel-case brands discovered in live headlines
     converter.convertText("Boom93, HRT1 i TikToker koriste OpenAI.", script("cyrillic")),
     "Boom93, HRT1 и TikToker користе OpenAI."
   );
+});
+
+test("Unicode structural protection keeps exact UTF-16 offsets for later dialect changes", () => {
+  const { text, dialectRanges } = converter.convertTextDetailed(
+    "🌊 mesto٢, čĆar, WWW.primer.rs; vetar.", dialect("ijekavian", "cyrillic")
+  );
+  assert.equal(text, "🌊 mesto٢, čĆar, WWW.primer.rs; вјетар.");
+  assert.deepEqual(dialectRanges, [{ start: 32, end: 38 }]);
 });
 
 test("preserves case-sensitive brands without freezing their lowercase homonyms", () => {

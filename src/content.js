@@ -36,9 +36,7 @@
     return SUPPORTED_LANGUAGES.has(String(language).toLocaleLowerCase("en").split("-")[0]);
   }
 
-  function isEligible(node) {
-    const parent = node.parentElement;
-    if (!parent || !node.nodeValue || !node.nodeValue.trim()) return false;
+  function isEligibleParent(parent) {
     if (parent.closest(EXCLUDED_SELECTOR)) return false;
 
     if (currentOptions.respectForeignLanguageSpans) {
@@ -49,6 +47,19 @@
           !isSupportedLanguage(languageElement.getAttribute("lang"))) return false;
     }
     return true;
+  }
+
+  function isEligible(node, parentVerdicts) {
+    const parent = node.parentElement;
+    if (!parent || !node.nodeValue || !node.nodeValue.trim()) return false;
+
+    // Sibling text nodes share the ancestor checks within a synchronous batch.
+    let eligible = parentVerdicts.get(parent);
+    if (eligible === undefined) {
+      eligible = isEligibleParent(parent);
+      parentVerdicts.set(parent, eligible);
+    }
+    return eligible;
   }
 
   function remember(node) {
@@ -109,8 +120,8 @@
     return ranges.length;
   }
 
-  function renderNode(node, stats) {
-    if (!isEligible(node)) return;
+  function renderNode(node, stats, parentVerdicts) {
+    if (!isEligible(node, parentVerdicts)) return;
     remember(node);
     const original = originalText.get(node);
     const converted = root.PrepisiConverter.convertTextDetailed(original, currentOptions);
@@ -124,16 +135,16 @@
     stats.highlightedWords += highlightNode(node, converted.dialectRanges);
   }
 
-  function walk(startNode, stats) {
+  function walk(startNode, stats, parentVerdicts) {
     if (!startNode) return;
     if (startNode.nodeType === Node.TEXT_NODE) {
-      renderNode(startNode, stats);
+      renderNode(startNode, stats, parentVerdicts);
       return;
     }
     if (startNode.nodeType !== Node.ELEMENT_NODE && startNode.nodeType !== Node.DOCUMENT_NODE) return;
     const walker = document.createTreeWalker(startNode, NodeFilter.SHOW_TEXT);
     let node;
-    while ((node = walker.nextNode())) renderNode(node, stats);
+    while ((node = walker.nextNode())) renderNode(node, stats, parentVerdicts);
   }
 
   function restoreOriginal() {
@@ -173,13 +184,14 @@
     if (!active) return;
     observer.disconnect();
     const stats = { visitedTextNodes: 0, changedTextNodes: 0, highlightedWords: 0 };
+    const parentVerdicts = new WeakMap();
     for (const mutation of mutations) {
       if (mutation.type === "characterData") {
         const node = mutation.target;
         if (fingerprint(node.nodeValue) !== lastOutput.get(node)) originalText.set(node, node.nodeValue);
-        renderNode(node, stats);
+        renderNode(node, stats, parentVerdicts);
       }
-      for (const addedNode of mutation.addedNodes || []) walk(addedNode, stats);
+      for (const addedNode of mutation.addedNodes || []) walk(addedNode, stats, parentVerdicts);
     }
     observe();
   });
@@ -204,7 +216,7 @@
     observer.disconnect();
     active = true;
     const stats = { visitedTextNodes: 0, changedTextNodes: 0, highlightedWords: 0 };
-    walk(document.body || document.documentElement, stats);
+    walk(document.body || document.documentElement, stats, new WeakMap());
     observe();
     return { active: true, ...stats, restoredTextNodes: 0, options: currentOptions };
   }

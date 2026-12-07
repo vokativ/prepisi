@@ -30,6 +30,9 @@
     "n": "н", "nj": "њ", "o": "о", "p": "п", "r": "р", "s": "с", "ś": "с́",
     "š": "ш", "t": "т", "u": "у", "v": "в", "z": "з", "ź": "з́", "ž": "ж"
   });
+  const LATIN_TO_CYRILLIC_UPPER = Object.freeze(Object.fromEntries(
+    Object.entries(LATIN_TO_CYRILLIC).map(([latin, cyrillic]) => [latin, cyrillic.toUpperCase()])
+  ));
 
   // Resolved at use time, not load time: script-only tabs do not load the
   // dialect files, and the popup may inject them after this file ran.
@@ -599,24 +602,26 @@
     return output.normalize("NFC");
   }
 
+  // Etymologically separate n+j and d+ž (prefix + stem). Each stem is attested
+  // in Rečnik Matice srpske / Pravopis or sr.wikipedia. Short prefixes are
+  // anchored so that legitimate џ/њ words (nadžak, hodža, menadžer, kanjon,
+  // odžak, podžaveljati) keep their digraphs.
+  const SEPARATED_DIGRAPH_PATTERNS = [
+    [/injek/g, 1], [/injunk/g, 1], [/konjug/g, 2], [/konjuk/g, 2], [/konjunk/g, 2],
+    [/konjekt/g, 2], [/^anjon/g, 1], [/^tanjug/g, 2], [/vanjezi/g, 2], [/šenjang/g, 2],
+    [/nadživ/g, 2], [/odživ/g, 1], [/podžanr/g, 2], [/predživot/g, 3],
+    [/^nadž(?:nj|anj|e[tol]|up|dr)/g, 2],
+    [/^podž(?:up|dr|ar|ig|iz|il|el|et|eć|nj)/g, 2],
+    [/^odž(?:al|el|vali)/g, 1],
+    [/^predž(?:el|etv)/g, 3],
+    [/^andžej/g, 2]
+  ];
+
   function separatedDigraphIndexes(lowerWord) {
-    const indexes = new Set();
-    // Etymologically separate n+j and d+ž (prefix + stem). Each stem is attested
-    // in Rečnik Matice srpske / Pravopis or sr.wikipedia. Short prefixes are
-    // anchored so that legitimate џ/њ words (nadžak, hodža, menadžer, kanjon,
-    // odžak, podžaveljati) keep their digraphs.
-    const patterns = [
-      [/injek/g, 1], [/injunk/g, 1], [/konjug/g, 2], [/konjuk/g, 2], [/konjunk/g, 2],
-      [/konjekt/g, 2], [/^anjon/g, 1], [/^tanjug/g, 2], [/vanjezi/g, 2], [/šenjang/g, 2],
-      [/nadživ/g, 2], [/odživ/g, 1], [/podžanr/g, 2], [/predživot/g, 3],
-      [/^nadž(?:nj|anj|e[tol]|up|dr)/g, 2],
-      [/^podž(?:up|dr|ar|ig|iz|il|el|et|eć|nj)/g, 2],
-      [/^odž(?:al|el|vali)/g, 1],
-      [/^predž(?:el|etv)/g, 3],
-      [/^andžej/g, 2]
-    ];
-    for (const [pattern, offset] of patterns) {
-      for (const match of lowerWord.matchAll(pattern)) indexes.add(match.index + offset);
+    if (!lowerWord.includes("nj") && !lowerWord.includes("dž")) return;
+    let indexes;
+    for (const [pattern, offset] of SEPARATED_DIGRAPH_PATTERNS) {
+      for (const match of lowerWord.matchAll(pattern)) (indexes ??= new Set()).add(match.index + offset);
     }
     return indexes;
   }
@@ -624,27 +629,20 @@
   function latinToCyrillic(value) {
     const normalized = value.normalize("NFC");
     if (!BSH_LATIN_WORD_RE.test(normalized)) return value;
-    const lowerWord = normalized.toLocaleLowerCase("sr");
+    // Serbian uses default casing, and every supported letter maps one-to-one
+    // when lowercased. The first letter determines the case of a whole digraph.
+    const lowerWord = normalized.toLowerCase();
     const separated = separatedDigraphIndexes(lowerWord);
     let output = "";
 
     for (let index = 0; index < normalized.length; index += 1) {
-      const first = normalized[index];
-      const pair = normalized.slice(index, index + 2);
-      const lowerPair = pair.toLocaleLowerCase("sr");
-      const isDigraph = !separated.has(index) && ["dž", "lj", "nj"].includes(lowerPair);
-      const source = isDigraph ? pair : first;
-      const mapped = LATIN_TO_CYRILLIC[source.toLocaleLowerCase("sr")];
-      if (!mapped) {
-        output += source;
-      } else if (source === source.toLocaleUpperCase("sr")) {
-        output += mapped.toLocaleUpperCase("sr");
-      } else if (source[0] === source[0].toLocaleUpperCase("sr")) {
-        output += mapped.toLocaleUpperCase("sr");
-      } else {
-        output += mapped;
-      }
-      if (isDigraph) index += 1;
+      const first = lowerWord[index];
+      let key = first;
+      if (first === "l" && lowerWord[index + 1] === "j") key = "lj";
+      else if (first === "n" && lowerWord[index + 1] === "j" && !separated?.has(index)) key = "nj";
+      else if (first === "d" && lowerWord[index + 1] === "ž" && !separated?.has(index)) key = "dž";
+      output += (normalized[index] === first ? LATIN_TO_CYRILLIC : LATIN_TO_CYRILLIC_UPPER)[key];
+      if (key !== first) index += 1;
     }
     return output;
   }
@@ -652,7 +650,7 @@
   function convertDialectLatin(word, targetDialect) {
     const dialectIndex = DIALECTS.indexOf(targetDialect);
     if (dialectIndex < 0) return word;
-    const target = lookupDialectForm(word.toLocaleLowerCase("sr"), dialectIndex);
+    const target = lookupDialectForm(word.toLowerCase(), dialectIndex);
     return target ? applyCase(word, target) : word;
   }
 
@@ -813,9 +811,34 @@
     return found;
   }
 
+  function compileProtectedTerms(customTerms) {
+    const terms = new Set(DEFAULT_PROTECTED_TERMS);
+    for (const term of customTerms) terms.add(term);
+    return Array.from(terms).sort((a, b) => b.length - a.length).map((term) => term.toLowerCase());
+  }
+
+  const LOWER_DEFAULT_PROTECTED_TERMS = compileProtectedTerms([]);
+  let cachedProtectedTerms;
+  function lowerProtectedTerms(customTerms) {
+    if (customTerms.length === 0) return LOWER_DEFAULT_PROTECTED_TERMS;
+    if (cachedProtectedTerms?.customTerms.length === customTerms.length
+        && customTerms.every((term, index) => term === cachedProtectedTerms.customTerms[index])) {
+      return cachedProtectedTerms.lowerTerms;
+    }
+
+    const lowerTerms = compileProtectedTerms(customTerms);
+    // Keep one bounded settings snapshot, never input text. Compare exact
+    // normalised values (including order), so reused or edited options are safe.
+    if (customTerms.length <= 256
+        && customTerms.reduce((length, term) => length + term.length, 0) <= 16 * 1024) {
+      cachedProtectedTerms = { customTerms, lowerTerms };
+    }
+    return lowerTerms;
+  }
+
   // Occurrences of the built-in case-sensitive names and of the protected
   // terms (default plus the user's), whole words only.
-  function protectedTermRanges(text, protectedTerms) {
+  function protectedTermRanges(text, customTerms) {
     const found = [];
     const wholeWord = (start, end) => (start === 0 || !LETTER_OR_NUMBER_RE.test(text[start - 1]))
       && (end === text.length || !LETTER_OR_NUMBER_RE.test(text[end]));
@@ -826,11 +849,8 @@
         if (wholeWord(start, end)) found.push({ start, end });
       }
     }
-    const lowerText = text.toLocaleLowerCase("sr");
-    const terms = Array.from(new Set(protectedTerms.filter(Boolean)))
-      .sort((a, b) => b.length - a.length);
-    for (const term of terms) {
-      const lowerTerm = term.toLocaleLowerCase("sr");
+    const lowerText = text.toLowerCase();
+    for (const lowerTerm of lowerProtectedTerms(customTerms)) {
       let from = 0;
       while (from < lowerText.length) {
         const start = lowerText.indexOf(lowerTerm, from);
@@ -843,28 +863,46 @@
     return found;
   }
 
-  function findProtectedRanges(text, protectedTerms, options) {
-    const ranges = [];
-    const addStructural = (patterns) => {
-      for (const pattern of patterns) {
-        for (const match of text.matchAll(pattern)) {
-          const start = match.index;
-          const end = start + match[0].length;
-          if (!rangeOverlaps(ranges, start, end)) ranges.push({ start, end });
-        }
+  // Each first regexp is a necessary condition for the matching regexp.
+  // matchAll clones the global regexps, so it leaves their lastIndex alone.
+  const EARLY_STRUCTURAL_PATTERNS = [
+    [/:\/\/|www\.|@/iu,
+      /https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|@[A-Za-z0-9_]+/giu],
+    // Product and channel names such as N1, HRT1, A2, and Boom93.
+    [/\p{N}/u, /(?=[\p{L}\p{N}-]*\p{L})(?=[\p{L}\p{N}-]*\p{N})[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu]
+  ];
+  const LATE_STRUCTURAL_PATTERNS = [
+    // Deliberately stylized casing: OpenAI, YouTube, TikToker, iPhone.
+    [/\p{Ll}\p{Lu}/u, /[\p{L}]*\p{Ll}\p{Lu}[\p{L}\p{N}]*/gu],
+    // Keep capitalized names like Harry Kane together instead of producing Harry Кане.
+    [/[QWXYqwxy]/u,
+      /(?:\p{Lu}[\p{L}'’]*\s+){0,2}\p{Lu}[\p{L}'’]*[QWXYqwxy][\p{L}'’]*(?:\s+\p{Lu}[\p{L}'’]*){0,2}/gu],
+    // Common non-BCMS sequences in capitalized names, also at the start.
+    // Preserve Richter as written; phonetic Rihter/Рихтер belongs to a separate layer.
+    [/ch|sh|th|ph|ck|tz|sz|cz|gy|[CSTP]h/u,
+      /(?:\p{Lu}[\p{L}'’]*\s+){0,2}(?:\p{Lu}[\p{L}'’]*(?:ch|sch|sh|th|ph|ck|tz|sz|cz|gy)|(?<![\p{L}'’])[CSTP]h)[\p{L}'’]*(?:\s+\p{Lu}[\p{L}'’]*){0,2}/gu]
+  ];
+
+  function addStructuralRanges(text, ranges, patterns) {
+    for (const [guard, pattern] of patterns) {
+      if (!guard.test(text)) continue;
+      for (const match of text.matchAll(pattern)) {
+        const start = match.index;
+        const end = start + match[0].length;
+        if (!rangeOverlaps(ranges, start, end)) ranges.push({ start, end });
       }
-    };
-    addStructural([
-      /https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|@[A-Za-z0-9_]+/giu,
-      // Product and channel names such as N1, HRT1, A2, and Boom93.
-      /(?=[\p{L}\p{N}-]*\p{L})(?=[\p{L}\p{N}-]*\p{N})[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu
-    ]);
+    }
+  }
+
+  function findProtectedRanges(text, options) {
+    const ranges = [];
+    addStructuralRanges(text, ranges, EARLY_STRUCTURAL_PATTERNS);
 
     // Exonyms outrank the name heuristics below, so `Washington` is localized
     // (or deliberately kept) instead of being swallowed as a foreign name.
     // Loanword spellings share this stage; capital exonyms, URLs, emails and
     // protected terms win any overlap.
-    const termRanges = protectedTermRanges(text, protectedTerms);
+    const termRanges = protectedTermRanges(text, options.customProtectedTerms);
     const exonymRanges = options.targetScript === "cyrillic"
       ? findExonymRanges(text, options.localizeCapitals)
       : [];
@@ -883,18 +921,7 @@
       if (!rangeOverlaps(ranges, range.start, range.end)) ranges.push(range);
     }
 
-    addStructural([
-      // Deliberately stylized casing: OpenAI, YouTube, TikToker, iPhone.
-      /[\p{L}]*\p{Ll}\p{Lu}[\p{L}\p{N}]*/gu,
-      // A capitalized foreign name containing q/w/x/y, with adjacent name parts.
-      // This keeps `Harry Kane` together instead of producing `Harry Кане`.
-      /(?:\p{Lu}[\p{L}'’]*\s+){0,2}\p{Lu}[\p{L}'’]*[QWXYqwxy][\p{L}'’]*(?:\s+\p{Lu}[\p{L}'’]*){0,2}/gu,
-      // Common non-BCMS letter sequences in capitalized Latin names, anywhere in
-      // the word and also word-initially (Chisinau, Shanghai, Thailand, Philadelphia).
-      // Preserve Richter rather than producing the invalid character-by-character
-      // `Рицхтер`; phonetic Rihter/Рихтер belongs to a separate name layer.
-      /(?:\p{Lu}[\p{L}'’]*\s+){0,2}(?:\p{Lu}[\p{L}'’]*(?:ch|sch|sh|th|ph|ck|tz|sz|cz|gy)|(?<![\p{L}'’])[CSTP]h)[\p{L}'’]*(?:\s+\p{Lu}[\p{L}'’]*){0,2}/gu
-    ]);
+    addStructuralRanges(text, ranges, LATE_STRUCTURAL_PATTERNS);
     findForeignNamePhrases(text, exonymRanges, ranges);
     for (const loanword of capitalizedLoanwords) {
       if (rangeOverlaps(ranges, loanword.start, loanword.end)) continue;
@@ -1252,9 +1279,15 @@
       ? options.targetScript : "original";
     const targetDialect = ["original", ...DIALECTS].includes(options.targetDialect)
       ? options.targetDialect : "original";
-    const customProtectedTerms = Array.isArray(options.customProtectedTerms)
-      ? options.customProtectedTerms.map((term) => String(term).trim()).filter(Boolean)
-      : [];
+    const suppliedTerms = options.customProtectedTerms;
+    const customProtectedTerms = [];
+    if (Array.isArray(suppliedTerms)) {
+      for (let index = 0, length = suppliedTerms.length; index < length; index += 1) {
+        if (!(index in suppliedTerms)) continue;
+        const term = String(suppliedTerms[index]).trim();
+        if (term) customProtectedTerms.push(term);
+      }
+    }
     const localizeCapitals = typeof options.localizeCapitals === "boolean" ? options.localizeCapitals : true;
     return { targetScript, targetDialect, customProtectedTerms, localizeCapitals };
   }
@@ -1264,8 +1297,7 @@
     if (options.targetScript === "original" && options.targetDialect === "original") {
       return Object.freeze({ text, dialectRanges: Object.freeze([]) });
     }
-    const protectedTerms = [...DEFAULT_PROTECTED_TERMS, ...options.customProtectedTerms];
-    const ranges = findProtectedRanges(text, protectedTerms, options);
+    const ranges = findProtectedRanges(text, options);
     if (ranges.length === 0) return convertUnprotectedTextDetailed(text, options);
 
     let cursor = 0;

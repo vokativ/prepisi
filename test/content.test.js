@@ -170,7 +170,10 @@ function createController(document, { highlights = false } = {}) {
 
 test("page controller converts eligible text and preserves code and foreign spans", () => {
   const document = new FakeDocument();
-  const article = element("p", "Mleko i Његош.");
+  const article = element("p", " \n ");
+  const first = new FakeText("Mleko i Његош.");
+  const second = new FakeText("Novo mesto.");
+  article.node.append(first, second);
   const code = element("code", "mleko = vrijeme");
   const english = element("p", "Mleko and vrijeme", { lang: "en" });
   document.body.append(article.node, code.node, english.node);
@@ -178,7 +181,9 @@ test("page controller converts eligible text and preserves code and foreign span
 
   const result = controller.apply({ targetScript: "cyrillic", targetDialect: "ijekavian" });
   assert.equal(result.active, true);
-  assert.equal(article.text.nodeValue, "Млијеко и Његош.");
+  assert.equal(article.text.nodeValue, " \n ");
+  assert.equal(first.nodeValue, "Млијеко и Његош.");
+  assert.equal(second.nodeValue, "Ново мјесто.");
   assert.equal(code.text.nodeValue, "mleko = vrijeme");
   assert.equal(english.text.nodeValue, "Mleko and vrijeme");
 });
@@ -285,6 +290,52 @@ function detach(node) {
 
 const TO_CYRILLIC = { targetScript: "cyrillic", targetDialect: "ijekavian" };
 const RESTORE = { targetScript: "original", targetDialect: "original" };
+
+test("page controller reevaluates the language preference on each apply", () => {
+  const document = new FakeDocument();
+  const paragraph = element("p", "Mleko je lepo.", { lang: "en" });
+  document.body.append(paragraph.node);
+  const { controller } = createController(document);
+
+  controller.apply(TO_CYRILLIC);
+  assert.equal(paragraph.text.nodeValue, "Mleko je lepo.");
+
+  controller.apply({ ...TO_CYRILLIC, respectForeignLanguageSpans: false });
+  assert.equal(paragraph.text.nodeValue, "Млијеко је лијепо.");
+
+  controller.apply(RESTORE);
+  assert.equal(paragraph.text.nodeValue, "Mleko je lepo.");
+  controller.apply(TO_CYRILLIC);
+  assert.equal(paragraph.text.nodeValue, "Mleko je lepo.");
+});
+
+test("observer batches reevaluate changed ancestor eligibility independently for each parent", () => {
+  const document = new FakeDocument();
+  const section = new FakeElement("section", { lang: "sr-Latn" });
+  const guarded = element("p", "Mleko je lepo.");
+  const open = element("p", "Mleko je lepo.");
+  section.append(guarded.node);
+  document.body.append(section, open.node);
+  const { controller, observer } = createController(document);
+  controller.apply(TO_CYRILLIC);
+  assert.equal(guarded.text.nodeValue, "Млијеко је лијепо.");
+
+  section.attributes.lang = "en";
+  const later = new FakeText("Novo mesto i vreme.");
+  guarded.node.append(later);
+  open.text.nodeValue = "Dete pije mleko.";
+  observer.emit([
+    { type: "childList", addedNodes: [later] },
+    { type: "characterData", target: open.text, addedNodes: [] }
+  ]);
+  assert.equal(later.nodeValue, "Novo mesto i vreme.");
+  assert.equal(open.text.nodeValue, "Дијете пије млијеко.");
+
+  section.attributes.lang = "sr-Latn";
+  later.nodeValue = "Mleko je lepo.";
+  observer.emit([{ type: "characterData", target: later, addedNodes: [] }]);
+  assert.equal(later.nodeValue, "Млијеко је лијепо.");
+});
 
 test("a page write into a converted node is converted again and becomes the new original", () => {
   const document = new FakeDocument();

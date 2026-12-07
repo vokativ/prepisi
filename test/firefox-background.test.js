@@ -14,6 +14,7 @@ function backgroundWithRules(rules) {
   const calls = { css: [], scripts: [], diagnostics: [], storageSets: [] };
   let listener;
   let filter;
+  const page = vm.createContext({});
   const context = vm.createContext({
     PrepisiSitePersistence: persistence,
     PrepisiFirefoxDiagnostics: {
@@ -43,7 +44,11 @@ function backgroundWithRules(rules) {
       permissions: { contains: async () => true },
       scripting: {
         insertCSS: async (details) => calls.css.push(details),
-        executeScript: async (details) => {
+        executeScript: async ({ func, args, ...details }) => {
+          if (func) {
+            const run = vm.runInContext(`(${func.toString()})`, page);
+            return [{ result: run(...args) }];
+          }
           calls.scripts.push(details);
           return [{ result: { stage: "auto-apply-complete", changedTextNodes: 3 } }];
         }
@@ -65,19 +70,16 @@ test("Firefox MV3 event page registers a top-level navigation listener", () => {
 
 test("Firefox MV3 event page injects ordered scripts only for a remembered rule", async () => {
   const remembered = backgroundWithRules({
-    "rts.rs": { targetScript: "cyrillic", targetDialect: "original" }
+    "rts.rs": { targetScript: "cyrillic", targetDialect: "original", highlightDialectChanges: true }
   });
   await remembered.listener({
     tabId: 7, frameId: 0, url: "https://www.rts.rs/lat/vesti.html"
   });
-  assert.deepEqual(JSON.parse(JSON.stringify(remembered.calls.css)), [{
-    target: { tabId: 7 }, files: ["src/highlight.css"]
-  }]);
+  assert.deepEqual(remembered.calls.css, []);
   assert.deepEqual(JSON.parse(JSON.stringify(remembered.calls.scripts[0].files)),
     Array.from(persistence.BASE_CONTENT_SCRIPTS));
   assert.deepEqual(remembered.calls.diagnostics.map((entry) => entry.stage), [
-    "background-start", "navigation-completed", "permission-checked",
-    "css-inserted", "scripts-executed"
+    "background-start", "navigation-completed", "permission-checked", "scripts-executed"
   ]);
   assert.equal(remembered.calls.diagnostics.at(-1).details.result, "changed:3");
 
@@ -93,6 +95,22 @@ test("Firefox MV3 event page injects ordered scripts only for a remembered rule"
   assert.deepEqual(forgotten.calls.diagnostics.map((entry) => entry.stage), [
     "background-start", "navigation-completed", "rule-missing"
   ]);
+});
+
+test("Firefox inserts CSS once per document and only for an opted-in dialect", async () => {
+  const navigation = { tabId: 7, frameId: 0, url: "https://www.rts.rs/lat/vesti.html" };
+  for (const highlightDialectChanges of [false, true]) {
+    const background = backgroundWithRules({
+      "rts.rs": { targetDialect: "ijekavian", highlightDialectChanges }
+    });
+    await background.listener(navigation);
+    await background.listener(navigation);
+    const css = JSON.parse(JSON.stringify(background.calls.css));
+    assert.deepEqual(css, highlightDialectChanges
+      ? [{ target: { tabId: 7 }, files: ["/src/highlight.css"] }] : []);
+    assert.equal(background.calls.diagnostics.filter(({ stage }) => stage === "css-inserted").length,
+      Number(highlightDialectChanges));
+  }
 });
 
 test("Firefox event page picks the file list from the stored rule at injection time", async () => {

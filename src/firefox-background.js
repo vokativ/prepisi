@@ -33,11 +33,24 @@
       host: site.key, tabId, result: allowed ? "granted" : "missing"
     });
     if (!allowed) return;
-    await webext.scripting.insertCSS({
-      target: { tabId },
-      files: ["src/highlight.css"]
-    });
-    await diagnostics?.record("css-inserted", { host: site.key, tabId });
+    if (persistence.needsHighlightCss(rule)) {
+      const cssMarker = persistence.PROGRAMMATIC_HIGHLIGHT_MARKER;
+      const target = { tabId };
+      const [current] = await webext.scripting.executeScript({
+        target,
+        func: (marker) => globalThis[marker] === true,
+        args: [cssMarker]
+      });
+      if (!current?.result) {
+        await webext.scripting.insertCSS(persistence.highlightCssInjection(tabId));
+        await webext.scripting.executeScript({
+          target,
+          func: (marker) => { globalThis[marker] = true; },
+          args: [cssMarker]
+        });
+        await diagnostics?.record("css-inserted", { host: site.key, tabId });
+      }
+    }
     const injectionResults = await webext.scripting.executeScript({
       target: { tabId },
       files: persistence.contentScriptsFor(rule)

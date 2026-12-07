@@ -225,7 +225,6 @@ test("registered site scripts are ordered, local, persistent, and top-frame only
     assert.equal(registration.persistAcrossSessions, true);
     assert.equal(registration.allFrames, undefined);
     assert.equal(registration.runAt, "document_idle");
-    assert.deepEqual(registration.css, ["src/highlight.css"]);
     assert.ok(registration.js.indexOf("src/converter.js") < registration.js.indexOf("src/content.js"));
     assert.ok(registration.js.indexOf("src/content.js") < registration.js.indexOf("src/auto-apply.js"));
     for (const file of registration.js) {
@@ -233,6 +232,26 @@ test("registered site scripts are ordered, local, persistent, and top-frame only
       assert.doesNotMatch(file, /^(?:https?:|\/)/u);
     }
   }
+});
+
+test("a registered dialect highlight pairs the packaged stylesheet with its marker script", () => {
+  const site = persistence.descriptorForUrl("https://example.com/");
+  for (const rule of [
+    { targetDialect: "original", highlightDialectChanges: true },
+    { highlightDialectChanges: true },
+    { targetDialect: "ijekavian", highlightDialectChanges: false },
+    { targetDialect: "ijekavian" }
+  ]) {
+    const registration = persistence.registrationFor(site, rule);
+    assert.equal(registration.css, undefined);
+    assert.equal(registration.js.includes("src/registered-highlight.js"), false);
+  }
+  const { css, js } = persistence.registrationFor(site, {
+    targetDialect: "ijekavian", highlightDialectChanges: true
+  });
+  assert.deepEqual(css, ["src/highlight.css"]);
+  assert.equal(fs.existsSync(path.join(root, css[0])), true);
+  assert.ok(js.includes("src/registered-highlight.js"));
 });
 
 test("registration uses one canonical ID for every explicit alias match", () => {
@@ -299,31 +318,47 @@ async function settle() {
 
 function popupHarness({
   url = "https://example.com/article", rules = {}, firefox = false,
-  preloaded = [], registered = {}, form = {}
+  preloaded = [], registered = {}, autoRule, form = {}
 } = {}) {
   const state = {
     injections: [], registrations: { ...registered }, appliedSettings: [],
+    cssInserts: [], cssRemoves: [],
     store: { siteRules: JSON.parse(JSON.stringify(rules)) },
     form: { targetScript: "original", targetDialect: "original", ...form }
   };
-  const page = vm.createContext({});
-  page.globalThis = page;
+  const page = vm.createContext();
   function installMarker(suppliedFile) {
     const file = suppliedFile.replace(/^\//u, "");
     if (file === "src/content.js") {
-      page.__PREPISI__ = {
+      page.__PREPISI__ ||= {
         version: "test",
-        getStatus: () => ({ active: state.appliedSettings.length > 0, options: state.appliedSettings.at(-1) || null }),
+        getStatus: () => statusFor(state.appliedSettings.at(-1)),
         apply: (settings) => {
           state.appliedSettings.push(settings);
-          return { active: settings.targetScript !== "original" || settings.targetDialect !== "original", changedTextNodes: 1 };
+          return { ...statusFor(settings), changedTextNodes: 1 };
         }
       };
+    } else if (file === "src/registered-highlight.js") {
+      vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), page);
     } else if (PAGE_MARKERS[file]) {
       page[PAGE_MARKERS[file]] = {};
     }
   }
   for (const file of preloaded) installMarker(file);
+  if (autoRule) {
+    page.__PREPISI_AUTO_APPLY_PROMISE__ = Promise.resolve();
+    if (firefox && persistence.needsHighlightCss(autoRule)) {
+      page[persistence.PROGRAMMATIC_HIGHLIGHT_MARKER] = true;
+    }
+    page.__PREPISI__.apply(autoRule);
+  }
+
+  function statusFor(options) {
+    return {
+      active: Boolean(options && (options.targetScript !== "original" || options.targetDialect !== "original")),
+      options: options || null
+    };
+  }
 
   const elements = new Map();
   const stub = (name) => {
@@ -345,8 +380,12 @@ function popupHarness({
     querySelectorAll: () => controls
   };
   const scripting = {
-    insertCSS: async () => undefined,
-    removeCSS: async () => undefined,
+    insertCSS: async (details) => {
+      state.cssInserts.push(JSON.parse(JSON.stringify(details)));
+    },
+    removeCSS: async (details) => {
+      state.cssRemoves.push(JSON.parse(JSON.stringify(details)));
+    },
     async executeScript({ files, func, args }) {
       if (files) {
         state.injections.push(Array.from(files));
@@ -407,9 +446,14 @@ function popupHarness({
     remember: () => stub("#remember-site"),
     async opened() { await settle(); },
     async choose(values) {
-      Object.assign(state.form, values);
+      const { highlightDialectChanges, ...modes } = values;
+      Object.assign(state.form, modes);
+      if (highlightDialectChanges !== undefined) stub("#highlight-dialect").checked = highlightDialectChanges;
       controls[0].listeners.change();
       await settle();
+    },
+    async restore() {
+      await stub("#restore").listeners.click();
     },
     async rememberToggle(on) {
       const checkbox = stub("#remember-site");
@@ -452,6 +496,73 @@ test("popup on a script-only tab loads no dialect files until a dialect is chose
   assert.deepEqual(popup.state.injections[1], [...DIALECT_FILES, "/src/content.js"]);
   assert.ok(popup.page.PrepisiDialectData);
   assert.equal(popup.state.appliedSettings.at(-1).targetDialect, "ijekavian");
+});
+
+test("popup inserts and removes the packaged CSS only on highlight transitions", async () => {
+  const popup = popupHarness();
+  const css = { target: { tabId: 1 }, files: ["/src/highlight.css"] };
+  await popup.opened();
+  await popup.choose({ targetScript: "latin", highlightDialectChanges: true });
+  await popup.choose({ targetDialect: "ijekavian", highlightDialectChanges: false });
+  assert.deepEqual(popup.state.cssInserts, []);
+  assert.deepEqual(popup.state.cssRemoves, []);
+
+  await popup.choose({ highlightDialectChanges: true });
+  await popup.choose({ targetScript: "cyrillic" });
+  assert.deepEqual(popup.state.cssInserts, [css]);
+  assert.deepEqual(popup.state.cssRemoves, []);
+
+  await popup.choose({ highlightDialectChanges: false });
+  await popup.choose({ targetDialect: "ekavian" });
+  assert.deepEqual(popup.state.cssRemoves, [css]);
+
+  await popup.choose({ highlightDialectChanges: true });
+  await popup.restore();
+  assert.deepEqual(popup.state.cssInserts, [css, css]);
+  assert.deepEqual(popup.state.cssRemoves, [css, css]);
+  assert.equal(popup.state.appliedSettings.at(-1).highlightDialectChanges, true);
+  assert.equal(popup.state.appliedSettings.at(-1).targetDialect, "original");
+});
+
+test("popup reuses registered CSS across Restore but removes Firefox's programmatic CSS", async () => {
+  const rule = { targetScript: "latin", targetDialect: "ijekavian", highlightDialectChanges: true };
+  const css = { target: { tabId: 1 }, files: ["/src/highlight.css"] };
+  for (const firefox of [false, true]) {
+    const site = persistence.descriptorForUrl("https://example.com/");
+    const preloaded = firefox ? persistence.contentScriptsFor(rule) : persistence.registrationFor(site, rule).js;
+    const popup = popupHarness({
+      firefox, rules: { [site.key]: rule }, preloaded, autoRule: rule
+    });
+    await popup.opened();
+    await popup.choose({ targetScript: "cyrillic" });
+    assert.deepEqual(popup.state.cssInserts, []);
+    assert.deepEqual(popup.state.cssRemoves, []);
+
+    await popup.restore();
+    await popup.choose({ targetDialect: "ijekavian" });
+    assert.deepEqual(popup.state.cssInserts, firefox ? [css] : []);
+    assert.deepEqual(popup.state.cssRemoves, firefox ? [css] : []);
+    assert.equal(popup.state.appliedSettings.at(-1).targetDialect, "ijekavian");
+    assert.equal(popup.state.appliedSettings.at(-1).highlightDialectChanges, true);
+  }
+});
+
+test("an auto-applied highlighted mode without a registered marker still needs programmatic CSS", async () => {
+  const rule = { targetScript: "latin", targetDialect: "ijekavian", highlightDialectChanges: true };
+  const site = persistence.descriptorForUrl("https://example.com/");
+  // A document can have loaded an older registration before the rule was
+  // updated. Auto-apply reads the stored choices, not the injected CSS list.
+  const registration = persistence.registrationFor(site, { ...rule, highlightDialectChanges: false });
+  const popup = popupHarness({
+    rules: { [site.key]: rule }, registered: { [site.id]: registration },
+    preloaded: registration.js, autoRule: rule
+  });
+  const css = { target: { tabId: 1 }, files: ["/src/highlight.css"] };
+  await popup.opened();
+  await popup.choose({ targetScript: "cyrillic" });
+  assert.deepEqual(popup.state.cssInserts, [css]);
+  await popup.restore();
+  assert.deepEqual(popup.state.cssRemoves, [css]);
 });
 
 test("popup injects only what a registered script-only tab is missing", async () => {

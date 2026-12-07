@@ -98,16 +98,18 @@
     return tab;
   }
 
-  // One round trip answers both questions: what the page controller reports,
-  // and which converter inputs this tab's isolated world already holds.
+  // Inspect the document's controller, converter inputs and CSS ownership in
+  // one call. A registered sheet can be reused but not removed via removeCSS.
   async function inspectPage(tab) {
     const results = await webext.scripting.executeScript({
       target: { tabId: tab.id },
-      func: (globalNames) => ({
+      func: (globalNames, cssMarker) => ({
         status: globalThis.__PREPISI__?.getStatus?.() || null,
+        programmaticCss: globalThis[cssMarker] === true,
+        registeredCss: globalThis.__PREPISI_REGISTERED_HIGHLIGHT_CSS__ === true,
         loaded: Object.fromEntries(globalNames.map((name) => [name, Boolean(globalThis[name])]))
       }),
-      args: [Object.values(PAGE_SCRIPT_GLOBALS)]
+      args: [Object.values(PAGE_SCRIPT_GLOBALS), persistence.PROGRAMMATIC_HIGHLIGHT_MARKER]
     });
     return results[0]?.result || { status: null, loaded: {} };
   }
@@ -229,21 +231,25 @@
 
   async function applyToPage(settings) {
     const tab = await activeTab();
-    const { loaded } = await inspectPage(tab);
-    try {
-      await webext.scripting.removeCSS({ target: { tabId: tab.id }, files: ["/src/highlight.css"] });
-    } catch (_) {
-      // There is nothing to remove on the first use in a tab.
-    }
-    await webext.scripting.insertCSS({ target: { tabId: tab.id }, files: ["/src/highlight.css"] });
+    const wantsHighlightCss = persistence.needsHighlightCss(settings);
+    const { loaded, programmaticCss, registeredCss } = await inspectPage(tab);
+    const keepProgrammaticCss = wantsHighlightCss && !registeredCss;
     await webext.scripting.executeScript({
       target: { tabId: tab.id },
       files: missingPageScripts(settings, loaded)
     });
+    if (keepProgrammaticCss !== Boolean(programmaticCss)) {
+      const injection = persistence.highlightCssInjection(tab.id);
+      if (keepProgrammaticCss) await webext.scripting.insertCSS(injection);
+      else await webext.scripting.removeCSS(injection);
+    }
     const results = await webext.scripting.executeScript({
       target: { tabId: tab.id },
-      func: (pageSettings) => globalThis.__PREPISI__.apply(pageSettings),
-      args: [settings]
+      func: (pageSettings, cssMarker, programmaticCss) => {
+        globalThis[cssMarker] = programmaticCss;
+        return globalThis.__PREPISI__.apply(pageSettings);
+      },
+      args: [settings, persistence.PROGRAMMATIC_HIGHLIGHT_MARKER, keepProgrammaticCss]
     });
     return results[0]?.result;
   }
