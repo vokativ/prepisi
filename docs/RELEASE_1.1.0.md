@@ -2,7 +2,7 @@
 
 Status (2026-12-08): Chrome **Pending review** (automatic publishing enabled);
 Firefox desktop/Android **Awaiting Review** (tagged source attached); Edge
-**not submitted** (Partner Center requires sign-in). Source version is 1.1.0
+**In review** (Partner Center, 7 business days expected). Source version is 1.1.0
 (`package.json` and `manifest.json`; `scripts/build-extension.mjs` and
 `scripts/package.mjs` read them, so `dist/prepisi-1.1.0-*.zip` is what
 `npm run package` produces). See the submission checklist below. The previous
@@ -198,8 +198,8 @@ Chrome Web Store (dashboard, automatic publishing as for 1.0.0):
 
 Microsoft Edge Add-ons (Partner Center):
 
-- [ ] Upload `dist/prepisi-1.1.0-edge.zip`.
-- [ ] Paste the "Notes for certification" text above.
+- [x] Uploaded `dist/prepisi-1.1.0-edge.zip` (verified; 1.1.0 In review).
+- [x] Pasted the approved "Notes for certification" text above.
 
 Firefox AMO (desktop and Android):
 
@@ -255,7 +255,6 @@ Run on Chrome and Firefox desktop with the built 1.1.0 package
 
 ## Owner actions
 
-- Sign back into Edge Partner Center so the prepared update can be submitted.
 - Re-check live store versions after approval and before announcing.
 - Still open from earlier releases: retest the Mozilla-signed XPI on Firefox
   desktop and Android (remembered navigation); optional Edge desktop/mobile smoke

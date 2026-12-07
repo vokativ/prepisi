@@ -8,8 +8,8 @@ last update 2026-12-04). Source `1.0.0` (commit `1f9c11d`, tag `v1.0.0`, pushed 
 
 1.1.0 is tagged at `7f7f152`. On 2026-12-08 the Chrome dashboard showed
 **Pending review** with automatic publishing enabled, and AMO showed
-**Awaiting Review** for desktop and Android with source attached. The Edge
-Partner Center session expired before upload. See [`RELEASE_1.1.0.md`](RELEASE_1.1.0.md).
+**Awaiting Review** for desktop and Android with source attached; Edge Partner
+Center showed 1.1.0 **In review**. See [`RELEASE_1.1.0.md`](RELEASE_1.1.0.md).
 
 ## Current state
 
