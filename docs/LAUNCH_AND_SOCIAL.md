@@ -1,22 +1,22 @@
 # Launch status, review reminders, and social posts
 
-Last updated: 2026-12-04. Source version: 1.0.0 (submitted to Chrome, Edge and AMO; in review); published version on all three stores: 0.9.3.
+Last updated: 2026-12-07. Source version: 1.0.0; published version on all three stores: **1.0.0** (approved and live, verified 2026-12-07; 0.9.3 superseded).
 Publisher display name and store mailbox: intentionally not recorded in this public repository.
 
 Promo lines below were produced by `src/converter.js`, not invented by hand.
 
 ## Current publication status
 
-| Store | Submitted | Status (live check 2026-12-03) | Where to check |
+| Store | Submitted | Status (live check 2026-12-07) | Where to check |
 | --- | --- | --- | --- |
-| Chrome Web Store | 2026-08-27 | **Live, v0.9.3** (listing "Updated August 27, 2026"; 1.0.0 Pending review, submitted 2026-12-04) | [Public Store Listing](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) |
-| Firefox AMO (desktop + Android) | 2026-08-25 | **Approved & Live**, v0.9.3 (AMO API: public; 1.0.0 Awaiting Review, submitted 2026-12-04) | [Public AMO Listing](https://addons.mozilla.org/firefox/addon/prepisi-converter/) |
-| Microsoft Edge Add-ons | 2026-08-25 | **Approved & Live**, v0.9.3, Productivity (last update 2026-08-25; 1.0.0 In review, submitted 2026-12-04) | [Public Edge Listing](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) |
+| Chrome Web Store | 2026-08-27 (1.0.0: 2026-12-04) | **Live, v1.0.0** (listing "Updated December 4, 2026") | [Public Store Listing](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) |
+| Firefox AMO (desktop + Android) | 2026-08-25 (1.0.0: 2026-12-04) | **Approved & Live**, v1.0.0 (AMO API `current_version`; last updated 2026-12-04) | [Public AMO Listing](https://addons.mozilla.org/firefox/addon/prepisi-converter/) |
+| Microsoft Edge Add-ons | 2026-08-25 (1.0.0: 2026-12-04) | **Approved & Live**, v1.0.0, Productivity (last update 2026-12-04) | [Public Edge Listing](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) |
 | Apple Safari / App Store | Not submitted | Paid Developer Program postponed | [developer.apple.com/account](https://developer.apple.com/account) |
 
-All three browser-store targets are published at 0.9.3 (verified 2026-12-03 via the
-public listing pages / AMO API / Edge listing endpoint, no login).
-Version 1.0.0 was submitted on 2026-12-04 and is in review on all three stores (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)). The remaining release gate
+All three browser-store targets are published at 1.0.0 (verified 2026-12-07 via the
+public listing page / AMO API / Edge listing endpoint, no login); 0.9.3 is superseded.
+Version 1.0.0 was submitted on 2026-12-04 and approved on all three stores (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)). The remaining release gate
 for Firefox is regression testing the exact signed XPI on desktop and Android;
 Safari is not a submitted store target.
 

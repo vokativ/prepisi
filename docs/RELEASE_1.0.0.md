@@ -1,18 +1,21 @@
 # Prepiši 1.0.0 — release preparation
 
-Status (2026-12-04): **submitted to Chrome Web Store, Microsoft Edge Add-ons and Firefox AMO; 1.0.0 is in review.** Commit `1f9c11d` and tag `v1.0.0` are pushed to origin.
-Chrome Web Store: Pending review (publishes automatically after review). Edge: In review. Firefox AMO (desktop + Android): Awaiting Review. 0.9.3 stays live on all three until 1.0.0 is approved.
+Status (2026-12-07): **1.0.0 is approved and live on Chrome Web Store, Microsoft Edge Add-ons and Firefox AMO** (submitted 2026-12-04; verified publicly 2026-12-07). 0.9.3 is superseded. Commit `1f9c11d` and tag `v1.0.0` are pushed to origin.
+Submission states on 2026-12-04 were Chrome: Pending review (automatic publishing), Edge: In review, Firefox AMO (desktop + Android): Awaiting Review.
 Source version is 1.0.0 (`package.json` and `manifest.json`;
 `scripts/build-extension.mjs` and `scripts/package.mjs` read them, so
 `dist/prepisi-1.0.0-*.zip` is what `npm run package` produces).
 
-Live baseline, checked 2026-12-03 without logging in (one request per store):
+Live check 2026-12-07 without logging in (one request per store):
 
 | Store | Live version | Evidence |
 | --- | --- | --- |
-| Chrome Web Store | 0.9.3, "Updated August 27, 2026" | public listing page |
-| Firefox AMO | 0.9.3, file created 2026-08-25 | `https://addons.mozilla.org/api/v5/addons/addon/prepisi-converter/` (status `public`) |
-| Microsoft Edge Add-ons | 0.9.3, last update 2026-08-25 | public `getproductdetailsbycrxid` listing endpoint |
+| Chrome Web Store | 1.0.0, "Updated December 4, 2026" | public listing page |
+| Firefox AMO | 1.0.0, add-on last updated 2026-12-04T02:01:46Z | `https://addons.mozilla.org/api/v5/addons/addon/prepisi-converter/` (`current_version`) |
+| Microsoft Edge Add-ons | 1.0.0, last update 2026-12-04 | public `getproductdetailsbycrxid` listing endpoint |
+
+Baseline before approval (checked 2026-12-03): 0.9.3 on all three stores
+(Chrome "Updated August 27, 2026"; AMO file created 2026-08-25; Edge last update 2026-08-25).
 
 ## What changed since 0.9.3
 

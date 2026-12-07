@@ -8,10 +8,10 @@ that promise are especially important.
 ## Supported versions
 
 Security fixes are made on `main` and released as a new version through the
-Chrome Web Store, Microsoft Edge Add-ons and Firefox Add-ons. Version 1.0.0 is
-in store review and 0.9.3 is the live store version at the time of writing; once
-1.0.0 is published, only the latest published version is supported. Older
-development archives and superseded store versions are not separately supported.
+Chrome Web Store, Microsoft Edge Add-ons and Firefox Add-ons. The supported
+version is 1.0.0, the latest published version (live on all three stores,
+verified 2026-12-07); only the latest published version is supported. Older
+development archives and superseded store versions (including 0.9.3) are not separately supported.
 
 ## Reporting a vulnerability
 

@@ -1,9 +1,10 @@
 # Project status and machine handoff
 
-Last updated: 2026-12-03. Live store versions re-checked on 2026-12-03 without
-logging in: Chrome Web Store 0.9.3 (listing updated 2026-08-27), Firefox AMO
-0.9.3 (public, file created 2026-08-25), and Microsoft Edge 0.9.3 (last update
-2026-08-25). Source is at **1.0.0, submitted 2026-12-04 to Chrome, Edge and AMO and in review** (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)); commit `1f9c11d` and tag `v1.0.0` are pushed to origin. 0.9.3 remains live on all three stores.
+Last updated: 2026-12-07. Live store versions re-checked on 2026-12-07 without
+logging in: Chrome Web Store **1.0.0** (listing "Updated December 4, 2026"),
+Firefox AMO **1.0.0** (API `current_version`, add-on last updated
+2026-12-04T02:01:46Z), and Microsoft Edge **1.0.0** (public listing endpoint,
+last update 2026-12-04). Source `1.0.0` (commit `1f9c11d`, tag `v1.0.0`, pushed to origin) was submitted 2026-12-04 and is **approved and live on all three stores**; 0.9.3 is superseded (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)).
 
 ## Current state
 
@@ -21,8 +22,8 @@ logging in: Chrome Web Store 0.9.3 (listing updated 2026-08-27), Firefox AMO
 - The interface can switch independently between Latin and Cyrillic.
 - Dialect changes can be highlighted without wrapping or rewriting page HTML.
 - Foreign capital names can be written as Serbian Cyrillic exonyms; the options
-  page toggle (`localizeCapitals`) is on by default and stored locally (source
-  1.0.0, not yet published).
+  page toggle (`localizeCapitals`) is on by default and stored locally
+  (published in 1.0.0).
 - The project makes no browsing-time network request and stores no page text.
 
 ## Verified baseline
@@ -314,8 +315,13 @@ commands documented in `CONTRIBUTING.md` and `docs/DIALECT_DATA.md`.
     `v1.0.0` with `git archive`. Submitted 2026-12-04: Chrome Web Store (Pending
     review, automatic publishing), Edge Partner Center (In review), AMO desktop
     + Android (Awaiting Review). Still open: the manual toggle smoke test on
-    Chrome/Firefox desktop and the signed-XPI Android retest. Re-check live
-    versions after approval. Safari stays postponed.
+    Chrome/Firefox desktop and the signed-XPI Android retest. **Update
+    (2026-12-07 re-check, no login, one request per store):** Chrome Web Store
+    listing shows Version 1.0.0 / "Updated December 4, 2026"; AMO API
+    `current_version` is 1.0.0 (last updated 2026-12-04T02:01:46Z); Edge
+    `getproductdetailsbycrxid` reports `version` 1.0.0 (last update 2026-12-04).
+    1.0.0 is therefore approved and live on all three stores and 0.9.3 is
+    superseded. Safari stays postponed.
 
 ## Browser test status and platform handoff
 

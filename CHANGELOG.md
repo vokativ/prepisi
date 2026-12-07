@@ -34,8 +34,8 @@ Work on `main` after the `v1.0.0` tag (commit `e7559c2`).
 ## [1.0.0] - 2026-12-04
 
 Submitted to the Chrome Web Store, Microsoft Edge Add-ons and Firefox Add-ons
-(desktop and Android) on 2026-12-04 and in review at the time of writing; 0.9.3
-remains the live store version until approval. Tag `v1.0.0`. No permission
+(desktop and Android) on 2026-12-04; approved and live on all three stores
+(verified 2026-12-07), superseding 0.9.3. Tag `v1.0.0`. No permission
 changes compared with 0.9.3 (see [`docs/RELEASE_1.0.0.md`](docs/RELEASE_1.0.0.md)).
 
 ### Added

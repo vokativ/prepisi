@@ -30,15 +30,15 @@ or telemetry, and no network request is made while you browse.
 
 ## Install
 
-| Browser | Listing | Live version | Version 1.0.0 |
-|---|---|---|---|
-| Chrome / Chromium | [Chrome Web Store](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) | 0.9.3 | submitted 2026-12-04, pending review |
-| Firefox (desktop and Android) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/prepisi-converter/) | 0.9.3 | submitted 2026-12-04, awaiting review |
-| Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) | 0.9.3 | submitted 2026-12-04, in review |
+| Browser | Listing | Live version |
+|---|---|---|
+| Chrome / Chromium | [Chrome Web Store](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) | 1.0.0 |
+| Firefox (desktop and Android) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/prepisi-converter/) | 1.0.0 |
+| Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) | 1.0.0 |
 
-The source on `main` is already at 1.0.0 and carries further unreleased work;
-see the [changelog](CHANGELOG.md). Store versions were last checked on
-2026-12-03 (see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)). Safari
+The source on `main` carries unreleased work after 1.0.0; see the
+[changelog](CHANGELOG.md). Store versions were last checked on
+2026-12-07 (see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)). Safari
 builds can be generated from the same source, but Prepiši is not on the App
 Store.
 
@@ -364,10 +364,10 @@ All browser packages use the same files in `src/`, including one small
 
 | Target | Repository state | Distribution path |
 |---|---|---|
-| Chrome desktop | Generated Chromium build; tested primary target; v0.9.3 published; 1.0.0 pending review | Chrome Web Store |
-| Edge desktop, Android, and iOS | Generated Edge package; v0.9.3 published, 1.0.0 in review; desktop and both mobile platforms still require smoke tests | Microsoft Edge Add-ons |
+| Chrome desktop | Generated Chromium build; tested primary target; v1.0.0 published | Chrome Web Store |
+| Edge desktop, Android, and iOS | Generated Edge package; v1.0.0 published; desktop and both mobile platforms still require smoke tests | Microsoft Edge Add-ons |
 | Brave and Opera desktop | Chromium compatibility candidates; test before claiming support | Chrome Web Store / Opera Add-ons |
-| Firefox desktop and Android | Generated MV3 build; v0.9.3 signed and published, 1.0.0 awaiting review; exact signed-package device regression remains | Mozilla Add-ons |
+| Firefox desktop and Android | Generated MV3 build; v1.0.0 signed and published; exact signed-package device regression remains | Mozilla Add-ons |
 | Safari macOS, iOS, and iPadOS | Generated web-extension source; Apple wrapper and device QA still required; App Store submission postponed | Xcode/App Store/TestFlight |
 | Yandex Android | Exploratory Chromium-mobile target after a published Chrome build | Chrome/Opera catalog or developer loading |
 | Orion iOS/iPadOS | Exploratory manual Safari-extension compatibility test, not a release target | User-installed compatible extension |
@@ -375,10 +375,10 @@ All browser packages use the same files in `src/`, including one small
 | Chrome Android and Firefox iOS | Not supported by those browsers' public extension models | None |
 
 The Edge target is a separately named package for Microsoft Partner Center but
-shares the Chromium manifest and runtime. Its v0.9.3 package is published
-in Microsoft Edge Add-ons (1.0.0 is in review); desktop and mobile smoke tests remain separate from
+shares the Chromium manifest and runtime. Its v1.0.0 package is published
+in Microsoft Edge Add-ons; desktop and mobile smoke tests remain separate from
 store publication. The Firefox target declares desktop 140 and Android 142
-minimums, a stable add-on ID, and no data collection; its v0.9.3 listing is
+minimums, a stable add-on ID, and no data collection; its v1.0.0 listing is
 signed and live, while exact signed-package regression testing remains open.
 The Safari target declares 17.2 for consistent Custom Highlight support but has
 not been submitted to Apple's store. See the compatibility research for the
