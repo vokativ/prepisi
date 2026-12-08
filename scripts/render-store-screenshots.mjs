@@ -73,39 +73,39 @@ function footer(label, example, note) {
   return `<div class="foot"><div class="lead"><b>${escape(label)}</b>${escape(example)}</div><div class="note">${escape(note)}</div></div>`;
 }
 
-// The article text of the N1 captures, shown full width so the changed words
-// are readable even in the stores' small previews.
-const N1_TEXT = { width: 1160, rect: [40, 392, 880, 532] };
-const INDEX_RECT = [0, 0, 1130, 760];
+// The captures are cropped to the part of the page worth reading, so every
+// frame shows its whole capture, scaled to the frame width.
+const STACK = { width: 1160 };
+const SIDE = { width: 560 };
 
 const slides = [
   {
-    file: "screenshot-1-dialect-n1.png",
+    file: "screenshot-1-dialect-danas.png",
     html: page({
       title: "Pretvaranje izgovora • Dialect Conversion",
       subtitle: "Ekavica ↔ ijekavica ↔ ikavica, uz pravila za reči čije značenje zavisi od konteksta",
-      body: `<div class="row stack">${frame({ image: live("n1-source.png"), address: "n1info.rs (Izvorno: Ekavica)", badge: "IZVORNO (EKAVICA)", ...N1_TEXT })}${frame({ image: live("n1-dialect.png"), address: "n1info.rs (Prepiši: Ijekavica)", badge: "PREPIŠI → IJEKAVICA", accent: true, ...N1_TEXT })}</div>`,
-      footer: footer("Primer konverzije:", "nedeljnu liniju → nedjeljnu liniju   |   Severni morski put → Sjeverni morski put",
-        "Oko 29.500 parova oblika (rečnik Matice srpske, srLex/hrLex) • 100% lokalno • Ništa se ne šalje na server")
+      body: `<div class="row stack" style="gap:44px">${frame({ image: live("danas-weather-source.png"), address: "danas.rs/vesti/drustvo (Izvorno: ekavica)", badge: "IZVORNO (EKAVICA)", ...STACK })}${frame({ image: live("danas-weather-ijekavian.png"), address: "danas.rs/vesti/drustvo (Prepiši: ijekavica)", badge: "PREPIŠI → IJEKAVICA", accent: true, ...STACK })}</div>`,
+      footer: footer("Primer konverzije:", "umeren → umjeren   |   mestimično → mjestimično   |   pre podne → prije podne   |   severu → sjeveru",
+        "Oko 29.500 parova oblika (rečnik Matice srpske, srLex/hrLex) • Izmene se po želji ističu • 100% lokalno")
     })
   },
   {
-    file: "screenshot-2-script-n1.png",
+    file: "screenshot-2-script-rts.png",
     html: page({
       title: "Pretvaranje pisma • Script Conversion",
-      subtitle: "Dvosmerna transliteracija između latinice i ćirilice uz očuvanje složenih digrafa",
-      body: `<div class="row stack">${frame({ image: live("n1-source.png"), address: "n1info.rs (Izvorna latinica)", badge: "IZVORNO (LATINICA)", ...N1_TEXT })}${frame({ image: live("n1-script.png"), address: "n1info.rs (Prepiši: ćirilica)", badge: "PREPIŠI → ĆIRILICA", accent: true, ...N1_TEXT })}</div>`,
-      footer: footer("Preslikavanje teksta:", "Kina se priprema … → Кина се припрема …",
-        "Ispravna pravila za LJ, NJ, DŽ, D+J i crnogorska slova Ś/Ź • Brza konverzija i na dugim stranicama")
+      subtitle: "Dvosmerna transliteracija između ćirilice i latinice uz očuvanje složenih digrafa",
+      body: `<div class="row" style="align-items:flex-start">${frame({ image: live("rts-science-source.png"), address: "rts.rs/magazin/nauka (Izvorna ćirilica)", badge: "IZVORNO (ĆIRILICA)", ...SIDE })}${frame({ image: live("rts-science-latin.png"), address: "rts.rs/magazin/nauka (Prepiši: latinica)", badge: "PREPIŠI → LATINICA", accent: true, ...SIDE })}</div>`,
+      footer: footer("Preslikavanje teksta:", "Древни расед испод јужне Африке → Drevni rased ispod južne Afrike   |   џиновски → džinovski",
+        "Ispravna pravila za LJ, NJ, DŽ, D+J i crnogorska slova Ś/Ź: најстабилнијих → najstabilnijih • Brza konverzija i na dugim stranicama")
     })
   },
   {
-    file: "screenshot-3-script-index.png",
+    file: "screenshot-3-script-jutarnji.png",
     html: page({
-      title: "Čitanje regionalnih portala • Index.hr",
+      title: "Čitanje regionalnih portala • Jutarnji.hr",
       subtitle: "Vesti iz Hrvatske na ćirilici uz zaštitu stranih ličnih imena",
-      body: `<div class="row">${frame({ image: live("index-source.png"), address: "index.hr/magazin/clanak", badge: "INDEX.HR (IZVORNO)", rect: INDEX_RECT })}${frame({ image: live("index-script.png"), address: "index.hr/magazin/clanak (ćirilica)", badge: "INDEX.HR (ĆIRILICA)", accent: true, rect: INDEX_RECT })}</div>`,
-      footer: footer("Zaštita stranih imena:", "Taron Egerton otkrio … → Тарон Егертон открио реакцију Toma Hardyja …",
+      body: `<div class="row stack" style="gap:44px">${frame({ image: live("jutarnji-nasa-source.png"), address: "jutarnji.hr/life/znanost (Izvorno: latinica)", badge: "JUTARNJI.HR (IZVORNO)", ...STACK })}${frame({ image: live("jutarnji-nasa-cyrillic.png"), address: "jutarnji.hr/life/znanost (ćirilica)", badge: "JUTARNJI.HR (ĆIRILICA)", accent: true, ...STACK })}</div>`,
+      footer: footer("Zaštita stranih imena:", "NANCY GRACE ROMAN ostaje u izvornom obliku   |   NASA objavila prve snimke → НАСА објавила прве снимке",
         "Strana imena i brendovi ostaju u izvornom obliku • Linkovi, slike i raspored ostaju nepromenjeni")
     })
   },
@@ -114,7 +114,7 @@ const slides = [
     html: page({
       title: "Regionalna podrška i privatnost • 100% Offline",
       subtitle: "Prepiši radi isključivo u tvom pregledaču: bez servera, bez registracije, bez telemetrije",
-      body: `<div class="row tall">${frame({ image: live("klix-script.png"), address: "klix.ba/magazin/kultura (ćirilica)", badge: "KLIX.BA (ĆIRILICA)", accent: true, width: 740 })}
+      body: `<div class="row tall">${frame({ image: live("klix-letterboxd-cyrillic.png"), address: "klix.ba/biznis/investicije (ćirilica)", badge: "KLIX.BA (ĆIRILICA)", accent: true, width: 740 })}
         <div class="cards">
           <div class="card"><h2>100% lokalno i privatno</h2><p>Nijedan bajt teksta koji čitaš ne napušta tvoj računar. Nema analitike ni telemetrije.</p></div>
           <div class="card"><h2>Brzo i štedljivo</h2><p>Stranica se pretvara odmah, bez ponovnog učitavanja, uz malo memorije po kartici.</p></div>

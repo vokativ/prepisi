@@ -87,12 +87,12 @@ To run the current source instead, see [Quickstart for developers](#quickstart-f
 ### Screenshots
 
 <p align="center">
-  <img src="docs/images/store/screenshot-1-dialect-n1.png" alt="Dialect conversion on N1" width="48%">
-  <img src="docs/images/store/screenshot-2-script-n1.png" alt="Script conversion on N1" width="48%">
+  <img src="docs/images/store/screenshot-1-dialect-danas.png" alt="Dialect conversion on Danas" width="48%">
+  <img src="docs/images/store/screenshot-2-script-rts.png" alt="Script conversion on RTS" width="48%">
 </p>
 <p align="center">
-  <img src="docs/images/store/screenshot-3-script-index.png" alt="Script conversion on Index.hr" width="48%">
-  <img src="docs/images/store/screenshot-4-privacy-klix.png" alt="Privacy summary shown with Klix" width="48%">
+  <img src="docs/images/store/screenshot-3-script-jutarnji.png" alt="Script conversion on Jutarnji.hr" width="48%">
+  <img src="docs/images/store/screenshot-4-privacy-klix.png" alt="Privacy summary shown with Klix.ba" width="48%">
 </p>
 
 ## Quickstart for developers

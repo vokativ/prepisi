@@ -48,54 +48,65 @@ with RTS.
 What each panel must show:
 
 - **Croatian and Bosnian portals:** Latin → Cyrillic. Dialect is optional.
-- **Serbian portal:** two conversions of the same N1 headline — dialect
-  (Ekavian → Ijekavian) and script (Latin → Cyrillic).
+- **Serbian portals:** dialect (Ekavian → Ijekavian) on a Latin article and
+  script (Cyrillic → Latin) on a Cyrillic one.
 
 The four store slides are framed from the `docs/images/live/` captures by
 `node scripts/render-store-screenshots.mjs` (headless Chrome, temporary
-profile). They were re-rendered for 1.1.0 on 2026-12-08: the vocabulary figure
-is now about 29,500 form pairs, the missing-glyph boxes are gone, and the N1
-slides show the article text large enough to read in store previews. 1.1.0
-produces the same output as the captures for their visible text.
+profile). They were re-rendered for 1.1.0 on 2026-12-08 from fresh captures of
+articles published 2026-12-07/08 on four different portals (Danas, RTS,
+Jutarnji, Klix.ba), converted by the built `build/chromium` extension 1.1.0
+loaded into a temporary headless Chrome profile; the vocabulary figure is
+about 29,500 form pairs. Each capture is a crop of the 1280-px-wide page at 2×
+device pixel ratio (RTS and Klix are scaled down to 1120/1600 px wide).
 
 | File | Size | Use |
 | --- | --- | --- |
 | `docs/images/badges/badge-chrome.svg` | Vector SVG | README & web store badge (Chrome) |
 | `docs/images/badges/badge-firefox.svg` | Vector SVG | README & web store badge (Firefox) |
 | `docs/images/badges/badge-edge.svg` | Vector SVG | README & web store badge (Edge) |
-| `docs/images/store/screenshot-1-dialect-n1.png` | 1280×800 | Store Slide 1: Dialect Conversion (Ekavica ↔ Ijekavica) |
-| `docs/images/store/screenshot-2-script-n1.png` | 1280×800 | Store Slide 2: Script Conversion (Latinica ↔ Ćirilica) |
-| `docs/images/store/screenshot-3-script-index.png` | 1280×800 | Store Slide 3: Regional Reading & Name Protection (Index.hr) |
-| `docs/images/store/screenshot-4-privacy-klix.png` | 1280×800 | Store Slide 4: Regional Coverage & 100% Privacy (Klix.ba) |
-| `docs/images/live/n1-source.png` | 950×540 | N1 source, Latin/Ekavian |
-| `docs/images/live/n1-dialect.png` | 950×540 | N1 after Ekavian → Ijekavian |
-| `docs/images/live/n1-script.png` | 950×540 | N1 after Latinica → Ćirilica |
-| `docs/images/live/index-source.png` / `index-script.png` | 1305×760 each | Index.hr source → Cyrillic pair |
-| `docs/images/live/klix-source.png` / `klix-script.png` | 900×510 each | Klix.ba source → Cyrillic pair |
-| `docs/images/preview-conversion.png` | 1600×2042 | README full vertical collage |
+| `docs/images/store/screenshot-1-dialect-danas.png` | 1280×800 | Store Slide 1: Dialect Conversion (Ekavica → Ijekavica, Danas) |
+| `docs/images/store/screenshot-2-script-rts.png` | 1280×800 | Store Slide 2: Script Conversion (Ćirilica → Latinica, RTS) |
+| `docs/images/store/screenshot-3-script-jutarnji.png` | 1280×800 | Store Slide 3: Regional Reading & Name Protection (Jutarnji.hr, Latinica → Ćirilica) |
+| `docs/images/store/screenshot-4-privacy-klix.png` | 1280×800 | Store Slide 4: Regional Coverage & 100% Privacy (Klix.ba, Latinica → Ćirilica) |
+| `docs/images/live/danas-weather-source.png` | 1400×166 | Danas weather lead, Latin/Ekavian |
+| `docs/images/live/danas-weather-ijekavian.png` | 1400×166 | Same lead after Ekavian → Ijekavian, with the optional change highlight on |
+| `docs/images/live/rts-science-source.png` | 1120×948 | RTS science article head, Cyrillic |
+| `docs/images/live/rts-science-latin.png` | 1120×933 | Same after Ćirilica → Latinica |
+| `docs/images/live/jutarnji-nasa-source.png` | 2360×380 | Jutarnji headline with the `NANCY GRACE ROMAN` kicker, Latin |
+| `docs/images/live/jutarnji-nasa-cyrillic.png` | 2360×380 | Same after Latinica → Ćirilica (kicker unchanged) |
+| `docs/images/live/klix-letterboxd-source.png` | 1600×779 | Klix.ba headline and photo, Latin |
+| `docs/images/live/klix-letterboxd-cyrillic.png` | 1600×779 | Same after Latinica → Ćirilica (`The New York Times`, `Letterboxd` unchanged) |
+| `docs/images/preview-conversion.png` | 1600×2042 | README full vertical collage (older captures: N1, Index.hr, Klix.ba) |
 | `docs/images/social-card-1200x630.png` | 1200×630 | Compact overview only |
 | `docs/images/store-promo-tile-440x280.png` | 440×280 | Chrome Web Store small promo tile |
-Use the individual files as a **four-image carousel** on LinkedIn or X: N1
-source → N1 Ijekavian, then Index.hr source → Index.hr Cyrillic; make Klix a
-second carousel or a later post. Actual side-by-side screenshots are clearer
-than an illustrated explainer on a phone.
 
-These are actual browser screenshots made after accepting each portal's cookie
-banner and applying the shipped converter. They show ordinary public portal
-layout and advertising; no account UI, comments, or private content is
-present. N1, Index.hr, Klix.ba, RTS, NSPM, and Vijesti.me are **not
-partners**, have not endorsed Prepiši, and were not asked for permission to
-depict their public page layout. Any caption or post using these images must
-say so explicitly (e.g. "unaffiliated example, no endorsement implied") and
-must not be phrased as a joint announcement. Do not pitch these six outlets'
-editorial desks about Prepiši while their screenshots remain unlabeled this
-way — see "Outreach: who to inform" below.
+Use the individual files as a **four-image carousel** on LinkedIn or X: Danas
+source → Danas Ijekavian, then Jutarnji source → Jutarnji Cyrillic; make RTS
+and Klix a second carousel or a later post. Actual side-by-side screenshots are
+clearer than an illustrated explainer on a phone.
 
-- **N1 (Srbija), dialect & script.** Article *"Polarni put svile"* (`https://n1info.rs/svet/polarni-ledeni-put-svile-rusija-kina/`).
-  - Dialect: `nedeljnu liniju ... Severni morski put` → `nedjeljnu liniju ... Sjeverni morski put`.
-  - Script: `Kina se priprema ...` → `Кина се припрема ...`.
-- **Index.hr (Hrvatska), script.** `Taron Egerton otkrio reakciju Toma Hardyja ...` → `Тарон Егертон открио реакцију Toma Hardyja ...`.
-- **Klix.ba (BiH), script.** `"Hadžićko ljeto 2026" ...` → `"Хаџићко љето 2026" ...`.
+These are actual browser screenshots made (after accepting each portal's cookie
+banner where one appeared) by applying the shipped converter. They show ordinary
+public portal layout and advertising; no account UI, comments, or private
+content is present. Danas, RTS, Jutarnji, Klix.ba, N1, Index.hr, NSPM, and
+Vijesti.me are **not partners**, have not endorsed Prepiši, and were not asked
+for permission to depict their public page layout. Any caption or post using
+these images must say so explicitly (e.g. "unaffiliated example, no
+endorsement implied") and must not be phrased as a joint announcement. Do not
+pitch these outlets' editorial desks about Prepiši while their screenshots
+remain unlabeled this way — see "Outreach: who to inform" below.
+
+Captured 2026-12-08 (source URLs; all public, no login):
+
+- **Danas (Srbija), dialect.** *"Danas mešovite padavine, ujutro mraz i poledica"* (`https://www.danas.rs/vesti/drustvo/danas-mesovite-padavine-ujutro-mraz-i-poledica/`), Beta weather report, first paragraph.
+  - `umeren` → `umjeren`, `mestimično` → `mjestimično`, `pre podne` → `prije podne`, `severu` → `sjeveru`, `posle podne` → `poslije podne`.
+- **RTS (Srbija), script.** *"Древни расед испод јужне Африке поново се активира после више од 100 милиона година мировања"* (`https://www.rts.rs/magazin/nauka/6100157/rased-budjenje-tektonske-ploce-afrika-bpocvana.html`).
+  - `Древни расед испод јужне Африке …` → `Drevni rased ispod južne Afrike …`, `џиновски` → `džinovski`, `најстабилнијих` → `najstabilnijih`.
+- **Jutarnji (Hrvatska), script and name protection.** *"FOTO: NASA objavila prve snimke novog svemirskog teleskopa. Senzacionalne su"* (`https://www.jutarnji.hr/life/znanost/nasa-objavila-prve-snimke-novog-svemirskog-teleskopa-senzacionalne-su-15772653`).
+  - `FOTO: NASA objavila prve snimke …` → `ФОТО: НАСА објавила прве снимке …`; the `NANCY GRACE ROMAN` kicker stays Latin.
+- **Klix.ba (BiH), script and name protection.** *"The New York Times kupuje filmsku platformu Letterboxd za 330 miliona dolara"* (`https://www.klix.ba/biznis/investicije/the-new-york-times-kupuje-filmsku-platformu-letterboxd-za-330-miliona-dolara/261207278`).
+  - `kupuje filmsku platformu … za 330 miliona dolara` → `купује филмску платформу … за 330 милиона долара`; `The New York Times` and `Letterboxd` stay Latin.
 
 ## Social drafts
 
@@ -104,9 +115,9 @@ short for phone clients. Put the GitHub link on its own line.
 
 ### Talking points
 
-- N1, Index.hr i Klix ne pišu istim pismom. Na srpskom portalu Prepiši menja i
-  izgovor (ekavica ↔ ijekavica) i pismo (latinica ↔ ćirilica). Na hrvatskom i
-  bosanskom portalu prvo se vidi prelaz latinica → ćirilica.
+- Danas, RTS, Jutarnji i Klix ne pišu istim pismom. Na srpskom portalu Prepiši
+  menja i izgovor (ekavica ↔ ijekavica) i pismo (ćirilica ↔ latinica). Na
+  hrvatskom i bosanskom portalu prvo se vidi prelaz latinica → ćirilica.
 - Radi u tabu, bez naloga, bez slanja teksta na server.
 - Firefox i na Androidu, čim AMO potpiše paket.
 - Otvoren kod, GPL-3.0.
@@ -118,24 +129,24 @@ short for phone clients. Put the GitHub link on its own line.
 
 Prepiši pretvara tekst na stranici koju već čitaš.
 
-N1: ekavica → ijekavica, i odvojeno latinica → ćirilica
-Index.hr: latinica → ćirilica
-Klix.ba: latinica → ćirilica
+Danas: ekavica → ijekavica
+RTS: ćirilica → latinica
+Jutarnji i Klix.ba: latinica → ćirilica
 
 100% offline. Nema telemetrije. GPL-3.0.
 
 https://github.com/vokativ/prepisi
 ```
 
-Attach the individual N1 source and N1 Ijekavian screenshots first; add the
-Index.hr source/Cyrillic pair as the next carousel items. They remain legible
-on a phone. The 1200×630 card is only a compact alternative.
+Attach the individual Danas source and Danas Ijekavian screenshots first; add
+the Jutarnji source/Cyrillic pair as the next carousel items. They remain
+legible on a phone. The 1200×630 card is only a compact alternative.
 
 ### X / Twitter scaffold
 
 ```text
-Prepiši: latinica ↔ ćirilica na Indexu i Klixu.
-Na N1 i izgovor i pismo.
+Prepiši: ekavica → ijekavica na Danasu, ćirilica ↔ latinica na RTS-u,
+Jutarnjem i Klixu.
 
 https://github.com/vokativ/prepisi
 ```
@@ -220,12 +231,13 @@ never implying institutional endorsement.
 - **Fakultet za crnogorski jezik i književnost (FCJK)** — `info@fcjk.me`, <https://fcjk.ac.me/>. Best point of contact for the Montenegrin ś/ź handling specifically.
 - **Udruženje za odbranu ćirilice „Dobrica Erić"** — `info@cirilica-beograd.rs`. Cyrillic-preservation association; likely receptive but the most politically loaded single contact on this list — lead with "supports both scripts equally," not "helps Cyrillic."
 
-### Deliberately deferred — the six portals shown in screenshots
+### Deliberately deferred — the portals shown in screenshots
 
-**Do not contact N1, Index.hr, Klix.ba, RTS, NSPM, or Vijesti.me yet.**
+**Do not contact Danas, Jutarnji, N1, Index.hr, Klix.ba, RTS, NSPM, or Vijesti.me yet.**
 Their pages appear unlabeled in Prepiši's own screenshots; reaching out to
 their web desks (`webredakcija@n1info.com`, `desk@index.hr`,
-`redakcija@klix.ba`, `webdesk@rts.rs`, `nspm@tsbest.net`, `portal@vijesti.me`)
+`redakcija@klix.ba`, `webdesk@rts.rs`, `nspm@tsbest.net`, `portal@vijesti.me`;
+no desk address has been collected yet for Danas or Jutarnji)
 before that is fixed risks reading as an unsolicited endorsement claim. Add
 the disclaimer above (done, see "Promo graphics") to every place a screenshot
 is posted publicly first, then treat these as low-priority general-desk tips,
