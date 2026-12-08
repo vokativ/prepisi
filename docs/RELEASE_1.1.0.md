@@ -256,9 +256,10 @@ Run on Chrome and Firefox desktop with the built 1.1.0 package
 ## Owner actions
 
 - Re-check live store versions after approval and before announcing.
-- After Chrome and Edge approve 1.1.0, replace their listing screenshots with
-  the re-rendered `docs/images/store/` slides (AMO already has them). Editing
-  those listings during review would resubmit the item and restart the review.
+- Done 2026-12-08: Chrome and Edge listing screenshots and small promo tile
+  replaced with the re-rendered `docs/images/store/` slides; both listing
+  updates submitted for review (Chrome Pending review, Edge In review). AMO
+  already had them.
 - Still open from earlier releases: retest the Mozilla-signed XPI on Firefox
   desktop and Android (remembered navigation); optional Edge desktop/mobile smoke
   tests.

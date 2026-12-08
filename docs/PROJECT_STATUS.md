@@ -7,8 +7,12 @@ endpoint). Source 1.1.0 (tag `v1.1.0`, commit `7f7f152`) was submitted
 2026-12-08 and is **approved and live on all three stores**; 1.0.0 is
 superseded. See [`RELEASE_1.1.0.md`](RELEASE_1.1.0.md).
 
-Owner action: Chrome and Edge listings still show the older screenshots;
-upload the `docs/images/store/` slides there (AMO already has them).
+Listing update (2026-12-08): the four `docs/images/store/` slides went to all
+three stores and the new 440×280 promo tile to Chrome and Edge. AMO is live; the Chrome listing
+update is **Pending review** (auto-publish) and the Edge listing update is
+**In review** (all four languages). The 1.1.0 package stays live meanwhile.
+GitHub release [v1.1.0](https://github.com/vokativ/prepisi/releases/tag/v1.1.0)
+carries the four store zips and checksums.
 
 ## Current state
 
