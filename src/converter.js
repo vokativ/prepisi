@@ -868,6 +868,9 @@
   const EARLY_STRUCTURAL_PATTERNS = [
     [/:\/\/|www\.|@/iu,
       /https?:\/\/[^\s<>"']+|www\.[^\s<>"']+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|@[A-Za-z0-9_]+/giu],
+    // Bare host names (Nova.rs, b92.net, danas.rs/pogledi) ending in a real TLD.
+    [/\.(?:rs|hr|ba|me|si|mk|al|bg|ro|hu|at|de|ch|it|fr|es|uk|eu|ru|ua|com|net|org|info|io|tv|co|app|dev|news)(?![\p{L}\p{N}])/iu,
+      /(?<![\p{L}\p{N}.@-])[\p{L}\p{N}][\p{L}\p{N}-]+(?:\.[\p{L}\p{N}][\p{L}\p{N}-]*)*\.(?:rs|hr|ba|me|si|mk|al|bg|ro|hu|at|de|ch|it|fr|es|uk|eu|ru|ua|com|net|org|info|io|tv|co|app|dev|news)(?![\p{L}\p{N}])(?:\/[^\s<>"']*[\p{L}\p{N}\/_-])?/giu],
     // Product and channel names such as N1, HRT1, A2, and Boom93.
     [/\p{N}/u, /(?=[\p{L}\p{N}-]*\p{L})(?=[\p{L}\p{N}-]*\p{N})[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu]
   ];

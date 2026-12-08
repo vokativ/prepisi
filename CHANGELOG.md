@@ -7,6 +7,12 @@ and review state are tracked in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.m
 
 ## [Unreleased]
 
+### Fixed
+
+- Site names written as domains (`Nova.rs`, `N1info.rs`, `b92.net`, photo
+  credits such as `Vesna Lalić/Nova.rs`) stay in Latin when converting to
+  Cyrillic instead of becoming `Нова.рс`.
+
 ## [1.1.0] - in review
 
 Submitted to Chrome Web Store, Firefox Add-ons and Microsoft Edge Add-ons.

@@ -1235,3 +1235,49 @@ test("Ekavian mesni/mesna stays 'of meat' and becomes mjesni only for local admi
     ["Мјесни одбор.", "Месни одбор."]
   ], dialect("ekavian"));
 });
+
+test("keeps bare domain names Latin while converting surrounding words", () => {
+  const cyr = script("cyrillic");
+  assert.equal(
+    converter.convertText("Postavi Nova.rs za omiljeni Google izvor", cyr),
+    "Постави Nova.rs за омиљени Google извор"
+  );
+  assert.equal(
+    converter.convertText("Čitaj N1info.rs, Index.hr, Klix.ba i b92.net.", cyr),
+    "Читај N1info.rs, Index.hr, Klix.ba и b92.net."
+  );
+  assert.equal(
+    converter.convertText("Vidi danas.rs/vesti/tekst. Dobro", cyr),
+    "Види danas.rs/vesti/tekst. Добро"
+  );
+  assert.equal(
+    converter.convertText("example.com i sub.domain.co.uk", cyr),
+    "example.com и sub.domain.co.uk"
+  );
+  assert.equal(
+    converter.convertText("Foto: Vesna Lalić/Nova.rs", cyr),
+    "Фото: Весна Лалић/Nova.rs"
+  );
+  assert.equal(
+    converter.convertText("Mleko na Vijesti.me i dete", dialect("ijekavian", "cyrillic")),
+    "Млијеко на Vijesti.me и дијете"
+  );
+});
+
+test("bare domain protection leaves dialect ranges aligned", () => {
+  const { text, dialectRanges } = converter.convertTextDetailed(
+    "Mleko na Nova.rs i dete",
+    dialect("ijekavian", "cyrillic")
+  );
+  assert.deepEqual(
+    dialectRanges.map((range) => text.slice(range.start, range.end)),
+    ["Млијеко", "дијете"]
+  );
+});
+
+test("bare domain protection does not touch numbers, dates, abbreviations or initials", () => {
+  assert.equal(
+    converter.convertText("Cena je 1.250,00 din, 12.5.2024. dr. Ivić, tj. dobro, St. Louis, J.K. Rowling", script("cyrillic")),
+    "Цена је 1.250,00 дин, 12.5.2024. др. Ивић, тј. добро, Ст. Лоуис, Ј.К. Rowling"
+  );
+});
