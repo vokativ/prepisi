@@ -90,13 +90,13 @@ const slides = [
     })
   },
   {
-    file: "screenshot-2-script-rts.png",
+    file: "screenshot-2-script-n1.png",
     html: page({
       title: "Pretvaranje pisma • Script Conversion",
-      subtitle: "Dvosmerna transliteracija između ćirilice i latinice uz očuvanje složenih digrafa",
-      body: `<div class="row" style="align-items:flex-start">${frame({ image: live("rts-science-source.png"), address: "rts.rs/magazin/nauka (Izvorna ćirilica)", badge: "IZVORNO (ĆIRILICA)", ...SIDE })}${frame({ image: live("rts-science-latin.png"), address: "rts.rs/magazin/nauka (Prepiši: latinica)", badge: "PREPIŠI → LATINICA", accent: true, ...SIDE })}</div>`,
-      footer: footer("Preslikavanje teksta:", "Древни расед испод јужне Африке → Drevni rased ispod južne Afrike   |   џиновски → džinovski",
-        "Ispravna pravila za LJ, NJ, DŽ, D+J i crnogorska slova Ś/Ź: најстабилнијих → najstabilnijih • Brza konverzija i na dugim stranicama")
+      subtitle: "Dvosmerna transliteracija između latinice i ćirilice uz očuvanje složenih digrafa",
+      body: `<div class="row" style="align-items:flex-start">${frame({ image: live("n1-ice-source.png"), address: "n1info.rs/magazin/lifestyle (Izvorna latinica)", badge: "IZVORNO (LATINICA)", ...SIDE })}${frame({ image: live("n1-ice-cyrillic.png"), address: "n1info.rs/magazin/lifestyle (Prepiši: ćirilica)", badge: "PREPIŠI → ĆIRILICA", accent: true, ...SIDE })}</div>`,
+      footer: footer("Preslikavanje teksta:", "objašnjava da li je kuhinjska so najbolje rešenje → објашњава да ли је кухињска со најбоље решење",
+        "Ispravna pravila za LJ, NJ, DŽ, D+J i crnogorska slova Ś/Ź • Brza konverzija i na dugim stranicama")
     })
   },
   {
