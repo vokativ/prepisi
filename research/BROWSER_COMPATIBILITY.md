@@ -1,8 +1,10 @@
 # Browser compatibility and packaging plan
 
-Status: packaging implemented; store and device validation pending. Researched
-2026-08-11. Browser support and store rules change; recheck the linked vendor
-documentation before each store submission.
+Status: packaging implemented; version 1.1.0 is live on the Chrome Web Store,
+Firefox Add-ons and Microsoft Edge Add-ons (2026-12-08); some device validation
+and Apple distribution remain open. Researched 2026-08-11. Browser support and
+store rules change; recheck the linked vendor documentation before each store
+submission.
 
 ## Recommendation in one page
 
@@ -68,6 +70,33 @@ https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Chrome_in
 | Yandex Browser Android | Installs selected extensions from Chrome Web Store or Opera Add-ons; supports unpacked developer testing | Likely Chromium build | Exploratory mobile target | Vendor does not promise every desktop extension/API will work. Test the popup and the exact `scripting` behavior on-device before claiming support. |
 | Opera/Brave Android | No public, vendor-documented general WebExtension release path identified in this review | Unknown | Do not promise support | Revisit only when the vendor publishes a mobile extension developer and distribution path. Being Chromium-based is not sufficient. |
 | Orion iOS/iPadOS | User-installed compatible WebExtension | Likely Safari package or store package | Exploratory mobile target | Orion documents partial Chrome/Firefox extension compatibility. Treat manual installation as a test path, not a supported distribution channel until verified. |
+
+## Current repository state per target
+
+All browser packages use the same files in `src/`, including one small
+`browser`/`chrome` namespace adapter. Browser-specific settings live under
+`manifests/` and are merged only while generating `build/<target>`.
+
+| Target | Repository state | Distribution path |
+|---|---|---|
+| Chrome desktop | Generated Chromium build; tested primary target; v1.1.0 published | Chrome Web Store |
+| Edge desktop, Android, and iOS | Generated Edge package; v1.1.0 published; desktop and both mobile platforms still require smoke tests | Microsoft Edge Add-ons |
+| Brave and Opera desktop | Chromium compatibility candidates; test before claiming support | Chrome Web Store / Opera Add-ons |
+| Firefox desktop and Android | Generated MV3 build; v1.1.0 signed and published; exact signed-package device regression remains | Mozilla Add-ons |
+| Safari macOS, iOS, and iPadOS | Generated web-extension source; Apple wrapper and device QA still required; App Store submission postponed | Xcode/App Store/TestFlight |
+| Yandex Android | Exploratory Chromium-mobile target | Chrome/Opera catalog or developer loading |
+| Orion iOS/iPadOS | Exploratory manual Safari-extension compatibility test, not a release target | User-installed compatible extension |
+| Samsung Internet | Not a ZIP port; Samsung approval and an Android application wrapper are required | Samsung closed partner program/Galaxy Store |
+| Chrome Android and Firefox iOS | Not supported by those browsers' public extension models | None |
+
+The Edge target is a separately named package for Microsoft Partner Center but
+shares the Chromium manifest and runtime; desktop and mobile smoke tests remain
+separate from store publication. The Firefox target declares desktop 140 and
+Android 142 minimums, a stable add-on ID, and no data collection; its listing is
+signed and live, while exact signed-package regression testing of remembered
+navigation remains open. The Safari target declares 17.2 for consistent Custom
+Highlight support but has not been submitted to Apple's store. The official
+sources and the remaining real-device test gates are below.
 
 ## Operating-system coverage
 

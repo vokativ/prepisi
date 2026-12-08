@@ -566,7 +566,7 @@ be needed when the guard removes one row and lets a competing one in (`levak`).
 | srLex/hrLex-derived generated forms | GPL-3.0-only distribution through CC BY-SA 4.0 → GPLv3 compatibility | Keep provenance, transformation record, and source attribution in `ATTRIBUTIONS.md` |
 | Mići Princ-derived Ikavian evidence | GPL-3.0-only distribution through CC BY-SA 4.0 → GPLv3 compatibility | Keep dataset handle, creators, method, and license attribution |
 | COMtext.SR observations | CC BY 4.0 International, confirmed 2026-08-13 in upstream `## Licence` section (any purpose incl. commercial, with attribution) | Resolved — keep pinned provenance, license link, and attribution in `ATTRIBUTIONS.md` |
-| Balkan Sans source font | Privately purchased license | Never commit ZIP/OTF files. Toolbar icons are original as of 2026-08-17; the popup wordmark still needs a raster-output-right confirmation or replacement |
+| Balkan Sans source font | Privately purchased license | Never commit ZIP/OTF files. Toolbar icons are original; the owner has cleared the Balkan Sans-derived popup wordmark raster (`assets/wordmark.png`) for redistribution |
 | Company-name snapshots | Compiled names and source links | Retain snapshot methodology and avoid copying protected editorial content |
 
 The repository-level GPL-3.0-only license gives the project one primary license,
@@ -575,10 +575,9 @@ Every new source needs an explicit compatibility check. “Available online” a
 “downloadable” do not mean redistributable.
 
 The repository is public. Toolbar icons use an original `PRE` / `ПРЕ` lockup;
-the popup wordmark is still Balkan Sans-derived and remains the outstanding
-raster-output-right or replacement gate. Balkan Sans ZIP/OTF files stay ignored
-and uncommitted. COMtext.SR redistribution was resolved 2026-08-13; see
-`ATTRIBUTIONS.md`.
+the popup wordmark raster is cleared for redistribution (see `ATTRIBUTIONS.md`).
+Balkan Sans ZIP/OTF files stay ignored and uncommitted. COMtext.SR
+redistribution was resolved 2026-08-13; see `ATTRIBUTIONS.md`.
 
 ## Review questions
 

@@ -1,6 +1,8 @@
-// Renders the four 1280x800 store screenshots in docs/images/store/ from the
-// real browser captures in docs/images/live/. The captures are the converter's
-// actual output on the public portal pages; this script only frames them.
+// Renders the four 1280x800 store screenshots and the 440x280 promo tile in
+// docs/images/ and the README hero collage docs/images/preview-conversion.png
+// (1600 px wide) from the real browser captures in docs/images/live/. The
+// captures are the converter's actual output on the public portal pages; this
+// script only frames them.
 //
 //   node scripts/render-store-screenshots.mjs
 //
@@ -125,6 +127,40 @@ const slides = [
   }
 ];
 
+// README hero collage: a 2x2 grid of before -> after pairs. `rect` is the part
+// of each capture to show; panes are `height` px tall at the cell width.
+const CELL_WIDTH = 740;
+function pane({ image, rect = [0, 0, image.w, image.h], height }) {
+  const scale = CELL_WIDTH / (rect[2] - rect[0]);
+  const shownHeight = (rect[3] - rect[1]) * scale;
+  const top = Math.max(0, (height - shownHeight) / 2);
+  const position = `${-Math.round(rect[0] * scale)}px ${-Math.round(rect[1] * scale)}px`;
+  return `<div class="pane" style="height:${height}px"><div style="height:${Math.round(shownHeight)}px;margin-top:${Math.round(top)}px;background-image:url(${image.url});background-size:${Math.round(image.w * scale)}px ${Math.round(image.h * scale)}px;background-position:${position}"></div></div>`;
+}
+function cell({ title, note, source, result, rect, height }) {
+  return `<section class="cell"><h2>${escape(title)}${note ? `<span>${escape(note)}</span>` : ""}</h2>
+    <div class="tag">IZVOR</div>${pane({ image: live(source), rect, height })}
+    <div class="tag accent">PREPIŠI</div>${pane({ image: live(result), rect, height })}</section>`;
+}
+const collageCells = [
+  cell({ title: "Danas · ekavica → ijekavica", source: "danas-weather-source.png", result: "danas-weather-ijekavian.png", rect: [0, 0, 1400, 166], height: 124 }),
+  cell({ title: "Jutarnji · latinica → ćirilica", note: "ime ostaje", source: "jutarnji-nasa-source.png", result: "jutarnji-nasa-cyrillic.png", rect: [0, 0, 2360, 380], height: 124 }),
+  cell({ title: "N1 · latinica → ćirilica", source: "n1-ice-source.png", result: "n1-ice-cyrillic.png", rect: [0, 0, 1120, 345], height: 228 }),
+  cell({ title: "Klix · latinica → ćirilica", note: "brendovi ostaju", source: "klix-letterboxd-source.png", result: "klix-letterboxd-cyrillic.png", rect: [0, 0, 1600, 405], height: 228 })
+];
+const collageHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; background: #0b1713; font-family: "Liberation Sans", "Noto Sans", sans-serif; color: #f4efdc; padding: 20px; }
+  .grid { display: grid; grid-template-columns: ${CELL_WIDTH + 26}px ${CELL_WIDTH + 26}px; gap: 20px; justify-content: center; }
+  .cell { border: 1px solid #2c4a3f; border-radius: 10px; background: #15291f; padding: 12px; }
+  h2 { font-size: 26px; font-weight: 700; color: #e2b13c; display: flex; justify-content: space-between; align-items: baseline; margin: 2px 0 8px; }
+  h2 span { font-size: 17px; font-weight: 700; color: #a9b8b1; }
+  .tag { font-size: 16px; font-weight: 700; letter-spacing: 1px; color: #a9b8b1; margin: 6px 0 4px; }
+  .tag.accent { color: #e2b13c; }
+  .pane { width: ${CELL_WIDTH}px; background-color: #fff; border-radius: 4px; overflow: hidden; }
+  .pane div { background-repeat: no-repeat; }
+</style></head><body><div class="grid">${collageCells.join("")}</div></body></html>`;
+
 const outDir = path.join(root, "docs/images/store");
 const browser = await launchChrome();
 try {
@@ -141,6 +177,31 @@ try {
     fs.writeFileSync(path.join(outDir, slide.file), Buffer.from(data, "base64"));
     console.log(`docs/images/store/${slide.file}`);
   }
+
+  // The 440x280 Chrome Web Store promo tile is slide 2 (script conversion on
+  // N1), cropped to (40, 20, 1200, 764) and scaled by 440/1200.
+  const tileSlide = slides.find((slide) => slide.file === "screenshot-2-script-n1.png");
+  fs.writeFileSync(path.join(browser.profileDir, "slide.html"), tileSlide.html);
+  await tab.navigate(`file://${path.join(browser.profileDir, "slide.html")}`);
+  await tab.evaluate("document.fonts.ready.then(() => true)");
+  const { data: tile } = await browser.send("Page.captureScreenshot", {
+    format: "png", clip: { x: 40, y: 20, width: 1200, height: 764, scale: 440 / 1200 }
+  }, tab.sessionId);
+  fs.writeFileSync(path.join(root, "docs/images/store-promo-tile-440x280.png"), Buffer.from(tile, "base64"));
+  console.log("docs/images/store-promo-tile-440x280.png");
+
+  // The collage is 1600 px wide and as tall as its content.
+  const collageFile = path.join(browser.profileDir, "collage.html");
+  fs.writeFileSync(collageFile, collageHtml);
+  await browser.send("Emulation.setDeviceMetricsOverride", { width: 1600, height: 600, deviceScaleFactor: 1, mobile: false }, tab.sessionId);
+  await tab.navigate(`file://${collageFile}`);
+  await tab.evaluate("document.fonts.ready.then(() => true)");
+  const collageHeight = await tab.evaluate("document.documentElement.scrollHeight");
+  const { data: collage } = await browser.send("Page.captureScreenshot", {
+    format: "png", clip: { x: 0, y: 0, width: 1600, height: collageHeight, scale: 1 }, captureBeyondViewport: true
+  }, tab.sessionId);
+  fs.writeFileSync(path.join(root, "docs/images/preview-conversion.png"), Buffer.from(collage, "base64"));
+  console.log("docs/images/preview-conversion.png");
 } finally {
   await browser.close();
 }

@@ -43,8 +43,10 @@ Use `HUMAN_TEST.md` for the current real-page test matrix.
 | `research/cache/` | Local source-corpus cache | No; it is ignored by Git |
 | `test/` | Automated behavior and regression cases | Yes |
 
-The linguistic data model and evidence levels are described in
-[`docs/DIALECT_DATA.md`](docs/DIALECT_DATA.md).
+The linguistic scope is described in [`docs/LINGUISTICS.md`](docs/LINGUISTICS.md),
+and the data model and evidence levels in
+[`docs/DIALECT_DATA.md`](docs/DIALECT_DATA.md). Test commands and the manual
+matrix are in [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Making a dialect-data change
 

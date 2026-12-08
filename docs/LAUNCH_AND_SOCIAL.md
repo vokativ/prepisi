@@ -81,9 +81,9 @@ temporary profile, where the extension converted it.
 | `docs/images/live/jutarnji-nasa-cyrillic.png` | 2360×380 | Same after Latinica → Ćirilica (kicker unchanged) |
 | `docs/images/live/klix-letterboxd-source.png` | 1600×779 | Klix.ba headline and photo, Latin |
 | `docs/images/live/klix-letterboxd-cyrillic.png` | 1600×779 | Same after Latinica → Ćirilica (`The New York Times`, `Letterboxd` unchanged) |
-| `docs/images/preview-conversion.png` | 1600×2042 | README full vertical collage (older captures: N1, Index.hr, Klix.ba) |
+| `docs/images/preview-conversion.png` | 1600×998 | README hero collage: 2×2 before → after pairs (Danas ekavica → ijekavica, Jutarnji, N1, Klix script conversion) from the `live/` captures; rendered by `scripts/render-store-screenshots.mjs` |
 | `docs/images/social-card-1200x630.png` | 1200×630 | Compact overview only |
-| `docs/images/store-promo-tile-440x280.png` | 440×280 | Chrome Web Store small promo tile |
+| `docs/images/store-promo-tile-440x280.png` | 440×280 | Chrome Web Store small promo tile (N1 script slide, rendered by `scripts/render-store-screenshots.mjs`) |
 
 Use the individual files as a **four-image carousel** on LinkedIn or X: Danas
 source → Danas Ijekavian, then Jutarnji source → Jutarnji Cyrillic; make N1
