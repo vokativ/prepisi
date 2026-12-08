@@ -1,8 +1,8 @@
 # Prepiši 1.1.0 — release preparation
 
-Status (2026-12-08): Chrome **Pending review** (automatic publishing enabled);
-Firefox desktop/Android **Awaiting Review** (tagged source attached); Edge
-**In review** (Partner Center, 7 business days expected). Source version is 1.1.0
+Status (2026-12-08): **approved and live** on Chrome Web Store, Firefox
+desktop/Android (AMO) and Microsoft Edge Add-ons (verified on the public
+listings). Source version is 1.1.0
 (`package.json` and `manifest.json`; `scripts/build-extension.mjs` and
 `scripts/package.mjs` read them, so `dist/prepisi-1.1.0-*.zip` is what
 `npm run package` produces). See the submission checklist below. The previous

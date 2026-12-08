@@ -1,15 +1,14 @@
 # Project status and machine handoff
 
-Last updated: 2026-12-07. Live store versions re-checked on 2026-12-07 without
-logging in: Chrome Web Store **1.0.0** (listing "Updated December 4, 2026"),
-Firefox AMO **1.0.0** (API `current_version`, add-on last updated
-2026-12-04T02:01:46Z), and Microsoft Edge **1.0.0** (public listing endpoint,
-last update 2026-12-04). Source `1.0.0` (commit `1f9c11d`, tag `v1.0.0`, pushed to origin) was submitted 2026-12-04 and is **approved and live on all three stores**; 0.9.3 is superseded (see [`RELEASE_1.0.0.md`](RELEASE_1.0.0.md)).
+Last updated: 2026-12-08. Live store versions re-checked on 2026-12-08 without
+logging in: Chrome Web Store **1.1.0** (public listing), Firefox AMO **1.1.0**
+(API `current_version`) and Microsoft Edge **1.1.0** (public listing
+endpoint). Source 1.1.0 (tag `v1.1.0`, commit `7f7f152`) was submitted
+2026-12-08 and is **approved and live on all three stores**; 1.0.0 is
+superseded. See [`RELEASE_1.1.0.md`](RELEASE_1.1.0.md).
 
-1.1.0 is tagged at `7f7f152`. On 2026-12-08 the Chrome dashboard showed
-**Pending review** with automatic publishing enabled, and AMO showed
-**Awaiting Review** for desktop and Android with source attached; Edge Partner
-Center showed 1.1.0 **In review**. See [`RELEASE_1.1.0.md`](RELEASE_1.1.0.md).
+Owner action: Chrome and Edge listings still show the older screenshots;
+upload the `docs/images/store/` slides there (AMO already has them).
 
 ## Current state
 

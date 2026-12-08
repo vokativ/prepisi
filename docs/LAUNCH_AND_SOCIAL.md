@@ -1,6 +1,6 @@
 # Launch status, review reminders, and social posts
 
-Last updated: 2026-12-07. Source version: 1.0.0; published version on all three stores: **1.0.0** (approved and live, verified 2026-12-07; 0.9.3 superseded).
+Last updated: 2026-12-08. Source version: 1.1.0; published version on all three stores: **1.1.0** (approved and live, verified 2026-12-08; 1.0.0 superseded).
 Publisher display name and store mailbox: intentionally not recorded in this public repository.
 
 Promo lines below were produced by `src/converter.js`, not invented by hand.

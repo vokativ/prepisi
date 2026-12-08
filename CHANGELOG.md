@@ -13,10 +13,10 @@ and review state are tracked in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.m
   credits such as `Vesna Lalić/Nova.rs`) stay in Latin when converting to
   Cyrillic instead of becoming `Нова.рс`.
 
-## [1.1.0] - in review
+## [1.1.0] - 2026-12-08
 
-Submitted to Chrome Web Store, Firefox Add-ons and Microsoft Edge Add-ons.
-`v1.0.0` remains the published version at the time of submission. Changes since the
+Published on Chrome Web Store, Firefox Add-ons and Microsoft Edge Add-ons.
+Changes since the
 `v1.0.0` tag. No permission changes compared with 1.0.0. Chrome and Edge
 restore remembered-site registrations after update without requesting new
 access (see [`docs/RELEASE_1.1.0.md`](docs/RELEASE_1.1.0.md)).

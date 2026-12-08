@@ -32,13 +32,13 @@ or telemetry, and no network request is made while you browse.
 
 | Browser | Listing | Live version |
 |---|---|---|
-| Chrome / Chromium | [Chrome Web Store](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) | 1.0.0 |
-| Firefox (desktop and Android) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/prepisi-converter/) | 1.0.0 |
-| Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) | 1.0.0 |
+| Chrome / Chromium | [Chrome Web Store](https://chromewebstore.google.com/detail/prepi%C5%A1i/lgcbhfgbbjdhglmomlgkbeikcngjhikb) | 1.1.0 |
+| Firefox (desktop and Android) | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/prepisi-converter/) | 1.1.0 |
+| Microsoft Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/prepi%C5%A1i/idgdmkmmdemdhdkenlodijkljpbckool) | 1.1.0 |
 
-Version 1.1.0 was submitted to all three stores on 2026-12-08 and is in review;
-until it is approved the listings serve 1.0.0. 1.1.0 converts pages faster, uses
-less memory per tab and covers about 29,500 Ekavian/Ijekavian form pairs; see
+Version 1.1.0 is live on all three stores (approved 2026-12-08). It converts
+pages faster, uses less memory per tab and covers about 29,500
+Ekavian/Ijekavian form pairs; see
 the [changelog](CHANGELOG.md). Store versions were last checked on
 2026-12-08 (see [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)). Safari
 builds can be generated from the same source, but Prepiši is not on the App
